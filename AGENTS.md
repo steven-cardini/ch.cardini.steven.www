@@ -29,4 +29,4 @@ When writing or editing code, strictly follow these non-negotiable rules:
 
 ## 3. Tests
 
-Run `vendor/bin/phpunit` (needs `composer install` and `config/config.private.php`, see `config/config.private.example.php`). GitHub Actions runs the same on every push.
+Run `vendor/bin/phpunit` (needs `composer install`, `npm ci && npm run vendor` and `config/config.private.php`, see `config/config.private.example.php`). GitHub Actions runs the same on every push.

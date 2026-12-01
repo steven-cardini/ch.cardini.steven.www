@@ -107,6 +107,19 @@ final class SmokeTest extends TestCase
         return ['English' => ['en'], 'German' => ['de']];
     }
 
+    public function testReferencedFilesExist(): void
+    {
+        [, , $body] = $this->request('GET', '/en');
+        preg_match_all('#(?:src|href)="(/(?:css|js|img|vendor)/[^"]+)"#', $body, $matches);
+        $urls = [...array_unique($matches[1]), '/vendor/galleria/themes/classic/galleria.classic.js'];
+
+        $this->assertGreaterThan(10, count($urls));
+        foreach ($urls as $url) {
+            [$status] = $this->request('GET', $url);
+            $this->assertSame(200, $status, $url);
+        }
+    }
+
     public function testAlbumDataIsEscaped(): void
     {
         [, $headers, $body] = $this->request('GET', '/api/albums/0a1b2c3d?lang=en');

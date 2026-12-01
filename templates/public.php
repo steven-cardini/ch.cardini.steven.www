@@ -340,7 +340,7 @@
     <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
 
     <!-- Galleria JavaScript -->
-    <script src="/vendor/galleria/galleria-1.4.2.js"></script>
+    <script src="/vendor/galleria/galleria.min.js"></script>
 
     <!-- Theme JavaScript -->
     <script src="/js/agency.js"></script>

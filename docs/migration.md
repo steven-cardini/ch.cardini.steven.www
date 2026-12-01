@@ -13,7 +13,6 @@ One-time move of the server data from the old layout (`resources/`, `pages/`) to
    | `resources/img/albums/` (including `front.png`) | `public/albums/` |
    | `resources/doc/` | `public/doc/` |
    | `resources/logs/general.log` | `data/logs/contact.log` |
-   | `resources/vendor/` | `public/vendor/` (until the front-end libraries are installed with npm) |
 
 3. Make `data/logs/` writable for the web server.
 4. Delete the rest of the old layout: `index.php`, `pages/`, `resources/` (including the generated `resources/json/photo/galleria/`, now served by `/api/albums/<id>`).
