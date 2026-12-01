@@ -1,0 +1,28 @@
+# Agent Instructions
+
+## 1. Mandatory Policies for you as AI agent
+
+- Whenever you present me a solution, prove that this solution actually works.
+- Never commit or push any changes without me explicitly allowing you to do so.
+- Do not make assumptions for important decisions. If you are not sure about such decisions, ask me for my input.
+- Your priorities are correctness, security, best practices, runtime efficiency, code simplicity and "add only the bare minimum", in this order.
+- General language rules:
+  - Bare minimum: keep texts as short and concise as possible, while still adding all the information which is absolutely required.
+  - Use meaningful, easy to understand names.
+  - Be consistent throughout the project with naming
+- When you implement something new, modify an existing implementation, or delete an existing implementation, make sure the relevant parts of the documentation and specification files are up to date. Keep them as simple and short as possible, but such that they still contain the necessary information.
+- Only add comments to implementation files (e.g. `.php` files) if it really helps understand something better. Default is to not add any comments.
+  - If you add a comment to an implementation file, make it as short as possible. Add a reference to a documentation file (e.g. `.md` file) for more information, if this is helpful.
+- If during code implementation or updating documentation you encounter something misleading or inconsistent, raise it in your answer to me.
+- Once more: never be sure about your answers, implementations or updates, unless you have provided proof for its correctness
+
+## 2. Mandatory Coding & Security Guardrails
+When writing or editing code, strictly follow these non-negotiable rules:
+
+1. **Strict Typing:** Every PHP file MUST start with `declare(strict_types=1);`.
+2. **XSS Prevention:** ALWAYS escape dynamic HTML outputs using `htmlspecialchars((string)$var, ENT_QUOTES, 'UTF-8')`.
+3. **Web Root:** Only `public/` is web-accessible. Never put config, data, docs or PHP logic (other than `public/index.php`) into `public/`.
+4. **No Hardcoded Secrets or Personal Data:** Load configuration dynamically from `config.php`. NEVER commit credentials, personal data (e.g. names, email or postal addresses, phone numbers), domains, or hosting details. Exception: the site owner's name and public profile links (e.g. LinkedIn, Xing, GitHub) may be committed. If such information is required or helpful for future implementation, put them into folder `docs/private/` (gitignored).
+5. **CSRF:** Every POST form MUST include and verify the session CSRF token.
+6. **Language:** All UI texts are German (Swiss spelling without "ß", informal "du") and English, depending on the user.
+7. **Mobile-First:** Every page MUST work on phones and larger screens.
