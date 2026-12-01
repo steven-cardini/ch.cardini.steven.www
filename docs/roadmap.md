@@ -13,7 +13,7 @@ Goal: align the project with `AGENTS.md`. Each phase must be proven by tests bef
 - [x] PHPUnit as Composer dev dependency.
 - [x] HTTP smoke tests against the PHP built-in server (routes, status codes); `tests/router.php` emulates `.htaccess` until phase 3.
 - [x] Lint all PHP files with `php -l`.
-- [ ] GitHub Actions running lint and tests on every push.
+- [x] GitHub Actions running lint and tests on every push.
 - [x] Run against current code to record the baseline: all routes pass; PHP warnings are listed in phase 4.
 - [x] Update outdated dependencies (e.g. `google/recaptcha`) if required by the PHP version: `google/recaptcha` 1.1.2 → 1.5.2 (deprecations on PHP 8.5).
 
