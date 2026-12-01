@@ -38,7 +38,7 @@ docs/
 - [x] Serve album data for the gallery via a route instead of generated JSON files.
 - [x] Track translation files in `lang/`; remove the city from the impressum.
 - [ ] Manage front-end libraries with npm (`package.json`, `package-lock.json`); installed libraries stay untracked. Start with the versions currently on the server (`resources/vendor/`), then update them.
-- [ ] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`.
+- [ ] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`. Rollback: re-run the workflow of an older commit.
 - [x] Document the server migration: `docs/migration.md`.
 - [ ] On deployment (owner): migrate the server (`docs/migration.md`), set the hosting document root to `public/`, let the hosting pull branch `deploy` instead of `master`, verify that a deploy keeps untracked files (`config/config.private.php`, `data/`, `public/albums/`, `public/doc/`).
 
