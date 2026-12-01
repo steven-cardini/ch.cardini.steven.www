@@ -4,8 +4,9 @@ Goal: align the project with `AGENTS.md`. Each phase must be proven by tests bef
 
 ## 1. Local setup (owner)
 
-- [ ] Install PHP (production version, see `docs/private/`) and Composer.
-- [ ] Copy from the server into the repo: `config.private.php`, `resources/json/`, `resources/vendor/`, `resources/php/vendor/`.
+- [x] Install PHP (production version, see `docs/private/`) and Composer.
+- [x] Copy from the server into the repo: `resources/php/config.private.php`, `resources/json/lang/`.
+- [x] Run `composer install` in `resources/php/`.
 
 ## 2. Test setup
 
@@ -34,8 +35,10 @@ docs/
 - [ ] `public/index.php` as single front controller with a fixed route whitelist (`/`, `/de`, `/en`, `/admin/...`, `/api/contact`).
 - [ ] Serve album data for the gallery via a route instead of generated JSON files.
 - [ ] Track translation files in `lang/`; move personal details (if any) to `config.private.php`.
+- [ ] Manage front-end libraries with npm (`package.json`, `package-lock.json`); installed libraries stay untracked. Start with the versions currently on the server (`resources/vendor/`), then update them.
+- [ ] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`.
 - [ ] Document the server migration (moving existing album photos, data and logs).
-- [ ] On deployment: set the hosting document root to `public/` (owner).
+- [ ] On deployment (owner): set the hosting document root to `public/`, let the hosting pull branch `deploy` instead of `master`, verify that a deploy keeps untracked files (`config.private.php`).
 
 ## 4. Security and guardrails
 
