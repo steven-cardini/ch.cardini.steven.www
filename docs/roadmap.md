@@ -47,7 +47,7 @@ docs/
 - [ ] Remove open redirect in `index.php`.
 - [ ] `declare(strict_types=1);` in every PHP file (rule 1).
 - [ ] Move personal data and domains out of code into config (rule 4): sender address and domain in `resources/api/contact.php`, reCAPTCHA site key in `pages/public/public-index.php`.
-- [ ] Clean up `config.private.php`: keep `contact_email` and `recaptcha_secret`, remove PGP constants. Remove `pgp.*` translation keys.
+- [ ] Remove `pgp.*` translation keys from `resources/json/lang/`.
 - [ ] Add a tracked `config.private.example.php` listing all keys with placeholder values.
 
 ## 5. Language and UI

@@ -101,9 +101,9 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <a class="page-scroll" href="#contact" title="<?php echo I18n::t("menu.contact"); ?>"><i class="fa fa-envelope-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/steven-cardini-57999739" target="_blank" title="Linked-in"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a>
                     <a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.github.com/stoeffu" target="_blank" title="GitHub"><i class="fa fa-github-square fa-3x" aria-hidden="true"></i></a>
+                    <a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github-square fa-3x" aria-hidden="true"></i></a>
                     <h2 class="section-heading"><?php echo I18n::t("menu.about"); ?></h2>
                     <h3 class="section-subheading text-muted"><?php echo I18n::t("about.subtitle"); ?></h3>
                 </div>
@@ -180,7 +180,7 @@
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?php echo I18n::t("about.item5.description"); ?></p>
-                                    <p class="text-muted"><a href="https://www.github.com/stoeffu" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?php echo I18n::t("about.item5.link"); ?></a></p>
+                                    <p class="text-muted"><a href="https://github.com/steven-cardini/" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?php echo I18n::t("about.item5.link"); ?></a></p>
                                 </div>
                             </div>
                         </li>
@@ -266,11 +266,6 @@
                             <div class="col-lg-12 text-center">
                                 <button type="submit" class="btn btn-xl"><?php echo I18n::t("form.button.send"); ?>&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-envelope" aria-hidden="true"></span></button>
                             </div>
-                            <div id="pgp" class="col-lg-12 text-center">
-                              <a href="#pgp-key" data-toggle="modal">'
-                              <button type="button" class="btn btn-xl btn-default"><?php echo I18n::t("pgp.title"); ?>&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-lock" aria-hidden="true"></span></button>
-                              </a>
-                            </div>
                         </div>
                     </form>
                 </div>
@@ -287,11 +282,11 @@
                 </div>
                 <div class="col-md-4">
                     <ul class="list-inline social-buttons">
-                        <li><a href="https://www.linkedin.com/in/steven-cardini-57999739" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
+                        <li><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
                         </li>
                         <li><a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing"></i></a>
                         </li>
-                        <li><a href="https://www.github.com/stoeffu" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
+                        <li><a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
                         </li>                    
                     </ul>
                 </div>
@@ -327,27 +322,6 @@
             echo $item;
         }
     ?>
-
-    <!-- PGP Modal -->
-
-    <div id="pgp-key" class="modal fade" tabindex="-1" role="dialog">
-      <div class="modal-dialog" role="document">
-        <div class="modal-content">
-          <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <h4 class="modal-title"><?php echo I18n::t("pgp.title"); ?></h4>
-          </div>
-          <div class="modal-body">
-            <p><?php echo I18n::t("pgp.text.key") ?></p>
-            <p><?php echo I18n::t("pgp.text.fingerprint").pgp_fingerprint; ?></p>
-            <p id ="pgp-key-value" onclick="selectText('pgp-key-value');"><?php echo pgp_puk; ?></p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-default" data-dismiss="modal"><?php echo I18n::t("buttons.close"); ?></button>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- Impressum Modal -->
 
