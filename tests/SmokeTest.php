@@ -5,7 +5,7 @@ declare(strict_types=1);
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// GET requests only: the admin area has no login yet and must not be modified.
+// Requests against the PHP built-in server with album data from tests/fixtures/data/.
 final class SmokeTest extends TestCase
 {
     private static mixed $server;
@@ -23,10 +23,11 @@ final class SmokeTest extends TestCase
         $root = dirname(__DIR__);
         self::$server = proc_open(
             [PHP_BINARY, '-d', 'display_errors=0', '-d', 'log_errors=1', '-d', 'error_reporting=-1',
-                '-d', 'error_log=' . self::$errorLog, '-S', $address, "$root/tests/router.php"],
+                '-d', 'error_log=' . self::$errorLog, '-S', $address, '-t', "$root/public", "$root/tests/router.php"],
             [['file', '/dev/null', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']],
             $pipes,
             $root,
+            ['DATA_DIR' => __DIR__ . '/fixtures/data'] + getenv(),
         );
 
         [$host, $port] = explode(':', $address);
@@ -49,36 +50,92 @@ final class SmokeTest extends TestCase
     public static function routes(): array
     {
         return [
-            'root, no language' => ['/', [], 302, '/en'],
-            'root, German browser' => ['/', ['Accept-Language: de-CH,de;q=0.9'], 302, '/de'],
-            'public, English' => ['/en', [], 200, null],
-            'public, German' => ['/de', [], 200, null],
-            'admin home' => ['/admin', [], 200, null],
-            'admin, list albums' => ['/admin/list-albums', [], 200, null],
-            'admin, add album form' => ['/admin/add-album', [], 200, null],
-            'contact API without input' => ['/resources/api/contact.php', [], 200, null],
-            'stylesheet' => ['/resources/css/style.css', [], 200, null],
-            'unknown page' => ['/does-not-exist.php', [], 404, null],
+            'root, no language' => ['GET', '/', [], 302, '/en'],
+            'root, German browser' => ['GET', '/', ['Accept-Language: de-CH,de;q=0.9'], 302, '/de'],
+            'root, language cookie' => ['GET', '/', ['Cookie: lang=de', 'Accept-Language: en'], 302, '/de'],
+            'public, English' => ['GET', '/en', [], 200, '<html lang="en">'],
+            'public, German' => ['GET', '/de', [], 200, '<html lang="de">'],
+            'public, HEAD' => ['HEAD', '/en', [], 200, null],
+            'contact without input' => ['POST', '/api/contact', [], 200, 'not a robot'],
+            'contact without input, German' => ['POST', '/api/contact', [], 200, 'kein Roboter', 'lang=de'],
+            'contact via GET' => ['GET', '/api/contact', [], 404, null],
+            'album data' => ['GET', '/api/albums/0a1b2c3d?lang=de', [], 200, '"title":"See"'],
+            'unknown album' => ['GET', '/api/albums/ffffffff', [], 404, null],
+            'invalid album ID' => ['GET', '/api/albums/..%2Falbums', [], 404, null],
+            'stylesheet' => ['GET', '/css/style.css', [], 200, null],
+            'favicon' => ['GET', '/favicon.ico', [], 200, null],
+            'old public page' => ['GET', '/pages/public/public-index.php', [], 404, null],
+            'old contact API' => ['POST', '/resources/api/contact.php', [], 404, null],
+            'removed admin' => ['GET', '/admin/list-albums', [], 404, null],
+            'path ending in "en"' => ['GET', '/hidden', [], 404, null],
+            'trailing slash' => ['GET', '/en/', [], 404, null],
+            'front controller file' => ['GET', '/index.php', [], 404, null],
+            'config outside public' => ['GET', '/../config/config.private.php', [], 404, null],
         ];
     }
 
     #[DataProvider('routes')]
-    public function testRoute(string $path, array $headers, int $status, ?string $location): void
+    public function testRoute(string $method, string $path, array $headers, int $status, ?string $expected, string $body = ''): void
+    {
+        [$responseStatus, $responseHeaders, $responseBody] = $this->request($method, $path, $headers, $body);
+
+        $this->assertSame($status, $responseStatus);
+        if ($status === 302) {
+            $this->assertMatchesRegularExpression('#^Location: ' . preg_quote((string) $expected) . '$#mi', $responseHeaders);
+        } elseif ($expected !== null) {
+            $this->assertStringContainsString($expected, $responseBody);
+        }
+        $this->assertSame('', file_get_contents(self::$errorLog), 'PHP errors, warnings or notices');
+    }
+
+    #[DataProvider('languages')]
+    public function testPageIsCompleteAndEscaped(string $lang): void
+    {
+        [, , $body] = $this->request('GET', "/$lang");
+
+        $this->assertStringNotContainsString('Missing translation', $body);
+        $this->assertStringEndsWith("</html>\n", $body);
+        $this->assertStringContainsString('/albums/0a1b2c3d/front/front%20photo.jpg', $body);
+        if ($lang === 'en') {
+            $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
+            $this->assertStringNotContainsString('<b>Alps</b>', $body);
+        }
+    }
+
+    public static function languages(): array
+    {
+        return ['English' => ['en'], 'German' => ['de']];
+    }
+
+    public function testAlbumDataIsEscaped(): void
+    {
+        [, $headers, $body] = $this->request('GET', '/api/albums/0a1b2c3d?lang=en');
+
+        $this->assertMatchesRegularExpression('#^Content-Type: application/json#mi', $headers);
+        $this->assertSame(
+            [['image' => '/albums/0a1b2c3d/photo%201.jpg', 'thumb' => '/albums/0a1b2c3d/thumbs/photo%201.jpg', 'title' => '&lt;i&gt;Lake&lt;/i&gt;']],
+            json_decode($body, true),
+        );
+    }
+
+    /** @return array{int, string, string} status, headers, body */
+    private function request(string $method, string $path, array $headers = [], string $body = ''): array
     {
         file_put_contents(self::$errorLog, '');
+        if ($method === 'POST') {
+            $headers[] = 'Content-Type: application/x-www-form-urlencoded';
+        }
         $context = stream_context_create(['http' => [
+            'method' => $method,
             'header' => $headers,
+            'content' => $body,
             'follow_location' => 0,
             'ignore_errors' => true,
         ]]);
 
-        file_get_contents(self::$baseUrl . $path, false, $context);
-        $response = implode("\n", http_get_last_response_headers() ?? []);
-
-        $this->assertMatchesRegularExpression("#^HTTP/\S+ $status #", $response);
-        if ($location !== null) {
-            $this->assertMatchesRegularExpression('#^Location: ' . preg_quote($location) . '$#mi', $response);
-        }
-        $this->assertStringNotContainsString('Fatal error', (string) file_get_contents(self::$errorLog));
+        $responseBody = (string) file_get_contents(self::$baseUrl . $path, false, $context);
+        $responseHeaders = implode("\n", http_get_last_response_headers() ?? []);
+        preg_match('#^HTTP/\S+ (\d{3})#', $responseHeaders, $match);
+        return [(int) $match[1], $responseHeaders, $responseBody];
     }
 }

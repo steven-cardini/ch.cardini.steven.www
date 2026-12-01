@@ -1,21 +1,2 @@
-DirectoryIndex index.php
-#Disable server signature
-ServerSignature Off
-#Disable index listing
-Options -Indexes
-
-RewriteEngine on # Turn on the rewriting engine
-#RewriteCond %{REQUEST_FILENAME} !-f
-#RewriteCond %{REQUEST_FILENAME} !-l
-
-# Public access, I18n
-RewriteRule ^.*\/?(de|en)\/?$ pages/public/public-index.php?lang=$1 [L]
-
-# Private access, administration with specific action and id
-RewriteRule ^.*\/?admin\/([a-z-]+)\/([a-z0-9]+)\/?$ pages/admin/admin-index.php?action=$1&id=$2 [L]
-
-# Private access, administration with specific action
-RewriteRule ^.*\/?admin\/([a-z-]+)\/?$ pages/admin/admin-index.php?action=$1 [L]
-
-# Private access, administration home
-RewriteRule ^.*\/?admin\/?$ pages/admin/admin-index.php [L]
+# Only public/ is web-accessible (document root). Fallback if the document root is the repository root.
+Require all denied

@@ -1,0 +1,83 @@
+{
+    "about.degree": "Degree",
+    "about.item1.degree": "Bachelor of Science in Biology",
+    "about.item1.description": "While studying biology I learned the fundamental concepts of life sciences and was introduced to working in a molecular biology lab.",
+    "about.item1.title": "Molecular Biology",
+    "about.item2.degree": "Master of Science in Biology",
+    "about.item2.description": "I studied how Salmonella infect human cells in the lab of Prof. Dr. Hardt (ETHZ)",
+    "about.item2.link": "My Master Thesis",
+    "about.item2.title": "Infection Biology",
+    "about.item3.description": "I worked in the field of e-government IT applications at the Swiss Federal administration.",
+    "about.item3.title": "E-Government",
+    "about.item4.degree": "Bachelor of Science in Computer Science",
+    "about.item4.description": "I studied computer science in addition to my job. I majored in the areas of computer vision and artificial intelligence",
+    "about.item4.link": "My Bachelor Thesis",
+    "about.item4.title": "Computer Science",
+    "about.item5.description": "I am currently working as a software engineer in order to develop solutions that bring great value to the customers.",
+    "about.item5.link": "My open source code",
+    "about.item5.title": "Software Engineering",
+    "about.subtitle": "Scientist and Software Engineer",
+    "buttons.close": "Close",
+    "contact.subtitle": "I'm looking forward to your message!",
+    "form.button.send": "Send Message",
+    "form.captcha.invalid": "There was an error with the ReCaptcha service.",
+    "form.captcha.required": "Please confirm that you are not a robot.",
+    "form.email.invalid": "Please check your email address.",
+    "form.email.label": "Your Email *",
+    "form.email.required": "Please enter your email address.",
+    "form.fields.required": "Please provide all required information.",
+    "form.message.label": "Your Message *",
+    "form.message.required": "Please enter a message.",
+    "form.name.label": "Your Name *",
+    "form.name.required": "Please enter your name.",
+    "form.send.error": "The mail server could not be reached.",
+    "html.title": "Steven Cardini's personal website",
+    "impressum.sections": [
+        {
+            "title": "Responsibility for the website",
+            "paragraphs": [
+                "Steven Cardini"
+            ]
+        },
+        {
+            "title": "Limitation of liability",
+            "paragraphs": [
+                "I take every care when publishing information on my website. I give however no warranty in respect of the accuracy, reliability, up-to-dateness or completeness of this information.",
+                "In no event will I be liable for any loss or damage of a material or immaterial nature arising from access to, use or non-use of published information, or from misuse of the connection or technical faults.",
+                "I reserve the right to alter or remove the content, in full or in part, without prior notice."
+            ]
+        },
+        {
+            "title": "Links",
+            "paragraphs": [
+                "Links to third party websites lie outside my scope of responsibility. Access and use of such websites occurs entirely at the user’s own risk. I expressly state that I have no influence whatsoever over the content of any linked site. Responsibility for information and services of linked sites rests entirely with the relevant third parties.",
+                "No liability can be accepted in respect of the content of such websites."
+            ]
+        },
+        {
+            "title": "Copyright",
+            "paragraphs": [
+                "© 2016, Steven Cardini",
+                "Information on my website is accessible to the public. Downloading or copying of texts, illustrations, photos or any other data does not entail any transfer of rights on the content.",
+                "Copyright and any other rights relating to texts, illustrations, photos or any other data available on my website are the exclusive property of the authors or of any other expressly mentioned owners. Any reproduction requires the prior written consent of the copyright holder."
+            ]
+        },
+        {
+            "title": "Data protection",
+            "paragraphs": [
+                "Based on Article 13 of the Federal Constitution and the provisions of federal data protection legislation, everyone has the right to the protection of their privacy, as well as to protection from misuse of their personal details. I comply with these provisions. Personal data is treated as confidential and is neither passed on nor sold to third parties.",
+                "In cooperation with my hosting provider, I make every effort to protect the databases as well as possible from outside access, data loss, misuse or falsification.",
+                "When you access my website, the following data is stored on the web server: IP address, date, time, browser request and general information on the operating system and browser. This usage data forms the basis for statistical, impersonal evaluations for the purpose of tracking trends so that I can improve my website.",
+                "When you choose to make contact with me, your e-mail address will be stored in a separate place. You may delete its storage at any time on request."
+            ]
+        }
+    ],
+    "impressum.title": "Impressum",
+    "intro.title": "Welcome !",
+    "menu.about": "About Me",
+    "menu.contact": "Contact",
+    "menu.language": "Language",
+    "menu.photos": "Photos",
+    "meta.description": "Hello, I'm Steven. On my personal website you can find some information about me and contact me if you want.",
+    "photos.subtitle": "A few impressions of one of my hobbies"
+}

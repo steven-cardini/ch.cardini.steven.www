@@ -1,0 +1,7 @@
+Require all granted
+Options -Indexes
+ServerSignature Off
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]

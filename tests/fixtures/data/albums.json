@@ -1,0 +1,9 @@
+{
+  "0a1b2c3d": {
+    "date-created": "2016-01-01 12:00:00",
+    "date-album": "2016-01-01",
+    "titles": { "en": "<b>Alps</b> & lakes", "de": "Alpen" },
+    "captions": { "en": "Caption", "de": "Beschreibung" },
+    "front-photo": "front photo.jpg"
+  }
+}

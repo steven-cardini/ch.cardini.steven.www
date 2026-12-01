@@ -1,0 +1,8 @@
+<?php
+
+declare(strict_types=1);
+
+// Secrets and personal data: config.private.php (see config.private.example.php).
+return [
+    'data_dir' => getenv('DATA_DIR') ?: dirname(__DIR__) . '/data',
+] + require __DIR__ . '/config.private.php';

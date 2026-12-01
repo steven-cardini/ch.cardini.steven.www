@@ -1,0 +1,83 @@
+{
+    "about.degree": "Abschluss",
+    "about.item1.degree": "Bachelor of Science in Biologie",
+    "about.item1.description": "Im Studium der Biologie durfte ich die fundamentalen Konzepte der Life Sciences und der molekularbiologischen Laborarbeit erlernen.",
+    "about.item1.title": "Molekularbiologie",
+    "about.item2.degree": "Master of Science in Biologie",
+    "about.item2.description": "Im Labor von Prof. Dr. Hardt (ETHZ) studierte ich, wie Salmonellen menschliche Zellen infizieren.",
+    "about.item2.link": "Meine Masterarbeit",
+    "about.item2.title": "Infektionsbiologie",
+    "about.item3.description": "Ich arbeitete im Umfeld von E-Government-Applikationen bei der Bundesverwaltung.",
+    "about.item3.title": "E-Government",
+    "about.item4.degree": "Bachelor of Science in Informatik",
+    "about.item4.description": "Berufsbegleitend habe ich Informatik studiert und mich in den Bereichen Computer Vision und künstliche Intelligenz vertieft.",
+    "about.item4.link": "Meine Bachelor-Thesis",
+    "about.item4.title": "Informatik",
+    "about.item5.description": "Aktuell engagiere ich mich als Softwareentwickler für die Realisierung von Lösungen, welche den Kunden echten Mehrwert bieten.",
+    "about.item5.link": "Mein Open Source Code",
+    "about.item5.title": "Software Engineering",
+    "about.subtitle": "Biologe und Softwareentwickler",
+    "buttons.close": "Schliessen",
+    "contact.subtitle": "Ich freue mich auf deine Nachricht!",
+    "form.button.send": "Nachricht senden",
+    "form.captcha.invalid": "Es gab einen Fehler beim ReCaptcha-Dienst.",
+    "form.captcha.required": "Bitte bestätigen Sie, dass Sie kein Roboter sind.",
+    "form.email.invalid": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
+    "form.email.label": "Ihre E-Mail-Adresse *",
+    "form.email.required": "Bitte geben Sie Ihre E-Mail-Adresse an.",
+    "form.fields.required": "Bitte füllen Sie alle erforderlichen Felder aus.",
+    "form.message.label": "Ihre Nachricht *",
+    "form.message.required": "Bitte geben Sie eine Nachricht ein.",
+    "form.name.label": "Ihr Name *",
+    "form.name.required": "Bitte geben Sie Ihren Namen an.",
+    "form.send.error": "Der E-Mail-Server konnte nicht erreicht werden.",
+    "html.title": "Steven Cardinis persönliche Website",
+    "impressum.sections": [
+        {
+            "title": "Verantwortung für die Website",
+            "paragraphs": [
+                "Steven Cardini"
+            ]
+        },
+        {
+            "title": "Haftungsausschluss",
+            "paragraphs": [
+                "Ich veröffentliche die Informationen auf meiner Webseite mit Sorgfalt. Ich übernehme jedoch keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen.",
+                "Haftungsansprüche wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.",
+                "Alle Angebote sind unverbindlich. Ich behalte es mir ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen."
+            ]
+        },
+        {
+            "title": "Haftung für Links",
+            "paragraphs": [
+                "Verweise und Links auf Webseiten Dritter liegen ausserhalb meines Verantwortungsbereichs. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des Nutzers oder der Nutzerin. Ich erkläre ausdrücklich, dass ich keinerlei Einfluss auf die Gestaltung, den Inhalt und die Angebote der verknüpften Seiten habe. Informationen und Dienstleistungen von verknüpften Webseiten liegen vollumfänglich in der Verantwortung des jeweiligen Dritten.",
+                "Es wird jegliche Verantwortung für solche Webseiten abgelehnt."
+            ]
+        },
+        {
+            "title": "Urheberrechte",
+            "paragraphs": [
+                "© 2016, Steven Cardini",
+                "Die auf meiner Website enthaltenen Informationen werden der Öffentlichkeit zugänglich gemacht. Durch das Herunterladen oder Kopieren von Inhalten, Bildern, Fotos oder anderen Dateien werden keinerlei Rechte bezüglich der Inhalte übertragen.",
+                "Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf meiner Website gehören ausschliesslich den Autoren oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen."
+            ]
+        },
+        {
+            "title": "Datenschutz",
+            "paragraphs": [
+                "Gestützt auf Artikel 13 der schweizerischen Bundesverfassung und die datenschutzrechtlichen Bestimmungen des Bundes (Datenschutzgesetz, DSG) hat jede Person Anspruch auf Schutz ihrer Privatsphäre sowie auf Schutz vor Missbrauch ihrer persönlichen Daten. Ich halte diese Bestimmungen ein. Persönliche Daten werden vertraulich behandelt und weder an Dritte verkauft noch weiter gegeben.",
+                "In Zusammenarbeit mit meinem Hosting-Provider bemühe ich mich, die Datenbanken so gut wie möglich vor fremden Zugriffen, Verlusten, Missbrauch oder vor Fälschung zu schützen.",
+                "Beim Zugriff auf meine Webseite werden folgende Daten auf dem Webserver gespeichert: IP-Adresse, Datum, Uhrzeit, Browser-Anfrage und allg. übertragene Informationen zum Betriebssystem resp. Browser. Diese Nutzungsdaten bilden die Basis für statistische, anonyme Auswertungen, so dass Trends erkennbar sind, anhand derer ich meine Seite entsprechend verbessern kann.",
+                "Bei der freiwilligen Kontaktaufnahme wird Ihre E-Mail-Adresse an einem separaten Ort gespeichert. Sie haben jederzeit die Möglichkeit, Ihre Speicherung auf Antrag wieder rückgängig zu machen."
+            ]
+        }
+    ],
+    "impressum.title": "Impressum",
+    "intro.title": "Willkommen !",
+    "menu.about": "Über mich",
+    "menu.contact": "Kontakt",
+    "menu.language": "Sprache",
+    "menu.photos": "Fotos",
+    "meta.description": "Hallo, ich bin Steven. Auf meiner persönlichen Website findest du Informationen über mich und du kannst mich kontaktieren, wenn du möchtest.",
+    "photos.subtitle": "Ein paar Einblicke in eines meiner Hobbies"
+}
