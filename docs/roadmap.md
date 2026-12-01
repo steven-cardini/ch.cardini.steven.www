@@ -38,10 +38,12 @@ docs/
 - [x] Serve album data for the gallery via a route instead of generated JSON files.
 - [x] Track translation files in `lang/`; remove the city from the impressum.
 - [x] Manage front-end libraries with npm (`package.json`, `package-lock.json`); installed libraries stay untracked. Same versions as on the server (Galleria 1.4.5 instead of 1.4.2, not on npm).
+- [ ] **Next step:** the contact form fails: Google only accepts the classic reCAPTCHA key after migrating it to a Google Cloud project with billing enabled (log: `data/logs/contact.log`). Decide: (A) migrate the key, no code change; or (B) replace reCAPTCHA with a honeypot field and a minimum fill time (recommended: no third party, less code and config, visitors' IP addresses no longer sent to Google).
 - [ ] Update the front-end libraries (`npm audit`: XSS advisories for Bootstrap 3.3.6 and jQuery 1.12.4); check the page after each update.
 - [x] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`. Rollback: re-run the workflow of an older commit.
 - [x] Document the server migration: `docs/migration.md`.
-- [ ] On deployment (owner): migrate the server (`docs/migration.md`), set the hosting document root to `public/`, let the hosting pull branch `deploy` instead of `master`, verify that a deploy keeps untracked files (`config/config.private.php`, `data/`, `public/albums/`, `public/doc/`).
+- [x] On deployment (owner): migrate the server (`docs/migration.md`), set the hosting document root to `public/`, let the hosting pull branch `deploy` instead of `master`, verify that a deploy keeps untracked files (`config/config.private.php`, `data/`, `public/albums/`, `public/doc/`).
+- [ ] Delete the old `resources/` folder on the server after some problem-free days (owner).
 
 ## 4. Security and guardrails
 
