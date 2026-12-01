@@ -46,10 +46,11 @@ final class ContactFormTest extends TestCase
         $this->assertSame([], $this->mails);
     }
 
-    public function testRejectsFailedCaptcha(): void
+    public function testRejectsFailedCaptchaAndLogsErrorCodes(): void
     {
         $this->assertSame((new I18n('en'))->t('form.captcha.invalid'), $this->form(captchaValid: false)->submit(self::VALID, '127.0.0.1'));
         $this->assertSame([], $this->mails);
+        $this->assertStringContainsString('reCAPTCHA failed: invalid-input-secret', (string) file_get_contents("$this->dataDir/logs/contact.log"));
     }
 
     public function testSendsMailAndLogs(): void
@@ -81,7 +82,7 @@ final class ContactFormTest extends TestCase
 
             public function submit(RequestParameters $params): string
             {
-                return json_encode(['success' => $this->valid]);
+                return json_encode($this->valid ? ['success' => true] : ['success' => false, 'error-codes' => ['invalid-input-secret']]);
             }
         };
         $config = ['contact_email' => 'owner@example.com', 'contact_sender' => 'noreply@example.com', 'data_dir' => $this->dataDir];
