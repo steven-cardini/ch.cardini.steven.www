@@ -43,9 +43,12 @@ jobs:
         with:
           node-version: '26'
       - run: npm ci && npm run vendor
+      # One commit per deploy on top of the previous one, so the hosting can always fast-forward.
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add --force vendor public/vendor
-          git commit --quiet --message "deploy $GITHUB_SHA"
-          git push --force origin HEAD:deploy
+          parent=$(git ls-remote origin refs/heads/deploy | cut -f1)
+          if [ -n "$parent" ]; then git fetch --quiet --depth 1 origin deploy; fi
+          commit=$(git commit-tree $(git write-tree) ${parent:+-p $parent} -m "deploy $GITHUB_SHA")
+          git push origin "${commit}:refs/heads/deploy"
