@@ -10,12 +10,12 @@ Goal: align the project with `AGENTS.md`. Each phase must be proven by tests bef
 
 ## 2. Test setup
 
-- [ ] PHPUnit as Composer dev dependency.
-- [ ] HTTP smoke tests against the PHP built-in server (routes, status codes).
-- [ ] Lint all PHP files with `php -l`.
+- [x] PHPUnit as Composer dev dependency.
+- [x] HTTP smoke tests against the PHP built-in server (routes, status codes); `tests/router.php` emulates `.htaccess` until phase 3.
+- [x] Lint all PHP files with `php -l`.
 - [ ] GitHub Actions running lint and tests on every push.
-- [ ] Run against current code to record the baseline.
-- [ ] Update outdated dependencies (e.g. `google/recaptcha`) if required by the PHP version.
+- [x] Run against current code to record the baseline: all routes pass; PHP warnings are listed in phase 4.
+- [x] Update outdated dependencies (e.g. `google/recaptcha`) if required by the PHP version: `google/recaptcha` 1.1.2 → 1.5.2 (deprecations on PHP 8.5).
 
 ## 3. Restructure (rule 3)
 
@@ -51,7 +51,8 @@ docs/
 - [ ] `declare(strict_types=1);` in every PHP file (rule 1).
 - [ ] Move personal data and domains out of code into config (rule 4): sender address and domain in `resources/api/contact.php`, reCAPTCHA site key in `pages/public/public-index.php`.
 - [ ] Remove `pgp.*` translation keys from `resources/json/lang/`.
-- [ ] Add a tracked `config.private.example.php` listing all keys with placeholder values.
+- [x] Add a tracked `config.private.example.php` listing all keys with placeholder values.
+- [ ] Fix the PHP warnings of the baseline: missing `Accept-Language` header (`I18n`), missing `resources/json/photo/` folder, non-public `PhotoAlbumCatalog::__wakeup()`. Then let the smoke tests fail on any PHP warning or deprecation.
 
 ## 5. Language and UI
 

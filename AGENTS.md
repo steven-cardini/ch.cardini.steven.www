@@ -26,3 +26,7 @@ When writing or editing code, strictly follow these non-negotiable rules:
 5. **CSRF:** Every POST form MUST include and verify the session CSRF token.
 6. **Language:** All UI texts are German (Swiss spelling without "ß", informal "du") and English, depending on the user.
 7. **Mobile-First:** Every page MUST work on phones and larger screens.
+
+## 3. Tests
+
+Run `resources/php/vendor/bin/phpunit` (needs `composer install` in `resources/php/` and a `config.private.php`, see `config.private.example.php`). GitHub Actions runs the same on every push.
