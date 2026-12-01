@@ -32,7 +32,9 @@ final class ContactForm
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             return $this->i18n->t('form.email.invalid');
         }
-        if (!$this->recaptcha->verify($captcha, $remoteIp)->isSuccess()) {
+        $verification = $this->recaptcha->verify($captcha, $remoteIp);
+        if (!$verification->isSuccess()) {
+            $this->log('reCAPTCHA failed: ' . implode(', ', $verification->getErrorCodes()));
             return $this->i18n->t('form.captcha.invalid');
         }
 
