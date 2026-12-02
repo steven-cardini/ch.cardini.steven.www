@@ -20,14 +20,14 @@
     "buttons.close": "Schliessen",
     "contact.subtitle": "Ich freue mich auf deine Nachricht!",
     "form.button.send": "Nachricht senden",
-    "form.email.invalid": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
-    "form.email.label": "Ihre E-Mail-Adresse *",
-    "form.email.required": "Bitte geben Sie Ihre E-Mail-Adresse an.",
-    "form.fields.required": "Bitte füllen Sie alle erforderlichen Felder aus.",
-    "form.message.label": "Ihre Nachricht *",
-    "form.message.required": "Bitte geben Sie eine Nachricht ein.",
-    "form.name.label": "Ihr Name *",
-    "form.name.required": "Bitte geben Sie Ihren Namen an.",
+    "form.email.invalid": "Bitte überprüfe deine E-Mail-Adresse.",
+    "form.email.label": "Deine E-Mail-Adresse *",
+    "form.email.required": "Bitte gib deine E-Mail-Adresse an.",
+    "form.fields.required": "Bitte fülle alle erforderlichen Felder aus.",
+    "form.message.label": "Deine Nachricht *",
+    "form.message.required": "Bitte gib eine Nachricht ein.",
+    "form.name.label": "Dein Name *",
+    "form.name.required": "Bitte gib deinen Namen an.",
     "form.no.response": "Es tut mir leid, mein Mailserver antwortet gerade nicht. Bitte versuche es später nochmals!",
     "form.rejected": "Deine Nachricht konnte nicht gesendet werden. Bitte warte einen Moment und versuche es nochmals.",
     "form.send.error": "Der E-Mail-Server konnte nicht erreicht werden.",
@@ -71,7 +71,7 @@
                 "In Zusammenarbeit mit meinem Hosting-Provider bemühe ich mich, die Datenbanken so gut wie möglich vor fremden Zugriffen, Verlusten, Missbrauch oder vor Fälschung zu schützen.",
                 "Beim Zugriff auf meine Webseite werden folgende Daten auf dem Webserver gespeichert: IP-Adresse, Datum, Uhrzeit, Browser-Anfrage und allg. übertragene Informationen zum Betriebssystem resp. Browser. Diese Nutzungsdaten bilden die Basis für statistische, anonyme Auswertungen, so dass Trends erkennbar sind, anhand derer ich meine Seite entsprechend verbessern kann.",
                 "Diese Website verwendet nur technisch notwendige Cookies: eines schützt das Kontaktformular vor Missbrauch, eines speichert die gewählte Sprache. Sie werden nicht für Tracking verwendet.",
-                "Bei der freiwilligen Kontaktaufnahme wird Ihre E-Mail-Adresse an einem separaten Ort gespeichert. Sie haben jederzeit die Möglichkeit, Ihre Speicherung auf Antrag wieder rückgängig zu machen."
+                "Bei der freiwilligen Kontaktaufnahme wird deine E-Mail-Adresse an einem separaten Ort gespeichert. Du hast jederzeit die Möglichkeit, die Speicherung auf Antrag wieder rückgängig zu machen."
             ]
         }
     ],
