@@ -28,8 +28,10 @@
     "form.message.required": "Bitte geben Sie eine Nachricht ein.",
     "form.name.label": "Ihr Name *",
     "form.name.required": "Bitte geben Sie Ihren Namen an.",
+    "form.no.response": "Es tut mir leid, mein Mailserver antwortet gerade nicht. Bitte versuche es später nochmals!",
     "form.rejected": "Deine Nachricht konnte nicht gesendet werden. Bitte warte einen Moment und versuche es nochmals.",
     "form.send.error": "Der E-Mail-Server konnte nicht erreicht werden.",
+    "form.sent": "Vielen Dank für deine Mitteilung!",
     "form.session.expired": "Deine Sitzung ist abgelaufen. Bitte kopiere deine Nachricht, lade die Seite neu und versuche es nochmals.",
     "html.title": "Steven Cardinis persönliche Website",
     "impressum.sections": [

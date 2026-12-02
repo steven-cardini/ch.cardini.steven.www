@@ -64,7 +64,7 @@ docs/
 
 ## 5. Language and UI
 
-- [ ] Move hard-coded JS messages into translation files (rule 6).
+- [x] Move hard-coded JS messages into translation files (rule 6): the template passes them to JS as `data-` attributes.
 - [ ] German texts (contact form, impressum) use the formal "Sie"; change to informal "du" (rule 6).
 - [ ] Check all pages on phone and desktop widths (rule 7).
 - [ ] Remove unused rules from `public/css/style.css` (`.photo-hover` is unused; likely also `.team-member`, `aside.clients`, `.photo-modal`).

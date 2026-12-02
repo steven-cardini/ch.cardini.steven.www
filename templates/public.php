@@ -201,7 +201,7 @@
             </div>
             
 
-            <div id="success"></div>
+            <div id="success" data-sent-message="<?= e($i18n->t('form.sent')) ?>" data-error-message="<?= e($i18n->t('form.no.response')) ?>" data-close-label="<?= e($i18n->t('buttons.close')) ?>"></div>
             <div class="row" id="contact-container">
                 <div class="col-lg-12">
                     <form name="sentMessage" id="contactForm" novalidate>
@@ -218,7 +218,7 @@
                                     <p class="help-block text-danger"></p>
                                 </div>
                                 <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="<?= e($i18n->t('form.email.label')) ?>" id="email" required data-validation-required-message="<?= e($i18n->t('form.email.required')) ?>">
+                                    <input type="email" class="form-control" placeholder="<?= e($i18n->t('form.email.label')) ?>" id="email" required data-validation-required-message="<?= e($i18n->t('form.email.required')) ?>" data-validation-validemail-message="<?= e($i18n->t('form.email.invalid')) ?>">
                                     <p class="help-block text-danger"></p>
                                 </div>
                                 <input type="hidden" id="csrf_token" value="<?= e($csrfToken) ?>">

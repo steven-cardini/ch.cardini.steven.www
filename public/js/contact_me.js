@@ -37,7 +37,7 @@ $(function() {
                       $('#contact-container').fadeOut(1500, function () {
                         $(this).remove();
                       });
-                      showAlert("success", getMessage("contactform.sent"));
+                      showAlert("success", $('#success').data('sentMessage'));
                       // clear all fields
                       $('#contactForm').trigger("reset");
                     } else {
@@ -47,7 +47,7 @@ $(function() {
                     
                 },
                 error: function() {
-                    showAlert("danger", getMessage("contactform.error"));
+                    showAlert("danger", $('#success').data('errorMessage'));
                 },
             });
         },
@@ -61,7 +61,7 @@ function showAlert(type, text) {
     $('#success').empty().append(
         $('<div class="alert alert-dismissible">').addClass('alert-' + type)
             .append($('<strong>').text(text))
-            .append($('<button type="button" class="btn-close" data-bs-dismiss="alert">').attr('aria-label', getMessage("close")))
+            .append($('<button type="button" class="btn-close" data-bs-dismiss="alert">').attr('aria-label', $('#success').data('closeLabel')))
     );
 }
 
