@@ -83,7 +83,7 @@ Goal: make the website better found through search engines.
 - [x] Unique `<title>` and meta description per page and language.
 - [x] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
 - [x] `robots.txt` and `sitemap.xml` (language variants included).
-- [ ] Open Graph and Twitter card meta tags.
+- [x] Open Graph and Twitter card meta tags.
 - [ ] Structured data (schema.org `Person`) with the public profile links.
 - [ ] Semantic headings (one `h1` per page), `alt` texts on images.
 - [ ] Page speed: compress and size images, cache headers, minified CSS/JS (check with Lighthouse).

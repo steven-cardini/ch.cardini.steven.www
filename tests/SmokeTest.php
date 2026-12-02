@@ -103,6 +103,11 @@ final class SmokeTest extends TestCase
         foreach (['en' => '/en', 'de' => '/de', 'x-default' => '/'] as $hreflang => $path) {
             $this->assertStringContainsString("<link rel=\"alternate\" hreflang=\"$hreflang\" href=\"$baseUrl$path\">", $body);
         }
+        $this->assertStringContainsString("<meta property=\"og:url\" content=\"$baseUrl/$lang\">", $body);
+        preg_match('#<title>(.+)</title>#', $body, $title);
+        $this->assertStringContainsString("<meta property=\"og:title\" content=\"$title[1]\">", $body);
+        preg_match('#<meta property="og:image" content="' . preg_quote($baseUrl) . '(/[^"]+)">#', $body, $image);
+        $this->assertSame(200, $this->request('GET', $image[1])[0], 'og:image');
         if ($lang === 'en') {
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);

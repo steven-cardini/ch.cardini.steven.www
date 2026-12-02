@@ -16,6 +16,12 @@
     <link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e("$baseUrl/$lang") ?>">
 <?php endforeach ?>
     <link rel="alternate" hreflang="x-default" href="<?= e("$baseUrl/") ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?= e("$baseUrl/$i18n->lang") ?>">
+    <meta property="og:title" content="<?= e($i18n->t('html.title')) ?>">
+    <meta property="og:description" content="<?= e($i18n->t('meta.description')) ?>">
+    <meta property="og:image" content="<?= e("$baseUrl/img/header-bg.jpg") ?>">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="shortcut icon" type="image/ico" href="/favicon.ico" />
 
     <!-- Bootstrap Core CSS -->
