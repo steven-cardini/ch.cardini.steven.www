@@ -10,6 +10,7 @@ Thumbs.db
 /node_modules/
 /data/
 /public/vendor/
+/version.json
 /public/albums/
 /public/doc/
 /docs/private

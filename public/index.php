@@ -20,6 +20,7 @@ if ($method === 'GET' && $path === '/') {
         'i18n' => new I18n($match[1]),
         'albums' => (new Albums($config['data_dir']))->all(),
         'csrfToken' => $_SESSION['csrf_token'],
+        'version' => version($config['version_file']),
     ]);
 } elseif ($method === 'POST' && $path === '/api/contact') {
     $i18n = new I18n(I18n::detect($_POST['lang'] ?? null));
