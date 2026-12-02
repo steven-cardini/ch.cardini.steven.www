@@ -127,6 +127,26 @@ final class SmokeTest extends TestCase
         }
     }
 
+    public function testRobotsAndSitemap(): void
+    {
+        $baseUrl = (require dirname(__DIR__) . '/config/config.php')['base_url'];
+
+        [$status, $headers, $body] = $this->request('GET', '/robots.txt');
+        $this->assertSame(200, $status);
+        $this->assertMatchesRegularExpression('#^Content-Type: text/plain#mi', $headers);
+        $this->assertSame("User-agent: *\nDisallow: /api/\n\nSitemap: $baseUrl/sitemap.xml\n", $body);
+
+        [$status, $headers, $body] = $this->request('GET', '/sitemap.xml');
+        $this->assertSame(200, $status);
+        $this->assertMatchesRegularExpression('#^Content-Type: application/xml#mi', $headers);
+        $sitemap = new DOMDocument();
+        $this->assertTrue($sitemap->loadXML($body));
+        $this->assertSame('http://www.sitemaps.org/schemas/sitemap/0.9', $sitemap->documentElement->namespaceURI);
+        $locations = array_map(fn (DOMNode $loc): string => $loc->textContent, iterator_to_array($sitemap->getElementsByTagName('loc')));
+        $this->assertSame(["$baseUrl/en", "$baseUrl/de"], $locations);
+        $this->assertSame('', file_get_contents(self::$errorLog), 'PHP errors, warnings or notices');
+    }
+
     public function testContactFormUsesSecureSessionAndCsrfToken(): void
     {
         [, $headers, $body] = $this->request('GET', '/en');
