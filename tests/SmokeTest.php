@@ -98,6 +98,11 @@ final class SmokeTest extends TestCase
         $this->assertStringContainsString('/albums/0a1b2c3d/front/front%20photo.jpg', $body);
         $this->assertStringContainsString('Version 9f8e7d6 (2025-01-02 03:04)', $body);
         $this->assertStringContainsString('© 2016–2025, Steven Cardini', $body);
+        $baseUrl = (require dirname(__DIR__) . '/config/config.php')['base_url'];
+        $this->assertStringContainsString("<link rel=\"canonical\" href=\"$baseUrl/$lang\">", $body);
+        foreach (['en' => '/en', 'de' => '/de', 'x-default' => '/'] as $hreflang => $path) {
+            $this->assertStringContainsString("<link rel=\"alternate\" hreflang=\"$hreflang\" href=\"$baseUrl$path\">", $body);
+        }
         if ($lang === 'en') {
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);

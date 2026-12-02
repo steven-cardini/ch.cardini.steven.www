@@ -80,8 +80,8 @@ docs/
 
 Goal: make the website better found through search engines.
 
-- [ ] Unique `<title>` and meta description per page and language.
-- [ ] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
+- [x] Unique `<title>` and meta description per page and language.
+- [x] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
 - [ ] `robots.txt` and `sitemap.xml` (language variants included).
 - [ ] Open Graph and Twitter card meta tags.
 - [ ] Structured data (schema.org `Person`) with the public profile links.

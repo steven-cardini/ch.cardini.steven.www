@@ -13,10 +13,11 @@
     "about.item4.description": "I studied computer science in addition to my job. I majored in the areas of computer vision and artificial intelligence",
     "about.item4.link": "My Bachelor Thesis",
     "about.item4.title": "Computer Science",
-    "about.item5.description": "I am currently working as a software engineer in order to develop solutions that bring great value to the customers.",
+    "about.item5.description": "I am currently working as a software architect in order to develop solutions that bring great value to the customers.",
     "about.item5.link": "My open source code",
-    "about.item5.title": "Software Engineering",
-    "about.subtitle": "Scientist and Software Engineer",
+    "about.item5.period": "since 2018",
+    "about.item5.title": "Software Engineering and Architecture",
+    "about.subtitle": "Scientist and Software Architect",
     "buttons.close": "Close",
     "contact.subtitle": "I'm looking forward to your message!",
     "form.button.send": "Send Message",
@@ -33,7 +34,7 @@
     "form.send.error": "The mail server could not be reached.",
     "form.sent": "Thanks for your message!",
     "form.session.expired": "Your session has expired. Please copy your message, reload the page and try again.",
-    "html.title": "Steven Cardini's personal website",
+    "html.title": "Steven Cardini – Scientist and Software Architect",
     "impressum.sections": [
         {
             "title": "Responsibility for the website",

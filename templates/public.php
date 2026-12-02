@@ -11,6 +11,11 @@
     <meta name="robots" content="noimageindex">
 
     <title><?= e($i18n->t('html.title')) ?></title>
+    <link rel="canonical" href="<?= e("$baseUrl/$i18n->lang") ?>">
+<?php foreach (I18n::LANGUAGES as $lang): ?>
+    <link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e("$baseUrl/$lang") ?>">
+<?php endforeach ?>
+    <link rel="alternate" hreflang="x-default" href="<?= e("$baseUrl/") ?>">
     <link rel="shortcut icon" type="image/ico" href="/favicon.ico" />
 
     <!-- Bootstrap Core CSS -->
@@ -145,7 +150,7 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2018</h4>
+                                    <h4><?= e($i18n->t('about.item5.period')) ?></h4>
                                     <h4 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h4>
                                 </div>
                                 <div class="timeline-body">
