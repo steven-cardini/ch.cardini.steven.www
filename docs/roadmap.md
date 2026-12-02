@@ -72,3 +72,16 @@ docs/
 
 - [ ] Update `AGENTS.md` (paths, config files).
 - [ ] Add a short `README.md` (local setup, tests, deployment steps without hosting details).
+
+## 7. SEO
+
+Goal: make the website better found through search engines.
+
+- [ ] Unique `<title>` and meta description per page and language.
+- [ ] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
+- [ ] `robots.txt` and `sitemap.xml` (language variants included).
+- [ ] Open Graph and Twitter card meta tags.
+- [ ] Structured data (schema.org `Person`) with the public profile links.
+- [ ] Semantic headings (one `h1` per page), `alt` texts on images.
+- [ ] Page speed: compress and size images, cache headers, minified CSS/JS (check with Lighthouse).
+- [ ] Register the site in Google Search Console and Bing Webmaster Tools (owner).
