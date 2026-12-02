@@ -1,13 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "vendor": "rm -rf public/vendor && mkdir -p public/vendor/font-awesome public/vendor/jquery-easing public/vendor/galleria && cp -R node_modules/bootstrap/dist public/vendor/bootstrap && cp -R node_modules/font-awesome/css node_modules/font-awesome/fonts public/vendor/font-awesome/ && cp -R node_modules/jquery/dist public/vendor/jquery && cp node_modules/jquery.easing/jquery.easing.min.js public/vendor/jquery-easing/ && cp -R node_modules/galleria/dist/galleria.min.js node_modules/galleria/dist/themes public/vendor/galleria/"
+    "vendor": "rm -rf public/vendor && mkdir -p public/vendor/font-awesome public/vendor/galleria && cp -R node_modules/bootstrap/dist public/vendor/bootstrap && cp -R node_modules/font-awesome/css node_modules/font-awesome/fonts public/vendor/font-awesome/ && cp -R node_modules/jquery/dist public/vendor/jquery && cp -R node_modules/galleria/dist/galleria.min.js node_modules/galleria/dist/themes public/vendor/galleria/"
   },
   "dependencies": {
-    "bootstrap": "3.3.6",
-    "font-awesome": "4.6.3",
-    "galleria": "1.4.5",
-    "jquery": "1.12.4",
-    "jquery.easing": "1.3.2"
+    "bootstrap": "5.3.9",
+    "font-awesome": "4.7.0",
+    "galleria": "1.6.0",
+    "jquery": "3.8.0"
   }
 }

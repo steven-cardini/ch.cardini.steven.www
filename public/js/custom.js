@@ -21,6 +21,8 @@ function getMessage (key) {
           return "Vielen Dank für Deine Mitteilung!";
         case "contactform.error":
           return "Es tut mir leid, mein Mailserver antwortet gerade nicht. Bitte versuche es später nochmals!";
+        case "close":
+          return "Schliessen";
         default:
           return "Unbestimmbarer Fehler";
       }
@@ -32,6 +34,8 @@ function getMessage (key) {
           return "Thanks for your message!";
         case "contactform.error":
           return "Sorry, it seems that my mail server is not responding. Please try again later!";
+        case "close":
+          return "Close";
         default:
           return "Undefined Error";
       }

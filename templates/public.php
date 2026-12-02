@@ -5,7 +5,6 @@
 <head>
 
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= e($i18n->t('meta.description')) ?>">
     <meta name="author" content="Steven Cardini">
@@ -30,48 +29,31 @@
     <!-- Theme CSS -->
     <link href="/css/style.css" rel="stylesheet">
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
 </head>
 
-<body id="page-top" class="index">
+<body id="page-top" class="index" data-bs-spy="scroll" data-bs-target="#mainNav">
 
     <!-- Navigation -->
-    <nav id="mainNav" class="navbar navbar-default navbar-custom navbar-fixed-top">
+    <nav id="mainNav" class="navbar navbar-expand-md navbar-custom fixed-top">
         <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header page-scroll">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span> Menu <i class="fa fa-bars"></i>
-                </button>
-                <a class="navbar-brand page-scroll" href="#page-top">Steven Cardini</a>
-            </div>
-
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="hidden">
-                        <a href="#page-top"></a>
+            <a class="navbar-brand" href="#page-top">Steven Cardini</a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false">
+                <span class="visually-hidden">Toggle navigation</span> Menu <i class="fa fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><?= e($i18n->t('menu.about')) ?></a>
                     </li>
-                    <li>
-                        <a class="page-scroll" href="#about"><?= e($i18n->t('menu.about')) ?></a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#photos"><?= e($i18n->t('menu.photos')) ?></a>
                     </li>
-                    <li>
-                        <a class="page-scroll" href="#photos"><?= e($i18n->t('menu.photos')) ?></a>
-                    </li>
-                    <li>
-                        <a class="page-scroll" href="#contact"><?= e($i18n->t('menu.contact')) ?></a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact"><?= e($i18n->t('menu.contact')) ?></a>
                     </li>
                 </ul>
             </div>
-            <!-- /.navbar-collapse -->
         </div>
-        <!-- /.container-fluid -->
     </nav>
 
     <!-- Header -->
@@ -88,7 +70,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 text-center">
-                    <a class="page-scroll" href="#contact" title="<?= e($i18n->t('menu.contact')) ?>"><i class="fa fa-envelope-square fa-3x" aria-hidden="true"></i></a>
+                    <a href="#contact" title="<?= e($i18n->t('menu.contact')) ?>"><i class="fa fa-envelope-square fa-3x" aria-hidden="true"></i></a>
                     <a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a>
                     <a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing-square fa-3x" aria-hidden="true"></i></a>
                     <a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github-square fa-3x" aria-hidden="true"></i></a>
@@ -101,7 +83,7 @@
                     <ul class="timeline">
                         <li>
                             <div class="timeline-image">
-                                <img class="img-circle img-responsive" src="/img/about/dna-163466_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/dna-163466_200.jpg" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
@@ -115,7 +97,7 @@
                         </li>
                         <li class="timeline-inverted">
                             <div class="timeline-image">
-                                <img class="img-circle img-responsive" src="/img/about/bacteria-67659_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/bacteria-67659_200.jpg" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
@@ -130,7 +112,7 @@
                         </li>
                         <li>
                             <div class="timeline-image">
-                                <img class="img-circle img-responsive" src="/img/about/flag-1192646_640.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/flag-1192646_640.jpg" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
@@ -144,7 +126,7 @@
                         </li>
                         <li class="timeline-inverted">
                             <div class="timeline-image">
-                                <img class="img-circle img-responsive" src="/img/about/3.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/3.jpg" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
@@ -159,7 +141,7 @@
                         </li>
                         <li>
                             <div class="timeline-image">
-                                <img class="img-circle img-responsive" src="/img/about/matrix-356024_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/matrix-356024_200.jpg" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
@@ -194,8 +176,8 @@
                         ? '/albums/' . rawurlencode((string) $id) . '/front/' . rawurlencode($album['front-photo'])
                         : '/albums/front.png'; ?>
                     <div class="col-md-4 col-sm-6 photo-item">
-                        <a href="#photos-<?= e($id) ?>" class="photo-link" data-toggle="modal">
-                            <img src="<?= e($front) ?>" class="img-responsive" alt="">
+                        <a href="#photos-<?= e($id) ?>" class="photo-link" data-bs-toggle="modal">
+                            <img src="<?= e($front) ?>" class="img-fluid" alt="">
                         </a>
                         <div class="photo-caption">
                             <h4><?= e($album['titles'][$i18n->lang] ?? '') ?></h4>
@@ -240,13 +222,12 @@
                                     <p class="help-block text-danger"></p>
                                 </div>
                                 <input type="hidden" id="csrf_token" value="<?= e($csrfToken) ?>">
-                                <div class="hidden" aria-hidden="true">
+                                <div class="d-none" aria-hidden="true">
                                     <input type="text" id="website" tabindex="-1" autocomplete="off">
                                 </div>
                             </div>
-                            <div class="clearfix"></div>
                             <div class="col-lg-12 text-center">
-                                <button type="submit" class="btn btn-xl"><?= e($i18n->t('form.button.send')) ?>&nbsp;&nbsp;&nbsp;<span class="glyphicon glyphicon-envelope" aria-hidden="true"></span></button>
+                                <button type="submit" class="btn btn-xl"><?= e($i18n->t('form.button.send')) ?>&nbsp;&nbsp;&nbsp;<i class="fa fa-envelope" aria-hidden="true"></i></button>
                             </div>
                         </div>
                     </form>
@@ -261,21 +242,21 @@
             <div class="row">
                 <div class="col-md-6">
                     <ul class="list-inline social-buttons">
-                        <li><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
+                        <li class="list-inline-item"><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
                         </li>
-                        <li><a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing"></i></a>
+                        <li class="list-inline-item"><a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing"></i></a>
                         </li>
-                        <li><a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
+                        <li class="list-inline-item"><a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
                         </li>                    
                     </ul>
                 </div>
                 <div class="col-md-6">
                     <ul class="list-inline quicklinks">
-                        <li>
-                          <a href="#impressum" data-toggle="modal"><?= e($i18n->t('impressum.title')) ?></a>
+                        <li class="list-inline-item">
+                          <a href="#impressum" data-bs-toggle="modal"><?= e($i18n->t('impressum.title')) ?></a>
                         </li>
-                        <li>|</li>
-                        <li>
+                        <li class="list-inline-item">|</li>
+                        <li class="list-inline-item">
                           <?php if ($i18n->lang === 'en'): ?>
                           <a class="switch-language" href="/de">Deutsch</a>
                           <?php else: ?>
@@ -306,8 +287,8 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
         <h4 class="modal-title"><?= e($i18n->t('impressum.title')) ?></h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= e($i18n->t('buttons.close')) ?>"></button>
       </div>
       <div class="modal-body">
         <?php foreach ($i18n->sections('impressum.sections') as $section): ?>
@@ -319,7 +300,7 @@
         <p class="text-muted small">Version <?= e($version['commit']) ?> (<?= e($version['date']) ?>)</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal"><?= e($i18n->t('buttons.close')) ?></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= e($i18n->t('buttons.close')) ?></button>
       </div>
     </div><!-- /.modal-content -->
   </div><!-- /.modal-dialog -->
@@ -331,9 +312,6 @@
 
     <!-- Bootstrap Core JavaScript -->
     <script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
 
     <!-- Galleria JavaScript -->
     <script src="/vendor/galleria/galleria.min.js"></script>

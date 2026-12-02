@@ -4,34 +4,25 @@
  * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap/blob/gh-pages/LICENSE)
  */
 
-(function($) {
-    "use strict"; // Start of use strict
+(function () {
+    "use strict";
 
-    // jQuery for page scrolling feature - requires jQuery Easing plugin
-    $('a.page-scroll').bind('click', function(event) {
-        var $anchor = $(this);
-        $('html, body').stop().animate({
-            scrollTop: ($($anchor.attr('href')).offset().top - 50)
-        }, 1250, 'easeInOutExpo');
-        event.preventDefault();
+    var mainNav = document.getElementById('mainNav');
+    var toggler = mainNav.querySelector('.navbar-toggler');
+
+    // Shrink the navbar once the page is scrolled
+    function shrinkNav() {
+        mainNav.classList.toggle('navbar-shrink', window.scrollY > 100);
+    }
+    shrinkNav();
+    document.addEventListener('scroll', shrinkNav);
+
+    // Close the responsive menu on menu item click
+    mainNav.querySelectorAll('.nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (getComputedStyle(toggler).display !== 'none') {
+                toggler.click();
+            }
+        });
     });
-
-    // Highlight the top nav as scrolling occurs
-    $('body').scrollspy({
-        target: '.navbar-fixed-top',
-        offset: 51
-    });
-
-    // Closes the Responsive Menu on Menu Item Click
-    $('.navbar-collapse ul li a:not(.dropdown-toggle)').click(function() {
-        $('.navbar-toggle:visible').click();
-    });
-
-    // Offset for Main Navigation
-    $('#mainNav').affix({
-        offset: {
-            top: 100
-        }
-    })
-
-})(jQuery); // End of use strict
+})();
