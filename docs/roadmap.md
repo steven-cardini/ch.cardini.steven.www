@@ -39,7 +39,9 @@ docs/
 - [x] Track translation files in `lang/`; remove the city from the impressum.
 - [x] Manage front-end libraries with npm (`package.json`, `package-lock.json`); installed libraries stay untracked. Same versions as on the server (Galleria 1.4.5 instead of 1.4.2, not on npm).
 - [x] Replace reCAPTCHA (Google no longer accepted the classic key) with a honeypot field and a minimum fill time of 3 s, stored in the session.
-- [ ] After deploying (owner): remove `recaptcha_site_key` and `recaptcha_secret` from `config/config.private.php` on the server; delete the key in the reCAPTCHA admin console.
+- [x] After deploying (owner): remove `recaptcha_site_key` and `recaptcha_secret` from `config/config.private.php` on the server; delete the key in the reCAPTCHA admin console.
+- [x] Send contact mails with PHPMailer via SMTP of a mailbox (same as family-wishlist) instead of `mail()`.
+- [x] Before deploying (owner): in `config/config.private.php` on the server, replace `contact_sender` with `smtp` (see `config/config.private.example.php`).
 - [ ] Update the front-end libraries (`npm audit`: XSS advisories for Bootstrap 3.3.6 and jQuery 1.12.4); check the page after each update.
 - [x] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`. Rollback: re-run the workflow of an older commit.
 - [x] Document the server migration: `docs/migration.md`.
