@@ -19,6 +19,7 @@ if ($method === 'GET' && $path === '/') {
     render('public', [
         'i18n' => new I18n($match[1]),
         'baseUrl' => $config['base_url'],
+        'profiles' => $config['profiles'],
         'albums' => (new Albums($config['data_dir']))->all(),
         'csrfToken' => $_SESSION['csrf_token'],
         'version' => version($config['version_file']),

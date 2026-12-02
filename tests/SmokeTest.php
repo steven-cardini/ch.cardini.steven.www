@@ -108,6 +108,13 @@ final class SmokeTest extends TestCase
         $this->assertStringContainsString("<meta property=\"og:title\" content=\"$title[1]\">", $body);
         preg_match('#<meta property="og:image" content="' . preg_quote($baseUrl) . '(/[^"]+)">#', $body, $image);
         $this->assertSame(200, $this->request('GET', $image[1])[0], 'og:image');
+        preg_match('#<script type="application/ld\+json">(.+?)</script>#', $body, $jsonLd);
+        $person = json_decode($jsonLd[1], true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame(['https://schema.org', 'Person', 'Steven Cardini', "$baseUrl/$lang"], [$person['@context'], $person['@type'], $person['name'], $person['url']]);
+        $this->assertStringContainsString("<h3 class=\"section-subheading text-muted\">{$person['jobTitle']}</h3>", $body);
+        foreach ($person['sameAs'] as $profile) {
+            $this->assertStringContainsString("href=\"$profile\"", $body);
+        }
         if ($lang === 'en') {
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);

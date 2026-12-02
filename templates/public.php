@@ -22,6 +22,14 @@
     <meta property="og:description" content="<?= e($i18n->t('meta.description')) ?>">
     <meta property="og:image" content="<?= e("$baseUrl/img/header-bg.jpg") ?>">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json"><?= json_encode([ // Escaping: AGENTS.md rule 2.
+        '@context' => 'https://schema.org',
+        '@type' => 'Person',
+        'name' => 'Steven Cardini',
+        'url' => "$baseUrl/$i18n->lang",
+        'jobTitle' => $i18n->t('about.subtitle'),
+        'sameAs' => array_values($profiles),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR) ?></script>
     <link rel="shortcut icon" type="image/ico" href="/favicon.ico" />
 
     <!-- Bootstrap Core CSS -->
@@ -82,9 +90,9 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <a href="#contact" title="<?= e($i18n->t('menu.contact')) ?>"><i class="fa fa-envelope-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github-square fa-3x" aria-hidden="true"></i></a>
+<?php foreach ($profiles as $name => $url): ?>
+                    <a href="<?= e($url) ?>" target="_blank" title="<?= e($name) ?>"><i class="fa fa-<?= e(strtolower($name)) ?>-square fa-3x" aria-hidden="true"></i></a>
+<?php endforeach ?>
                     <h2 class="section-heading"><?= e($i18n->t('menu.about')) ?></h2>
                     <h3 class="section-subheading text-muted"><?= e($i18n->t('about.subtitle')) ?></h3>
                 </div>
@@ -161,7 +169,7 @@
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item5.description')) ?></p>
-                                    <p class="text-muted"><a href="https://github.com/steven-cardini/" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
+                                    <p class="text-muted"><a href="<?= e($profiles['GitHub']) ?>" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
                                 </div>
                             </div>
                         </li>
@@ -253,12 +261,10 @@
             <div class="row">
                 <div class="col-md-6">
                     <ul class="list-inline social-buttons">
-                        <li class="list-inline-item"><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
+<?php foreach ($profiles as $name => $url): ?>
+                        <li class="list-inline-item"><a href="<?= e($url) ?>" target="_blank" title="<?= e($name) ?>"><i class="fa fa-<?= e(strtolower($name)) ?>"></i></a>
                         </li>
-                        <li class="list-inline-item"><a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing"></i></a>
-                        </li>
-                        <li class="list-inline-item"><a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
-                        </li>                    
+<?php endforeach ?>
                     </ul>
                 </div>
                 <div class="col-md-6">
