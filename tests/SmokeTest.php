@@ -142,12 +142,24 @@ final class SmokeTest extends TestCase
         [, , $body] = $this->request('GET', '/en');
         preg_match_all('#(?:src|href)="(/(?:css|js|img|vendor)/[^"]+)"#', $body, $matches);
         $urls = [...array_unique($matches[1]), '/vendor/galleria/themes/classic/galleria.classic.js'];
+        foreach (preg_grep('#^/(css|js|vendor)/#', $matches[1]) as $url) {
+            $this->assertStringEndsWith('?v=9f8e7d6', $url, 'versioned for long caching');
+        }
 
         $this->assertGreaterThan(10, count($urls));
-        foreach ($urls as $url) {
-            [$status] = $this->request('GET', $url);
-            $this->assertSame(200, $status, $url);
+        for ($i = 0; $i < count($urls); $i++) {
+            [$status, , $content] = $this->request('GET', $urls[$i]);
+            $this->assertSame(200, $status, $urls[$i]);
+            $path = (string) parse_url($urls[$i], PHP_URL_PATH);
+            if (str_ends_with($path, '.css')) {
+                // First URL of each font src (browsers use the first supported format) and background images.
+                preg_match_all('#(?:src:\s*|background(?:-image)?:[^;}]*?)url\([\'"]?([^\'")]+)#', $content, $references);
+                foreach (preg_grep('#^data:#', $references[1], PREG_GREP_INVERT) as $reference) {
+                    $urls[] = dirname($path) . '/' . strtok($reference, '#');
+                }
+            }
         }
+        $this->assertContains('/css/../img/header-bg.webp', $urls);
     }
 
     public function testRobotsAndSitemap(): void

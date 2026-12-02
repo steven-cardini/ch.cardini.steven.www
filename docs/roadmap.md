@@ -86,5 +86,6 @@ Goal: make the website better found through search engines.
 - [x] Open Graph and Twitter card meta tags.
 - [x] Structured data (schema.org `Person`) with the public profile links.
 - [x] Semantic headings (one `h1` per page), `alt` texts on images.
-- [ ] Page speed: compress and size images, cache headers, minified CSS/JS (check with Lighthouse).
+- [x] Page speed (Lighthouse): images as WebP (smaller header photo on phones, lazy loading), fonts self-hosted via npm instead of Google Fonts (Noto Serif replaces Droid Serif), cache headers in `public/.htaccess` with `?v=<commit>` URLs. Minifying skipped: saves ~3 KiB after compression.
+- [ ] After deploying (owner): static files are served by nginx, which ignores `public/.htaccess`; let Apache serve them (hosting panel) and check that `curl -I <site>/css/style.css?v=1` returns `Cache-Control: max-age=31536000, immutable`.
 - [ ] Register the site in Google Search Console and Bing Webmaster Tools (owner).

@@ -5,3 +5,11 @@ ServerSignature Off
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
+
+# Static files: one year if the URL is versioned (?v=<commit>, see templates/public.php), otherwise one week.
+<If "%{REQUEST_URI} =~ /\.(css|js|woff2|webp|jpg|jpeg|png|gif|ico|pdf)$/ && %{QUERY_STRING} =~ /^v=/">
+    Header set Cache-Control "max-age=31536000, immutable"
+</If>
+<ElseIf "%{REQUEST_URI} =~ /\.(css|js|woff2|webp|jpg|jpeg|png|gif|ico|pdf)$/">
+    Header set Cache-Control "max-age=604800"
+</ElseIf>
