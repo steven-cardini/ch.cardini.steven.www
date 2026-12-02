@@ -97,8 +97,10 @@ final class ContactFormTest extends TestCase
         $this->assertSame((new I18n('en'))->t('form.session.expired'), $this->form()->submit(self::VALID, $this->session));
 
         $this->assertCount(1, $this->mails);
-        [$to, , $text, $headers] = $this->mails[0];
+        [$to, $subject, $text, $headers] = $this->mails[0];
         $this->assertSame('owner@example.com', $to);
+        $this->assertSame('Neue Nachricht über das Kontaktformular', iconv_mime_decode($subject));
+        $this->assertMatchesRegularExpression('#^[\x20-\x7e]+$#', $subject);
         $this->assertStringContainsString("Nachricht von Ann\r\n", $text);
         $this->assertStringEndsWith("\r\nHi", $text);
         $this->assertStringContainsString("From: noreply@example.com\r\n", $headers);
