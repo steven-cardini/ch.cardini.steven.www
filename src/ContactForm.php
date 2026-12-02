@@ -43,11 +43,15 @@ final class ContactForm
             return $this->i18n->t('form.rejected');
         }
 
-        $headers = "Content-Type: text/plain; charset=UTF-8\r\n"
+        $headers = "MIME-Version: 1.0\r\n"
+            . "Content-Type: text/plain; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: 8bit\r\n"
             . "From: {$this->config['contact_sender']}\r\n"
             . "Reply-To: $email\r\n";
+        // RFC 2047: mail headers must be ASCII.
+        $subject = '=?UTF-8?B?' . base64_encode('Neue Nachricht über das Kontaktformular') . '?=';
         $text = "Nachricht von $name\r\n" . str_repeat('-', 53) . "\r\n$message";
-        if (!($this->mail)($this->config['contact_email'], 'Neue Nachricht über das Kontaktformular', $text, $headers)) {
+        if (!($this->mail)($this->config['contact_email'], $subject, $text, $headers)) {
             return $this->i18n->t('form.send.error');
         }
 
