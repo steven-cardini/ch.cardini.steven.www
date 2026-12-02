@@ -67,6 +67,10 @@ docs/
 - [ ] Move hard-coded JS messages into translation files (rule 6).
 - [ ] German texts (contact form, impressum) use the formal "Sie"; change to informal "du" (rule 6).
 - [ ] Check all pages on phone and desktop widths (rule 7).
+- [ ] Remove unused rules from `public/css/style.css` (`.photo-hover` is unused; likely also `.team-member`, `aside.clients`, `.photo-modal`).
+- [ ] Fix `webkit-tap-highlight-color` in `public/css/style.css` (missing leading `-`, so browsers ignore it; fixing it changes the tap highlight on phones).
+- [ ] Use `min-width: 768px` instead of `767px` for `#photo` in `public/css/style.css`, like all other breakpoints.
+- [ ] Remove the overridden `text-transform: uppercase` in `footer ul.quicklinks`.
 
 ## 6. Documentation
 
