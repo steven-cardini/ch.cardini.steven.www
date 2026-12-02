@@ -164,6 +164,11 @@ h4 {
   --bs-modal-width: 600px;
 }
 
+#impressum h3 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 .img-centered {
   margin: 0 auto;
 }
@@ -198,7 +203,13 @@ h4 {
 .btn-xl {
   border-radius: 3px;
   font-size: 18px;
-  padding: 20px 40px;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .btn-xl {
+    padding: 20px 40px;
+  }
 }
 
 .navbar-custom {
@@ -275,6 +286,9 @@ h4 {
     -webkit-transition: all 0.3s;
     -moz-transition: all 0.3s;
     transition: all 0.3s;
+  }
+  .navbar-custom:not(.navbar-shrink) .navbar-brand {
+    color: white;
   }
   .navbar-custom .navbar-nav {
     --bs-nav-link-padding-y: 15px;
