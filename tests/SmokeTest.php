@@ -5,7 +5,7 @@ declare(strict_types=1);
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-// Requests against the PHP built-in server with album data from tests/fixtures/data/.
+// Requests against the PHP built-in server with album data from tests/fixtures/data/ and tests/fixtures/version.json.
 final class SmokeTest extends TestCase
 {
     private static mixed $server;
@@ -27,7 +27,7 @@ final class SmokeTest extends TestCase
             [['file', '/dev/null', 'r'], ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w']],
             $pipes,
             $root,
-            ['DATA_DIR' => __DIR__ . '/fixtures/data'] + getenv(),
+            ['DATA_DIR' => __DIR__ . '/fixtures/data', 'VERSION_FILE' => __DIR__ . '/fixtures/version.json'] + getenv(),
         );
 
         [$host, $port] = explode(':', $address);
@@ -96,6 +96,8 @@ final class SmokeTest extends TestCase
         $this->assertStringNotContainsString('Missing translation', $body);
         $this->assertStringEndsWith("</html>\n", $body);
         $this->assertStringContainsString('/albums/0a1b2c3d/front/front%20photo.jpg', $body);
+        $this->assertStringContainsString('Version 9f8e7d6 (2025-01-02 03:04)', $body);
+        $this->assertStringContainsString('Copyright &copy; 2025 Steven Cardini', $body);
         if ($lang === 'en') {
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);

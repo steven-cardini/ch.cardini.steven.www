@@ -260,7 +260,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-4">
-                    <span class="copyright">Copyright &copy; 2017 Steven Cardini</span>
+                    <span class="copyright">Copyright &copy; <?= e(substr($version['date'], 0, 4)) ?> Steven Cardini</span>
                 </div>
                 <div class="col-md-4">
                     <ul class="list-inline social-buttons">
@@ -319,6 +319,7 @@
         <p><?= e($paragraph) ?></p>
         <?php endforeach; ?>
         <?php endforeach; ?>
+        <p class="text-muted small">Version <?= e($version['commit']) ?> (<?= e($version['date']) ?>)</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal"><?= e($i18n->t('buttons.close')) ?></button>

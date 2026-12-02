@@ -15,6 +15,14 @@ function render(string $template, array $variables): void
     require dirname(__DIR__) . "/templates/$template.php";
 }
 
+/** @return array{commit: string, date: string} written by the deploy job (.github/workflows/ci.yml); "dev" and now without it */
+function version(string $file): array
+{
+    return is_file($file)
+        ? json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR)
+        : ['commit' => 'dev', 'date' => date('Y-m-d H:i')];
+}
+
 function start_session(): void
 {
     session_start([

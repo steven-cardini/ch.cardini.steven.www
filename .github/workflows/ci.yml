@@ -24,7 +24,7 @@ jobs:
       - run: cp config/config.private.example.php config/config.private.php
       - run: vendor/bin/phpunit
 
-  # Branch deploy = master plus installed dependencies; the hosting pulls it.
+  # Branch deploy = master plus installed dependencies and version.json (shown in the impressum); the hosting pulls it.
   deploy:
     needs: test
     if: github.ref == 'refs/heads/master'
@@ -47,7 +47,8 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --force vendor public/vendor
+          TZ=Europe/Zurich git log -1 --date=format-local:'%Y-%m-%d %H:%M' --format='{"commit":"%h","date":"%cd"}' > version.json
+          git add --force vendor public/vendor version.json
           parent=$(git ls-remote origin refs/heads/deploy | cut -f1)
           if [ -n "$parent" ]; then git fetch --quiet --depth 1 origin deploy; fi
           commit=$(git commit-tree $(git write-tree) ${parent:+-p $parent} -m "deploy $GITHUB_SHA")
