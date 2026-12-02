@@ -2,29 +2,35 @@
 
 declare(strict_types=1);
 
-use ReCaptcha\ReCaptcha;
-
+// Spam protection: CSRF token, honeypot field "website", minimum fill time.
 final class ContactForm
 {
+    public const int MIN_FILL_SECONDS = 3;
+
     /** @param Closure(string, string, string, string): bool $mail same signature as mail() */
     public function __construct(
         private readonly array $config,
         private readonly I18n $i18n,
-        private readonly ReCaptcha $recaptcha,
         private readonly Closure $mail,
     ) {
     }
 
-    // Returns "OK" or an error message for the user.
-    public function submit(array $input, string $remoteIp): string
+    public static function start(array &$session): void
     {
-        [$name, $email, $message, $captcha] = array_map(
+        $session['csrf_token'] ??= bin2hex(random_bytes(32));
+        $session['form_loaded_at'] = time();
+    }
+
+    // Returns "OK" or an error message for the user.
+    public function submit(array $input, array &$session): string
+    {
+        [$name, $email, $message, $token, $honeypot] = array_map(
             fn (string $key): string => is_string($input[$key] ?? null) ? trim($input[$key]) : '',
-            ['name', 'email', 'message', 'recaptcha'],
+            ['name', 'email', 'message', 'csrf_token', 'website'],
         );
 
-        if ($captcha === '') {
-            return $this->i18n->t('form.captcha.required');
+        if (!isset($session['form_loaded_at']) || !hash_equals((string) ($session['csrf_token'] ?? ''), $token)) {
+            return $this->i18n->t('form.session.expired');
         }
         if ($name === '' || $email === '' || $message === '') {
             return $this->i18n->t('form.fields.required');
@@ -32,10 +38,9 @@ final class ContactForm
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             return $this->i18n->t('form.email.invalid');
         }
-        $verification = $this->recaptcha->verify($captcha, $remoteIp);
-        if (!$verification->isSuccess()) {
-            $this->log('reCAPTCHA failed: ' . implode(', ', $verification->getErrorCodes()));
-            return $this->i18n->t('form.captcha.invalid');
+        if ($honeypot !== '' || time() - $session['form_loaded_at'] < self::MIN_FILL_SECONDS) {
+            $this->log('Contact form rejected: ' . ($honeypot !== '' ? 'honeypot filled' : 'sent too fast'));
+            return $this->i18n->t('form.rejected');
         }
 
         $headers = "Content-Type: text/plain; charset=UTF-8\r\n"
@@ -46,6 +51,7 @@ final class ContactForm
             return $this->i18n->t('form.send.error');
         }
 
+        unset($session['form_loaded_at']);
         $this->log("Contact form sent:\nName: $name, EMail: $email, Message: $message");
         return 'OK';
     }

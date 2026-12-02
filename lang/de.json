@@ -20,8 +20,6 @@
     "buttons.close": "Schliessen",
     "contact.subtitle": "Ich freue mich auf deine Nachricht!",
     "form.button.send": "Nachricht senden",
-    "form.captcha.invalid": "Es gab einen Fehler beim ReCaptcha-Dienst.",
-    "form.captcha.required": "Bitte bestätigen Sie, dass Sie kein Roboter sind.",
     "form.email.invalid": "Bitte überprüfen Sie Ihre E-Mail-Adresse.",
     "form.email.label": "Ihre E-Mail-Adresse *",
     "form.email.required": "Bitte geben Sie Ihre E-Mail-Adresse an.",
@@ -30,7 +28,9 @@
     "form.message.required": "Bitte geben Sie eine Nachricht ein.",
     "form.name.label": "Ihr Name *",
     "form.name.required": "Bitte geben Sie Ihren Namen an.",
+    "form.rejected": "Deine Nachricht konnte nicht gesendet werden. Bitte warte einen Moment und versuche es nochmals.",
     "form.send.error": "Der E-Mail-Server konnte nicht erreicht werden.",
+    "form.session.expired": "Deine Sitzung ist abgelaufen. Bitte kopiere deine Nachricht, lade die Seite neu und versuche es nochmals.",
     "html.title": "Steven Cardinis persönliche Website",
     "impressum.sections": [
         {

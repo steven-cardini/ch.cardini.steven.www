@@ -38,7 +38,8 @@ docs/
 - [x] Serve album data for the gallery via a route instead of generated JSON files.
 - [x] Track translation files in `lang/`; remove the city from the impressum.
 - [x] Manage front-end libraries with npm (`package.json`, `package-lock.json`); installed libraries stay untracked. Same versions as on the server (Galleria 1.4.5 instead of 1.4.2, not on npm).
-- [ ] **Next step:** the contact form fails: Google only accepts the classic reCAPTCHA key after migrating it to a Google Cloud project with billing enabled (log: `data/logs/contact.log`). Decide: (A) migrate the key, no code change; or (B) replace reCAPTCHA with a honeypot field and a minimum fill time (recommended: no third party, less code and config, visitors' IP addresses no longer sent to Google).
+- [x] Replace reCAPTCHA (Google no longer accepted the classic key) with a honeypot field and a minimum fill time of 3 s, stored in the session.
+- [ ] After deploying (owner): remove `recaptcha_site_key` and `recaptcha_secret` from `config/config.private.php` on the server; delete the key in the reCAPTCHA admin console.
 - [ ] Update the front-end libraries (`npm audit`: XSS advisories for Bootstrap 3.3.6 and jQuery 1.12.4); check the page after each update.
 - [x] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`. Rollback: re-run the workflow of an older commit.
 - [x] Document the server migration: `docs/migration.md`.
@@ -47,8 +48,8 @@ docs/
 
 ## 4. Security and guardrails
 
-- [ ] Sessions with secure cookie flags (`HttpOnly`, `Secure`, `SameSite=Strict`).
-- [ ] CSRF token on the contact form (rule 5).
+- [x] Sessions with secure cookie flags (`HttpOnly`, `Secure`, `SameSite=Strict`).
+- [x] CSRF token on the contact form (rule 5).
 - [x] Escape all dynamic output, including `I18n::t()`; markup lives in templates only (rule 2).
 - [x] Remove open redirect in `index.php`.
 - [x] `declare(strict_types=1);` in every PHP file (rule 1), checked by `tests/LintTest.php`.

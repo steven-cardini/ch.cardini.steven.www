@@ -26,7 +26,8 @@ $(function() {
                     name: name,
                     email: email,
                     message: message,
-                    recaptcha: grecaptcha.getResponse(),
+                    csrf_token: $("input#csrf_token").val(),
+                    website: $("input#website").val(),
                     lang: lang
                 },
                 cache: false,
