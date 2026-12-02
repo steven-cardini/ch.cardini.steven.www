@@ -73,18 +73,19 @@ docs/
 
 ## 6. Documentation
 
-- [ ] Update `AGENTS.md` (paths, config files).
-- [ ] Add a short `README.md` (local setup, tests, deployment steps without hosting details).
+- [x] Update `AGENTS.md` (paths, config files).
+- [x] Add a short `README.md` (local setup, tests, deployment steps without hosting details).
 
 ## 7. SEO
 
 Goal: make the website better found through search engines.
 
-- [ ] Unique `<title>` and meta description per page and language.
-- [ ] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
-- [ ] `robots.txt` and `sitemap.xml` (language variants included).
-- [ ] Open Graph and Twitter card meta tags.
-- [ ] Structured data (schema.org `Person`) with the public profile links.
-- [ ] Semantic headings (one `h1` per page), `alt` texts on images.
-- [ ] Page speed: compress and size images, cache headers, minified CSS/JS (check with Lighthouse).
+- [x] Unique `<title>` and meta description per page and language.
+- [x] `<link rel="canonical">` and `hreflang` links between `/de` and `/en`; set `<html lang>` per language.
+- [x] `robots.txt` and `sitemap.xml` (language variants included).
+- [x] Open Graph and Twitter card meta tags.
+- [x] Structured data (schema.org `Person`) with the public profile links.
+- [x] Semantic headings (one `h1` per page), `alt` texts on images.
+- [x] Page speed (Lighthouse): images as WebP (smaller header photo on phones, lazy loading), fonts self-hosted via npm instead of Google Fonts (Noto Serif replaces Droid Serif), cache headers in `public/.htaccess` with `?v=<commit>` URLs. Minifying skipped: saves ~3 KiB after compression.
+- [ ] After deploying (owner): static files are served by nginx, which ignores `public/.htaccess`; let Apache serve them (hosting panel) and check that `curl -I <site>/css/style.css?v=1` returns `Cache-Control: max-age=31536000, immutable`.
 - [ ] Register the site in Google Search Console and Bing Webmaster Tools (owner).

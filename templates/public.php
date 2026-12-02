@@ -1,4 +1,5 @@
 <?php declare(strict_types=1); ?>
+<?php $assetVersion = '?v=' . rawurlencode($version['commit']); // Long browser caching, see public/.htaccess. ?>
 <!DOCTYPE html>
 <html lang="<?= e($i18n->lang) ?>">
 
@@ -11,23 +12,41 @@
     <meta name="robots" content="noimageindex">
 
     <title><?= e($i18n->t('html.title')) ?></title>
+    <link rel="canonical" href="<?= e("$baseUrl/$i18n->lang") ?>">
+<?php foreach (I18n::LANGUAGES as $lang): ?>
+    <link rel="alternate" hreflang="<?= e($lang) ?>" href="<?= e("$baseUrl/$lang") ?>">
+<?php endforeach ?>
+    <link rel="alternate" hreflang="x-default" href="<?= e("$baseUrl/") ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?= e("$baseUrl/$i18n->lang") ?>">
+    <meta property="og:title" content="<?= e($i18n->t('html.title')) ?>">
+    <meta property="og:description" content="<?= e($i18n->t('meta.description')) ?>">
+    <meta property="og:image" content="<?= e("$baseUrl/img/header-bg.jpg") ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json"><?= json_encode([ // Escaping: AGENTS.md rule 2.
+        '@context' => 'https://schema.org',
+        '@type' => 'Person',
+        'name' => 'Steven Cardini',
+        'url' => "$baseUrl/$i18n->lang",
+        'jobTitle' => $i18n->t('about.subtitle'),
+        'sameAs' => array_values($profiles),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR) ?></script>
     <link rel="shortcut icon" type="image/ico" href="/favicon.ico" />
 
     <!-- Bootstrap Core CSS -->
-    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/vendor/bootstrap/css/bootstrap.min.css<?= e($assetVersion) ?>" rel="stylesheet">
 
     <!-- Custom Fonts -->
-    <link href="/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
-    <link href='https://fonts.googleapis.com/css?family=Kaushan+Script' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700' rel='stylesheet' type='text/css'>
+    <link href="/vendor/font-awesome/css/font-awesome.min.css<?= e($assetVersion) ?>" rel="stylesheet" type="text/css">
+<?php foreach (['montserrat/400', 'montserrat/700', 'roboto-slab/400', 'roboto-slab/700', 'noto-serif/400-italic'] as $font): ?>
+    <link href="/vendor/fonts/<?= e($font) ?>.css<?= e($assetVersion) ?>" rel="stylesheet">
+<?php endforeach ?>
 
     <!-- Galleria Theme CSS -->
-    <link type="text/css" rel="stylesheet" href="/vendor/galleria/themes/classic/galleria.classic.css">
+    <link type="text/css" rel="stylesheet" href="/vendor/galleria/themes/classic/galleria.classic.css<?= e($assetVersion) ?>">
     
     <!-- Theme CSS -->
-    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/style.css<?= e($assetVersion) ?>" rel="stylesheet">
 
 </head>
 
@@ -61,6 +80,7 @@
         <div class="container">
             <div class="intro-text">
                 <div class="intro-lead-in"><?= e($i18n->t('intro.title')) ?></div>
+                <h1>Steven Cardini</h1>
             </div>
         </div>
     </header>
@@ -71,11 +91,11 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <a href="#contact" title="<?= e($i18n->t('menu.contact')) ?>"><i class="fa fa-envelope-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing-square fa-3x" aria-hidden="true"></i></a>
-                    <a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github-square fa-3x" aria-hidden="true"></i></a>
+<?php foreach ($profiles as $name => $url): ?>
+                    <a href="<?= e($url) ?>" target="_blank" title="<?= e($name) ?>"><i class="fa fa-<?= e(strtolower($name)) ?>-square fa-3x" aria-hidden="true"></i></a>
+<?php endforeach ?>
                     <h2 class="section-heading"><?= e($i18n->t('menu.about')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('about.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('about.subtitle')) ?></p>
                 </div>
             </div>
             <div class="row">
@@ -83,12 +103,12 @@
                     <ul class="timeline">
                         <li>
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/dna-163466_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/dna-163466_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2007 - 2010</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h4>
+                                    <p class="period">2007 - 2010</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item1.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item1.degree')) ?></p>
@@ -97,12 +117,12 @@
                         </li>
                         <li class="timeline-inverted">
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/bacteria-67659_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/bacteria-67659_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2010 - 2012</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h4>
+                                    <p class="period">2010 - 2012</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item2.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item2.degree')) ?></p>
@@ -112,12 +132,12 @@
                         </li>
                         <li>
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/flag-1192646_640.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/flag-1192646_640.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2012 - 2017</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h4>
+                                    <p class="period">2012 - 2017</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item3.description')) ?></p>
@@ -126,12 +146,12 @@
                         </li>
                         <li class="timeline-inverted">
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/3.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/3.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2013 - 2017</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item4.title')) ?></h4>
+                                    <p class="period">2013 - 2017</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item4.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item4.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item4.degree')) ?></p>
@@ -141,16 +161,16 @@
                         </li>
                         <li>
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/matrix-356024_200.jpg" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/matrix-356024_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2018</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h4>
+                                    <p class="period"><?= e($i18n->t('about.item5.period')) ?></p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item5.description')) ?></p>
-                                    <p class="text-muted"><a href="https://github.com/steven-cardini/" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
+                                    <p class="text-muted"><a href="<?= e($profiles['GitHub']) ?>" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
                                 </div>
                             </div>
                         </li>
@@ -166,7 +186,7 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="section-heading"><?= e($i18n->t('menu.photos')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('photos.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('photos.subtitle')) ?></p>
                 </div>
             </div>
             <div class="row">
@@ -177,10 +197,10 @@
                         : '/albums/front.png'; ?>
                     <div class="col-md-4 col-sm-6 photo-item">
                         <a href="#photos-<?= e($id) ?>" class="photo-link" data-bs-toggle="modal">
-                            <img src="<?= e($front) ?>" class="img-fluid" alt="">
+                            <img src="<?= e($front) ?>" class="img-fluid" loading="lazy" alt="<?= e($album['titles'][$i18n->lang] ?? '') ?>">
                         </a>
                         <div class="photo-caption">
-                            <h4><?= e($album['titles'][$i18n->lang] ?? '') ?></h4>
+                            <h3><?= e($album['titles'][$i18n->lang] ?? '') ?></h3>
                             <p class="text-muted"><?= e($album['captions'][$i18n->lang] ?? '') ?></p>
                         </div>
                     </div>
@@ -196,7 +216,7 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="section-heading"><?= e($i18n->t('menu.contact')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('contact.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('contact.subtitle')) ?></p>
                 </div>
             </div>
             
@@ -242,12 +262,10 @@
             <div class="row">
                 <div class="col-md-6">
                     <ul class="list-inline social-buttons">
-                        <li class="list-inline-item"><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
+<?php foreach ($profiles as $name => $url): ?>
+                        <li class="list-inline-item"><a href="<?= e($url) ?>" target="_blank" title="<?= e($name) ?>"><i class="fa fa-<?= e(strtolower($name)) ?>"></i></a>
                         </li>
-                        <li class="list-inline-item"><a href="https://www.xing.com/profile/Steven_Cardini" target="_blank" title="Xing"><i class="fa fa-xing"></i></a>
-                        </li>
-                        <li class="list-inline-item"><a href="https://github.com/steven-cardini/" target="_blank" title="GitHub"><i class="fa fa-github"></i></a>
-                        </li>                    
+<?php endforeach ?>
                     </ul>
                 </div>
                 <div class="col-md-6">
@@ -287,7 +305,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h4 class="modal-title"><?= e($i18n->t('impressum.title')) ?></h4>
+        <h2 class="modal-title"><?= e($i18n->t('impressum.title')) ?></h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= e($i18n->t('buttons.close')) ?>"></button>
       </div>
       <div class="modal-body">
@@ -308,23 +326,23 @@
 
 
     <!-- jQuery -->
-    <script src="/vendor/jquery/jquery.min.js"></script>
+    <script src="/vendor/jquery/jquery.min.js<?= e($assetVersion) ?>"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="/vendor/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/vendor/bootstrap/js/bootstrap.min.js<?= e($assetVersion) ?>"></script>
 
     <!-- Galleria JavaScript -->
-    <script src="/vendor/galleria/galleria.min.js"></script>
+    <script src="/vendor/galleria/galleria.min.js<?= e($assetVersion) ?>"></script>
 
     <!-- Theme JavaScript -->
-    <script src="/js/agency.js"></script>
+    <script src="/js/agency.js<?= e($assetVersion) ?>"></script>
 
     <!-- Custom JavaScript -->
-    <script src="/js/custom.js"></script>
+    <script src="/js/custom.js<?= e($assetVersion) ?>"></script>
 
     <!-- Contact Form JavaScript -->
-    <script src="/js/jqBootstrapValidation.js"></script>
-    <script src="/js/contact_me.js"></script>
+    <script src="/js/jqBootstrapValidation.js<?= e($assetVersion) ?>"></script>
+    <script src="/js/contact_me.js<?= e($assetVersion) ?>"></script>
     
 </body>
 

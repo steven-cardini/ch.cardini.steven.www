@@ -18,10 +18,18 @@ if ($method === 'GET' && $path === '/') {
     session_write_close();
     render('public', [
         'i18n' => new I18n($match[1]),
+        'baseUrl' => $config['base_url'],
+        'profiles' => $config['profiles'],
         'albums' => (new Albums($config['data_dir']))->all(),
         'csrfToken' => $_SESSION['csrf_token'],
         'version' => version($config['version_file']),
     ]);
+} elseif ($method === 'GET' && $path === '/robots.txt') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    render('robots', ['baseUrl' => $config['base_url']]);
+} elseif ($method === 'GET' && $path === '/sitemap.xml') {
+    header('Content-Type: application/xml; charset=UTF-8');
+    render('sitemap', ['baseUrl' => $config['base_url']]);
 } elseif ($method === 'POST' && $path === '/api/contact') {
     $i18n = new I18n(I18n::detect($_POST['lang'] ?? null));
     start_session();

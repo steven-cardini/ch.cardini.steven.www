@@ -13,10 +13,11 @@
     "about.item4.description": "Berufsbegleitend habe ich Informatik studiert und mich in den Bereichen Computer Vision und künstliche Intelligenz vertieft.",
     "about.item4.link": "Meine Bachelor-Thesis",
     "about.item4.title": "Informatik",
-    "about.item5.description": "Aktuell engagiere ich mich als Softwareentwickler für die Realisierung von Lösungen, welche den Kunden echten Mehrwert bieten.",
+    "about.item5.description": "Aktuell engagiere ich mich als Software-Architekt für die Realisierung von Lösungen, welche den Kunden echten Mehrwert bieten.",
     "about.item5.link": "Mein Open Source Code",
-    "about.item5.title": "Software Engineering",
-    "about.subtitle": "Biologe und Softwareentwickler",
+    "about.item5.period": "seit 2018",
+    "about.item5.title": "Software Engineering und Architektur",
+    "about.subtitle": "Biologe und Software-Architekt",
     "buttons.close": "Schliessen",
     "contact.subtitle": "Ich freue mich auf deine Nachricht!",
     "form.button.send": "Nachricht senden",
@@ -33,7 +34,7 @@
     "form.send.error": "Der E-Mail-Server konnte nicht erreicht werden.",
     "form.sent": "Vielen Dank für deine Mitteilung!",
     "form.session.expired": "Deine Sitzung ist abgelaufen. Bitte kopiere deine Nachricht, lade die Seite neu und versuche es nochmals.",
-    "html.title": "Steven Cardinis persönliche Website",
+    "html.title": "Steven Cardini – Biologe und Software-Architekt",
     "impressum.sections": [
         {
             "title": "Verantwortung für die Website",

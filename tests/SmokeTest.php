@@ -98,7 +98,35 @@ final class SmokeTest extends TestCase
         $this->assertStringContainsString('/albums/0a1b2c3d/front/front%20photo.jpg', $body);
         $this->assertStringContainsString('Version 9f8e7d6 (2025-01-02 03:04)', $body);
         $this->assertStringContainsString('© 2016–2025, Steven Cardini', $body);
+        $baseUrl = (require dirname(__DIR__) . '/config/config.php')['base_url'];
+        $this->assertStringContainsString("<link rel=\"canonical\" href=\"$baseUrl/$lang\">", $body);
+        foreach (['en' => '/en', 'de' => '/de', 'x-default' => '/'] as $hreflang => $path) {
+            $this->assertStringContainsString("<link rel=\"alternate\" hreflang=\"$hreflang\" href=\"$baseUrl$path\">", $body);
+        }
+        $this->assertStringContainsString("<meta property=\"og:url\" content=\"$baseUrl/$lang\">", $body);
+        preg_match('#<title>(.+)</title>#', $body, $title);
+        $this->assertStringContainsString("<meta property=\"og:title\" content=\"$title[1]\">", $body);
+        preg_match('#<meta property="og:image" content="' . preg_quote($baseUrl) . '(/[^"]+)">#', $body, $image);
+        $this->assertSame(200, $this->request('GET', $image[1])[0], 'og:image');
+        preg_match('#<script type="application/ld\+json">(.+?)</script>#', $body, $jsonLd);
+        $person = json_decode($jsonLd[1], true, flags: JSON_THROW_ON_ERROR);
+        $this->assertSame(['https://schema.org', 'Person', 'Steven Cardini', "$baseUrl/$lang"], [$person['@context'], $person['@type'], $person['name'], $person['url']]);
+        $this->assertStringContainsString("<p class=\"section-subheading text-muted\">{$person['jobTitle']}</p>", $body);
+        foreach ($person['sameAs'] as $profile) {
+            $this->assertStringContainsString("href=\"$profile\"", $body);
+        }
+        preg_match_all('#<h([1-6])\b#', $body, $headings);
+        $levels = array_map(intval(...), $headings[1]);
+        $this->assertSame([1], array_values(array_filter($levels, fn (int $level): bool => $level === 1)), 'one h1');
+        foreach (array_slice($levels, 1) as $i => $level) {
+            $this->assertLessThanOrEqual($levels[$i] + 1, $level, 'heading level skipped');
+        }
+        preg_match_all('#<img\b[^>]*>#', $body, $images);
+        foreach ($images[0] as $image) {
+            $this->assertMatchesRegularExpression('# alt="#', $image);
+        }
         if ($lang === 'en') {
+            $this->assertStringContainsString('alt="&lt;b&gt;Alps&lt;/b&gt; &amp; lakes"', $body);
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);
         }
@@ -114,12 +142,44 @@ final class SmokeTest extends TestCase
         [, , $body] = $this->request('GET', '/en');
         preg_match_all('#(?:src|href)="(/(?:css|js|img|vendor)/[^"]+)"#', $body, $matches);
         $urls = [...array_unique($matches[1]), '/vendor/galleria/themes/classic/galleria.classic.js'];
+        foreach (preg_grep('#^/(css|js|vendor)/#', $matches[1]) as $url) {
+            $this->assertStringEndsWith('?v=9f8e7d6', $url, 'versioned for long caching');
+        }
 
         $this->assertGreaterThan(10, count($urls));
-        foreach ($urls as $url) {
-            [$status] = $this->request('GET', $url);
-            $this->assertSame(200, $status, $url);
+        for ($i = 0; $i < count($urls); $i++) {
+            [$status, , $content] = $this->request('GET', $urls[$i]);
+            $this->assertSame(200, $status, $urls[$i]);
+            $path = (string) parse_url($urls[$i], PHP_URL_PATH);
+            if (str_ends_with($path, '.css')) {
+                // First URL of each font src (browsers use the first supported format) and background images.
+                preg_match_all('#(?:src:\s*|background(?:-image)?:[^;}]*?)url\([\'"]?([^\'")]+)#', $content, $references);
+                foreach (preg_grep('#^data:#', $references[1], PREG_GREP_INVERT) as $reference) {
+                    $urls[] = dirname($path) . '/' . strtok($reference, '#');
+                }
+            }
         }
+        $this->assertContains('/css/../img/header-bg.webp', $urls);
+    }
+
+    public function testRobotsAndSitemap(): void
+    {
+        $baseUrl = (require dirname(__DIR__) . '/config/config.php')['base_url'];
+
+        [$status, $headers, $body] = $this->request('GET', '/robots.txt');
+        $this->assertSame(200, $status);
+        $this->assertMatchesRegularExpression('#^Content-Type: text/plain#mi', $headers);
+        $this->assertSame("User-agent: *\nDisallow: /api/\n\nSitemap: $baseUrl/sitemap.xml\n", $body);
+
+        [$status, $headers, $body] = $this->request('GET', '/sitemap.xml');
+        $this->assertSame(200, $status);
+        $this->assertMatchesRegularExpression('#^Content-Type: application/xml#mi', $headers);
+        $sitemap = new DOMDocument();
+        $this->assertTrue($sitemap->loadXML($body));
+        $this->assertSame('http://www.sitemaps.org/schemas/sitemap/0.9', $sitemap->documentElement->namespaceURI);
+        $locations = array_map(fn (DOMNode $loc): string => $loc->textContent, iterator_to_array($sitemap->getElementsByTagName('loc')));
+        $this->assertSame(["$baseUrl/en", "$baseUrl/de"], $locations);
+        $this->assertSame('', file_get_contents(self::$errorLog), 'PHP errors, warnings or notices');
     }
 
     public function testContactFormUsesSecureSessionAndCsrfToken(): void
