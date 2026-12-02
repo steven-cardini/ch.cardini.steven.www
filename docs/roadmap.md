@@ -28,7 +28,6 @@ templates/   page templates
 config/      config.php (tracked), config.private.php (gitignored)
 lang/        translations
 data/        album data, logs (gitignored)
-less/        stylesheet sources of public/css/style.css
 tests/
 docs/
 ```
@@ -45,7 +44,7 @@ docs/
 - [x] Show the deployed commit (short hash, date-time) at the end of the impressum. The deploy job writes `version.json`.
 - [x] Remove the footer copyright; the impressum shows 2016 to the year of the deployed commit.
 - [x] Update the front-end libraries (`npm audit`: XSS advisories for Bootstrap 3.3.6 and jQuery 1.12.4): Bootstrap 5.3.9, jQuery 3.8.0 (Galleria and jqBootstrapValidation use APIs removed in jQuery 4), Galleria 1.6.0 (1.6.1 declares build tools as dependencies), Font Awesome 4.7.0; jQuery Easing replaced by native smooth scrolling. Screenshot of the site before: `docs/screenshots/`.
-- [ ] Make `public/css/style.css` fully generated from `less/`: move the hand-written rules at its top into `less/`, drop the placeholder rules that never match (`section#contact::-webkit-input-placeholder` etc.), add an npm script that compiles it. Or drop LESS and keep plain CSS.
+- [x] Drop LESS, keep plain CSS: theme colours as custom properties in `:root` of `public/css/style.css`; removed the placeholder rules that never matched.
 - [x] GitHub Actions deploy: on push to `master`, if lint and tests pass, install dependencies (`composer install --no-dev`, `npm ci`) and push the result to branch `deploy`. Rollback: re-run the workflow of an older commit.
 - [x] Document the server migration: `docs/migration.md`.
 - [x] On deployment (owner): migrate the server (`docs/migration.md`), set the hosting document root to `public/`, let the hosting pull branch `deploy` instead of `master`, verify that a deploy keeps untracked files (`config/config.private.php`, `data/`, `public/albums/`, `public/doc/`).
