@@ -103,44 +103,16 @@
                     <ul class="timeline">
                         <li>
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/dna-163466_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/matrix-356024_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <p class="period">2007 - 2010</p>
-                                    <h3 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h3>
+                                    <p class="period"><?= e($i18n->t('about.item5.period')) ?></p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
-                                    <p class="text-muted"><?= e($i18n->t('about.item1.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item1.degree')) ?></p>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="timeline-inverted">
-                            <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/bacteria-67659_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
-                            </div>
-                            <div class="timeline-panel">
-                                <div class="timeline-heading">
-                                    <p class="period">2010 - 2012</p>
-                                    <h3 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h3>
-                                </div>
-                                <div class="timeline-body">
-                                    <p class="text-muted"><?= e($i18n->t('about.item2.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item2.degree')) ?></p>
-                                    <p class="text-muted"><a href="/doc/20120312_cardini-steven_master-thesis.pdf" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item2.link')) ?></a></p>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/flag-1192646_640.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
-                            </div>
-                            <div class="timeline-panel">
-                                <div class="timeline-heading">
-                                    <p class="period">2012 - 2017</p>
-                                    <h3 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h3>
-                                </div>
-                                <div class="timeline-body">
-                                    <p class="text-muted"><?= e($i18n->t('about.item3.description')) ?></p>
+                                    <p class="text-muted"><?= e($i18n->t('about.item5.description')) ?></p>
+                                    <p class="text-muted"><a href="<?= e($profiles['GitHub']) ?>" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
                                 </div>
                             </div>
                         </li>
@@ -161,16 +133,44 @@
                         </li>
                         <li>
                             <div class="timeline-image">
-                                <img class="rounded-circle img-fluid" src="/img/about/matrix-356024_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
+                                <img class="rounded-circle img-fluid" src="/img/about/flag-1192646_640.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <p class="period"><?= e($i18n->t('about.item5.period')) ?></p>
-                                    <h3 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h3>
+                                    <p class="period">2012 - 2017</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
-                                    <p class="text-muted"><?= e($i18n->t('about.item5.description')) ?></p>
-                                    <p class="text-muted"><a href="<?= e($profiles['GitHub']) ?>" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item5.link')) ?></a></p>
+                                    <p class="text-muted"><?= e($i18n->t('about.item3.description')) ?></p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="timeline-inverted">
+                            <div class="timeline-image">
+                                <img class="rounded-circle img-fluid" src="/img/about/bacteria-67659_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
+                            </div>
+                            <div class="timeline-panel">
+                                <div class="timeline-heading">
+                                    <p class="period">2010 - 2012</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h3>
+                                </div>
+                                <div class="timeline-body">
+                                    <p class="text-muted"><?= e($i18n->t('about.item2.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item2.degree')) ?></p>
+                                    <p class="text-muted"><a href="/doc/20120312_cardini-steven_master-thesis.pdf" target="_blank"><i class="fa fa-external-link" aria-hidden="true"></i>&nbsp;<?= e($i18n->t('about.item2.link')) ?></a></p>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timeline-image">
+                                <img class="rounded-circle img-fluid" src="/img/about/dna-163466_200.webp<?= e($assetVersion) ?>" width="200" height="200" loading="lazy" alt="">
+                            </div>
+                            <div class="timeline-panel">
+                                <div class="timeline-heading">
+                                    <p class="period">2007 - 2010</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h3>
+                                </div>
+                                <div class="timeline-body">
+                                    <p class="text-muted"><?= e($i18n->t('about.item1.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item1.degree')) ?></p>
                                 </div>
                             </div>
                         </li>
