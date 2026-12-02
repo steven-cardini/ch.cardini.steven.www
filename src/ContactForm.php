@@ -2,16 +2,18 @@
 
 declare(strict_types=1);
 
+use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\PHPMailer;
+
 // Spam protection: CSRF token, honeypot field "website", minimum fill time.
 final class ContactForm
 {
     public const int MIN_FILL_SECONDS = 3;
 
-    /** @param Closure(string, string, string, string): bool $mail same signature as mail() */
     public function __construct(
         private readonly array $config,
         private readonly I18n $i18n,
-        private readonly Closure $mail,
+        private readonly PHPMailer $mailer,
     ) {
     }
 
@@ -43,20 +45,20 @@ final class ContactForm
             return $this->i18n->t('form.rejected');
         }
 
-        $headers = "MIME-Version: 1.0\r\n"
-            . "Content-Type: text/plain; charset=UTF-8\r\n"
-            . "Content-Transfer-Encoding: 8bit\r\n"
-            . "From: {$this->config['contact_sender']}\r\n"
-            . "Reply-To: $email\r\n";
-        // RFC 2047: mail headers must be ASCII.
-        $subject = '=?UTF-8?B?' . base64_encode('Neue Nachricht über das Kontaktformular') . '?=';
-        $text = "Nachricht von $name\r\n" . str_repeat('-', 53) . "\r\n$message";
-        if (!($this->mail)($this->config['contact_email'], $subject, $text, $headers)) {
+        $contact = "Name: $name, EMail: $email, Message: $message";
+        try {
+            $this->mailer->addAddress($this->config['contact_email']);
+            $this->mailer->addReplyTo($email, $name);
+            $this->mailer->Subject = 'Neue Nachricht über das Kontaktformular';
+            $this->mailer->Body = "Nachricht von $name\n" . str_repeat('-', 53) . "\n$message";
+            $this->mailer->send();
+        } catch (Exception $e) {
+            $this->log("Contact form mail failed: {$e->getMessage()}\n$contact");
             return $this->i18n->t('form.send.error');
         }
 
         unset($session['form_loaded_at']);
-        $this->log("Contact form sent:\nName: $name, EMail: $email, Message: $message");
+        $this->log("Contact form sent:\n$contact");
         return 'OK';
     }
 

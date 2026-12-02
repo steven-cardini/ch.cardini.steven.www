@@ -24,7 +24,7 @@ if ($method === 'GET' && $path === '/') {
 } elseif ($method === 'POST' && $path === '/api/contact') {
     $i18n = new I18n(I18n::detect($_POST['lang'] ?? null));
     start_session();
-    $result = (new ContactForm($config, $i18n, mail(...)))->submit($_POST, $_SESSION);
+    $result = (new ContactForm($config, $i18n, smtp_mailer($config['smtp'])))->submit($_POST, $_SESSION);
     session_write_close();
     header('Content-Type: text/plain; charset=UTF-8');
     echo $result;
