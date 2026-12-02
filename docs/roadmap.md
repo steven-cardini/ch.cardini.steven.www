@@ -74,7 +74,7 @@ docs/
 ## 6. Documentation
 
 - [x] Update `AGENTS.md` (paths, config files).
-- [ ] Add a short `README.md` (local setup, tests, deployment steps without hosting details).
+- [x] Add a short `README.md` (local setup, tests, deployment steps without hosting details).
 
 ## 7. SEO
 
