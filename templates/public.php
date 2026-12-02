@@ -259,10 +259,7 @@
     <footer>
         <div class="container">
             <div class="row">
-                <div class="col-md-4">
-                    <span class="copyright">Copyright &copy; <?= e(substr($version['date'], 0, 4)) ?> Steven Cardini</span>
-                </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <ul class="list-inline social-buttons">
                         <li><a href="https://www.linkedin.com/in/steven-cardini" target="_blank" title="Linked-in"><i class="fa fa-linkedin"></i></a>
                         </li>
@@ -272,7 +269,7 @@
                         </li>                    
                     </ul>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <ul class="list-inline quicklinks">
                         <li>
                           <a href="#impressum" data-toggle="modal"><?= e($i18n->t('impressum.title')) ?></a>
@@ -316,7 +313,7 @@
         <?php foreach ($i18n->sections('impressum.sections') as $section): ?>
         <h3><?= e($section['title']) ?></h3>
         <?php foreach ($section['paragraphs'] as $paragraph): ?>
-        <p><?= e($paragraph) ?></p>
+        <p><?= e(str_replace('{year}', substr($version['date'], 0, 4), $paragraph)) ?></p>
         <?php endforeach; ?>
         <?php endforeach; ?>
         <p class="text-muted small">Version <?= e($version['commit']) ?> (<?= e($version['date']) ?>)</p>

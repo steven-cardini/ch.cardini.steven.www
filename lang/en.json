@@ -57,7 +57,7 @@
         {
             "title": "Copyright",
             "paragraphs": [
-                "© 2016, Steven Cardini",
+                "© 2016–{year}, Steven Cardini",
                 "Information on my website is accessible to the public. Downloading or copying of texts, illustrations, photos or any other data does not entail any transfer of rights on the content.",
                 "Copyright and any other rights relating to texts, illustrations, photos or any other data available on my website are the exclusive property of the authors or of any other expressly mentioned owners. Any reproduction requires the prior written consent of the copyright holder."
             ]
