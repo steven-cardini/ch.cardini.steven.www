@@ -85,6 +85,6 @@ Goal: make the website better found through search engines.
 - [x] `robots.txt` and `sitemap.xml` (language variants included).
 - [x] Open Graph and Twitter card meta tags.
 - [x] Structured data (schema.org `Person`) with the public profile links.
-- [ ] Semantic headings (one `h1` per page), `alt` texts on images.
+- [x] Semantic headings (one `h1` per page), `alt` texts on images.
 - [ ] Page speed: compress and size images, cache headers, minified CSS/JS (check with Lighthouse).
 - [ ] Register the site in Google Search Console and Bing Webmaster Tools (owner).

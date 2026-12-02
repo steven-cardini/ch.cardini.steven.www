@@ -80,6 +80,7 @@
         <div class="container">
             <div class="intro-text">
                 <div class="intro-lead-in"><?= e($i18n->t('intro.title')) ?></div>
+                <h1>Steven Cardini</h1>
             </div>
         </div>
     </header>
@@ -94,7 +95,7 @@
                     <a href="<?= e($url) ?>" target="_blank" title="<?= e($name) ?>"><i class="fa fa-<?= e(strtolower($name)) ?>-square fa-3x" aria-hidden="true"></i></a>
 <?php endforeach ?>
                     <h2 class="section-heading"><?= e($i18n->t('menu.about')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('about.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('about.subtitle')) ?></p>
                 </div>
             </div>
             <div class="row">
@@ -106,8 +107,8 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2007 - 2010</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h4>
+                                    <p class="period">2007 - 2010</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item1.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item1.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item1.degree')) ?></p>
@@ -120,8 +121,8 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2010 - 2012</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h4>
+                                    <p class="period">2010 - 2012</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item2.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item2.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item2.degree')) ?></p>
@@ -135,8 +136,8 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2012 - 2017</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h4>
+                                    <p class="period">2012 - 2017</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item3.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item3.description')) ?></p>
@@ -149,8 +150,8 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4>2013 - 2017</h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item4.title')) ?></h4>
+                                    <p class="period">2013 - 2017</p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item4.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item4.description')) ?><br /><strong><?= e($i18n->t('about.degree')) ?>:</strong> <?= e($i18n->t('about.item4.degree')) ?></p>
@@ -164,8 +165,8 @@
                             </div>
                             <div class="timeline-panel">
                                 <div class="timeline-heading">
-                                    <h4><?= e($i18n->t('about.item5.period')) ?></h4>
-                                    <h4 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h4>
+                                    <p class="period"><?= e($i18n->t('about.item5.period')) ?></p>
+                                    <h3 class="subheading"><?= e($i18n->t('about.item5.title')) ?></h3>
                                 </div>
                                 <div class="timeline-body">
                                     <p class="text-muted"><?= e($i18n->t('about.item5.description')) ?></p>
@@ -185,7 +186,7 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="section-heading"><?= e($i18n->t('menu.photos')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('photos.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('photos.subtitle')) ?></p>
                 </div>
             </div>
             <div class="row">
@@ -196,10 +197,10 @@
                         : '/albums/front.png'; ?>
                     <div class="col-md-4 col-sm-6 photo-item">
                         <a href="#photos-<?= e($id) ?>" class="photo-link" data-bs-toggle="modal">
-                            <img src="<?= e($front) ?>" class="img-fluid" alt="">
+                            <img src="<?= e($front) ?>" class="img-fluid" alt="<?= e($album['titles'][$i18n->lang] ?? '') ?>">
                         </a>
                         <div class="photo-caption">
-                            <h4><?= e($album['titles'][$i18n->lang] ?? '') ?></h4>
+                            <h3><?= e($album['titles'][$i18n->lang] ?? '') ?></h3>
                             <p class="text-muted"><?= e($album['captions'][$i18n->lang] ?? '') ?></p>
                         </div>
                     </div>
@@ -215,7 +216,7 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="section-heading"><?= e($i18n->t('menu.contact')) ?></h2>
-                    <h3 class="section-subheading text-muted"><?= e($i18n->t('contact.subtitle')) ?></h3>
+                    <p class="section-subheading text-muted"><?= e($i18n->t('contact.subtitle')) ?></p>
                 </div>
             </div>
             
@@ -304,7 +305,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h4 class="modal-title"><?= e($i18n->t('impressum.title')) ?></h4>
+        <h2 class="modal-title"><?= e($i18n->t('impressum.title')) ?></h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= e($i18n->t('buttons.close')) ?>"></button>
       </div>
       <div class="modal-body">

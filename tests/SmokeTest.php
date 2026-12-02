@@ -111,11 +111,22 @@ final class SmokeTest extends TestCase
         preg_match('#<script type="application/ld\+json">(.+?)</script>#', $body, $jsonLd);
         $person = json_decode($jsonLd[1], true, flags: JSON_THROW_ON_ERROR);
         $this->assertSame(['https://schema.org', 'Person', 'Steven Cardini', "$baseUrl/$lang"], [$person['@context'], $person['@type'], $person['name'], $person['url']]);
-        $this->assertStringContainsString("<h3 class=\"section-subheading text-muted\">{$person['jobTitle']}</h3>", $body);
+        $this->assertStringContainsString("<p class=\"section-subheading text-muted\">{$person['jobTitle']}</p>", $body);
         foreach ($person['sameAs'] as $profile) {
             $this->assertStringContainsString("href=\"$profile\"", $body);
         }
+        preg_match_all('#<h([1-6])\b#', $body, $headings);
+        $levels = array_map(intval(...), $headings[1]);
+        $this->assertSame([1], array_values(array_filter($levels, fn (int $level): bool => $level === 1)), 'one h1');
+        foreach (array_slice($levels, 1) as $i => $level) {
+            $this->assertLessThanOrEqual($levels[$i] + 1, $level, 'heading level skipped');
+        }
+        preg_match_all('#<img\b[^>]*>#', $body, $images);
+        foreach ($images[0] as $image) {
+            $this->assertMatchesRegularExpression('# alt="#', $image);
+        }
         if ($lang === 'en') {
+            $this->assertStringContainsString('alt="&lt;b&gt;Alps&lt;/b&gt; &amp; lakes"', $body);
             $this->assertStringContainsString('&lt;b&gt;Alps&lt;/b&gt; &amp; lakes', $body);
             $this->assertStringNotContainsString('<b>Alps</b>', $body);
         }

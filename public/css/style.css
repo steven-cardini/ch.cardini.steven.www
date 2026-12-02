@@ -148,6 +148,12 @@ h4 {
   --bs-modal-width: 600px;
 }
 
+#impressum .modal-title,
+.photo-caption h3 {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
 #impressum h3 {
   hyphens: auto;
   overflow-wrap: break-word;
@@ -306,6 +312,13 @@ header .intro-text .intro-lead-in {
   margin-bottom: 25px;
 }
 
+header .intro-text h1 {
+  font-size: 40px;
+  line-height: 40px;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
 @media (min-width: 768px) {
   header .intro-text {
     padding-top: 300px;
@@ -317,6 +330,10 @@ header .intro-text .intro-lead-in {
     font-size: 40px;
     line-height: 40px;
     margin-bottom: 25px;
+  }
+  header .intro-text h1 {
+    font-size: 75px;
+    line-height: 75px;
   }
 }
 
@@ -330,8 +347,10 @@ section h2.section-heading {
   margin-bottom: 15px;
 }
 
-section h3.section-subheading {
+section .section-subheading {
   font-size: 16px;
+  line-height: 1.1;
+  margin-top: 20px;
   font-family: "Droid Serif", "Helvetica Neue", Helvetica, Arial, sans-serif;
   text-transform: none;
   font-style: italic;
@@ -438,12 +457,22 @@ section h3.section-subheading {
   margin-bottom: 0;
 }
 
-.timeline .timeline-heading h4 {
+.timeline .timeline-heading .period,
+.timeline .timeline-heading h3 {
+  font-size: 18px;
   margin-top: 0;
   color: inherit;
 }
 
-.timeline .timeline-heading h4.subheading {
+.timeline .timeline-heading .period {
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.timeline .timeline-heading h3.subheading {
   text-transform: none;
 }
 
