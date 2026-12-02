@@ -4,24 +4,10 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit7e3aa773601893c626e4a9120899ea57
+class ComposerStaticInit2a681e23c745e5a14a6026a9286bbed8
 {
     public static $files = array (
         '5d80ba682afba25d348d62676196765b' => __DIR__ . '/../..' . '/src/functions.php',
-    );
-
-    public static $prefixLengthsPsr4 = array (
-        'R' =>
-        array (
-            'ReCaptcha\\' => 10,
-        ),
-    );
-
-    public static $prefixDirsPsr4 = array (
-        'ReCaptcha\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/google/recaptcha/src/ReCaptcha',
-        ),
     );
 
     public static $classMap = array (
@@ -34,9 +20,7 @@ class ComposerStaticInit7e3aa773601893c626e4a9120899ea57
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit7e3aa773601893c626e4a9120899ea57::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit7e3aa773601893c626e4a9120899ea57::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit7e3aa773601893c626e4a9120899ea57::$classMap;
+            $loader->classMap = ComposerStaticInit2a681e23c745e5a14a6026a9286bbed8::$classMap;
 
         }, null, ClassLoader::class);
     }

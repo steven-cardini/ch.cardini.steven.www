@@ -20,8 +20,6 @@
     "buttons.close": "Close",
     "contact.subtitle": "I'm looking forward to your message!",
     "form.button.send": "Send Message",
-    "form.captcha.invalid": "There was an error with the ReCaptcha service.",
-    "form.captcha.required": "Please confirm that you are not a robot.",
     "form.email.invalid": "Please check your email address.",
     "form.email.label": "Your Email *",
     "form.email.required": "Please enter your email address.",
@@ -30,7 +28,9 @@
     "form.message.required": "Please enter a message.",
     "form.name.label": "Your Name *",
     "form.name.required": "Please enter your name.",
+    "form.rejected": "Your message could not be sent. Please wait a moment and try again.",
     "form.send.error": "The mail server could not be reached.",
+    "form.session.expired": "Your session has expired. Please copy your message, reload the page and try again.",
     "html.title": "Steven Cardini's personal website",
     "impressum.sections": [
         {

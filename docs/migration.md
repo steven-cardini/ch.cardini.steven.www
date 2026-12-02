@@ -4,7 +4,7 @@ One-time switch from the old layout (`resources/`, `pages/`) to the new one (see
 
 1. Back up the old site folder.
 2. Set up the hosting's Git deployment: this repository (public, no credentials), branch `deploy`, automatic deployment into a new folder outside the old site folder. Add the hosting's webhook URL in GitHub (repository settings → Webhooks, push events).
-3. Upload `config/config.private.php`, see `config/config.private.example.php`. `contact_sender` is the former `From` address in `resources/api/contact.php`, `recaptcha_site_key` the former `data-sitekey` in `pages/public/public-index.php`.
+3. Upload `config/config.private.php`, see `config/config.private.example.php`. `contact_sender` is the former `From` address in `resources/api/contact.php`.
 4. Copy (not move) the data from the old site folder into the new folder:
 
    | Old site folder | New folder |

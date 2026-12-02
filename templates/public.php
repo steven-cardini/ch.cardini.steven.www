@@ -30,9 +30,6 @@
     <!-- Theme CSS -->
     <link href="/css/style.css" rel="stylesheet">
 
-    <!-- ReCaptcha JavaScript -->
-    <script src='https://www.google.com/recaptcha/api.js?hl=<?= e($i18n->lang) ?>'></script>
-
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
@@ -242,8 +239,9 @@
                                     <input type="email" class="form-control" placeholder="<?= e($i18n->t('form.email.label')) ?>" id="email" required data-validation-required-message="<?= e($i18n->t('form.email.required')) ?>">
                                     <p class="help-block text-danger"></p>
                                 </div>
-                                <div class="form-group">
-                                    <div class="g-recaptcha" data-sitekey="<?= e($recaptchaSiteKey) ?>"></div>
+                                <input type="hidden" id="csrf_token" value="<?= e($csrfToken) ?>">
+                                <div class="hidden" aria-hidden="true">
+                                    <input type="text" id="website" tabindex="-1" autocomplete="off">
                                 </div>
                             </div>
                             <div class="clearfix"></div>

@@ -6,6 +6,4 @@ declare(strict_types=1);
 return [
     'contact_email' => 'mail@example.com',
     'contact_sender' => 'noreply@example.com',
-    'recaptcha_site_key' => 'your-recaptcha-site-key',
-    'recaptcha_secret' => 'your-recaptcha-secret',
 ];

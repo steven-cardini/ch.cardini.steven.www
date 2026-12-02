@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use ReCaptcha\ReCaptcha;
-
 $root = dirname(__DIR__);
 require "$root/vendor/autoload.php";
 $config = require "$root/config/config.php";
@@ -15,16 +13,21 @@ $photos = null;
 if ($method === 'GET' && $path === '/') {
     header('Location: /' . I18n::detect(), true, 302);
 } elseif ($method === 'GET' && preg_match('#^/(en|de)$#', $path, $match) === 1) {
+    start_session();
+    ContactForm::start($_SESSION);
+    session_write_close();
     render('public', [
         'i18n' => new I18n($match[1]),
         'albums' => (new Albums($config['data_dir']))->all(),
-        'recaptchaSiteKey' => $config['recaptcha_site_key'],
+        'csrfToken' => $_SESSION['csrf_token'],
     ]);
 } elseif ($method === 'POST' && $path === '/api/contact') {
     $i18n = new I18n(I18n::detect($_POST['lang'] ?? null));
-    $form = new ContactForm($config, $i18n, new ReCaptcha($config['recaptcha_secret']), mail(...));
+    start_session();
+    $result = (new ContactForm($config, $i18n, mail(...)))->submit($_POST, $_SESSION);
+    session_write_close();
     header('Content-Type: text/plain; charset=UTF-8');
-    echo $form->submit($_POST, $_SERVER['REMOTE_ADDR']);
+    echo $result;
 } elseif ($method === 'GET' && preg_match('#^/api/albums/([0-9a-f]+)$#', $path, $match) === 1
     && ($photos = (new Albums($config['data_dir']))->photos($match[1], I18n::detect($_GET['lang'] ?? null))) !== null
 ) {

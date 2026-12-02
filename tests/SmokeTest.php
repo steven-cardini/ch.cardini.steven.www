@@ -56,8 +56,8 @@ final class SmokeTest extends TestCase
             'public, English' => ['GET', '/en', [], 200, '<html lang="en">'],
             'public, German' => ['GET', '/de', [], 200, '<html lang="de">'],
             'public, HEAD' => ['HEAD', '/en', [], 200, null],
-            'contact without input' => ['POST', '/api/contact', [], 200, 'not a robot'],
-            'contact without input, German' => ['POST', '/api/contact', [], 200, 'kein Roboter', 'lang=de'],
+            'contact without session' => ['POST', '/api/contact', [], 200, 'session has expired'],
+            'contact without session, German' => ['POST', '/api/contact', [], 200, 'Sitzung ist abgelaufen', 'lang=de'],
             'contact via GET' => ['GET', '/api/contact', [], 404, null],
             'album data' => ['GET', '/api/albums/0a1b2c3d?lang=de', [], 200, '"title":"See"'],
             'unknown album' => ['GET', '/api/albums/ffffffff', [], 404, null],
@@ -118,6 +118,20 @@ final class SmokeTest extends TestCase
             [$status] = $this->request('GET', $url);
             $this->assertSame(200, $status, $url);
         }
+    }
+
+    public function testContactFormUsesSecureSessionAndCsrfToken(): void
+    {
+        [, $headers, $body] = $this->request('GET', '/en');
+        $this->assertMatchesRegularExpression('#^Set-Cookie: (PHPSESSID=\w+); path=/; secure; HttpOnly; SameSite=Strict$#mi', $headers);
+        preg_match('#^Set-Cookie: (PHPSESSID=\w+);#mi', $headers, $cookie);
+        preg_match('#id="csrf_token" value="([0-9a-f]{64})"#', $body, $token);
+        $this->assertCount(2, $token);
+
+        $post = fn (string $csrfToken): string => $this->request('POST', '/api/contact', ["Cookie: $cookie[1]"], "csrf_token=$csrfToken")[2];
+        $this->assertStringContainsString('session has expired', $post(str_repeat('0', 64)));
+        $this->assertStringContainsString('provide all required information', $post($token[1]));
+        $this->assertSame('', file_get_contents(self::$errorLog), 'PHP errors, warnings or notices');
     }
 
     public function testAlbumDataIsEscaped(): void
