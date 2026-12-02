@@ -87,5 +87,19 @@ Goal: make the website better found through search engines.
 - [x] Structured data (schema.org `Person`) with the public profile links.
 - [x] Semantic headings (one `h1` per page), `alt` texts on images.
 - [x] Page speed (Lighthouse): images as WebP (smaller header photo on phones, lazy loading), fonts self-hosted via npm instead of Google Fonts (Noto Serif replaces Droid Serif), cache headers in `public/.htaccess` with `?v=<commit>` URLs. Minifying skipped: saves ~3 KiB after compression.
-- [ ] After deploying (owner): static files are served by nginx, which ignores `public/.htaccess`; let Apache serve them (hosting panel) and check that `curl -I <site>/css/style.css?v=1` returns `Cache-Control: max-age=31536000, immutable`.
+- [x] After deploying (owner): static files are served by nginx, which ignores `public/.htaccess`; let Apache serve them (hosting panel) and check that `curl -I <site>/css/style.css?v=1` returns `Cache-Control: max-age=31536000, immutable`.
 - [ ] Register the site in Google Search Console and Bing Webmaster Tools (owner).
+
+## 8. Remaining Lighthouse findings
+
+After phase 7, production scores phone 99, desktop 100 (performance), accessibility 96 / 94. Open findings:
+
+- [ ] Text contrast too low: light grey `.text-muted` texts (section subtitles, timeline texts) (accessibility).
+- [ ] Album covers in `public/albums/` (owner): re-encode as WebP or smaller (~120 KiB on the current cover); they have no `width`/`height`, as the template doesn't know their size.
+- [ ] Timeline images (200 px) are larger than displayed (~24 KiB).
+- [ ] Render-blocking scripts: `defer` improved first paint by ~0.3 s in a local test; re-test gallery, contact form and navbar.
+- [ ] Preload the header photo: no measurable gain in a local test; the preload would have to repeat the image URLs from the CSS.
+- [ ] Font Awesome 4.7 has no `font-display`, so icons stay invisible while the font loads.
+- [ ] Unused code: Bootstrap CSS (~29 KiB), Galleria JS (~21 KiB).
+- [ ] Unversioned files (images and fonts referenced from CSS, album photos) are cached one week only.
+- [ ] Minify `public/js/jqBootstrapValidation.js` (~3 KiB, skipped in phase 7).
