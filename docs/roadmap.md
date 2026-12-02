@@ -67,10 +67,9 @@ docs/
 - [x] Move hard-coded JS messages into translation files (rule 6): the template passes them to JS as `data-` attributes.
 - [x] German texts (contact form, impressum) use the formal "Sie"; change to informal "du" (rule 6).
 - [x] Check all pages on phone and desktop widths (rule 7): fixed the cut-off impressum heading and the wrapping send button on 320 px phones, the hard-to-read site name over the header photo, the space in "Willkommen !".
-- [ ] Remove unused rules from `public/css/style.css` (`.photo-hover` is unused; likely also `.team-member`, `aside.clients`, `.photo-modal`).
-- [ ] Fix `webkit-tap-highlight-color` in `public/css/style.css` (missing leading `-`, so browsers ignore it; fixing it changes the tap highlight on phones).
-- [ ] Use `min-width: 768px` instead of `767px` for `#photo` in `public/css/style.css`, like all other breakpoints.
-- [ ] Remove the overridden `text-transform: uppercase` in `footer ul.quicklinks`.
+- [x] Remove unused rules from `public/css/style.css`, including all `#photo` rules (the section is `#photos`, so they never applied) and the `767px` breakpoint.
+- [x] Remove `webkit-tap-highlight-color` from `public/css/style.css` (missing leading `-`, so browsers always ignored it; fixed, it would cover tapped links with opaque blue).
+- [x] Remove the overridden `text-transform: uppercase` in `footer ul.quicklinks`.
 
 ## 6. Documentation
 
