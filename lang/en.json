@@ -28,8 +28,10 @@
     "form.message.required": "Please enter a message.",
     "form.name.label": "Your Name *",
     "form.name.required": "Please enter your name.",
+    "form.no.response": "Sorry, it seems that my mail server is not responding. Please try again later!",
     "form.rejected": "Your message could not be sent. Please wait a moment and try again.",
     "form.send.error": "The mail server could not be reached.",
+    "form.sent": "Thanks for your message!",
     "form.session.expired": "Your session has expired. Please copy your message, reload the page and try again.",
     "html.title": "Steven Cardini's personal website",
     "impressum.sections": [
