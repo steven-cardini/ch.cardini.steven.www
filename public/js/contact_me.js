@@ -37,34 +37,17 @@ $(function() {
                       $('#contact-container').fadeOut(1500, function () {
                         $(this).remove();
                       });
-                      // Success message
-                      $('#success').html("<div class='alert alert-success'>");
-                      $('#success > .alert-success').html("<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;")
-                        .append("</button>");
-                      $('#success > .alert-success')
-                        .append("<strong>"+getMessage("contactform.sent")+"</strong>");
-                      $('#success > .alert-success')
-                        .append('</div>');
+                      showAlert("success", getMessage("contactform.sent"));
                       // clear all fields
                       $('#contactForm').trigger("reset");
                     } else {
-                      // Fail message
-                      $('#success').html("<div class='alert alert-danger'>");
-                      $('#success > .alert-danger').html("<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;")
-                        .append("</button>");
-                      $('#success > .alert-danger').append(message);
-                      $('#success > .alert-danger').append('</div>');
+                      showAlert("danger", message);
                     }
                     
                     
                 },
                 error: function() {
-                    // Fail message
-                    $('#success').html("<div class='alert alert-danger'>");
-                    $('#success > .alert-danger').html("<button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;")
-                        .append("</button>");
-                    $('#success > .alert-danger').append("<strong>"+getMessage("contactform.error")+"</strong>");
-                    $('#success > .alert-danger').append('</div>');
+                    showAlert("danger", getMessage("contactform.error"));
                 },
             });
         },
@@ -72,12 +55,15 @@ $(function() {
             return $(this).is(":visible");
         },
     });
-
-    $("a[data-toggle=\"tab\"]").click(function(e) {
-        e.preventDefault();
-        $(this).tab("show");
-    });
 });
+
+function showAlert(type, text) {
+    $('#success').empty().append(
+        $('<div class="alert alert-dismissible">').addClass('alert-' + type)
+            .append($('<strong>').text(text))
+            .append($('<button type="button" class="btn-close" data-bs-dismiss="alert">').attr('aria-label', getMessage("close")))
+    );
+}
 
 
 /*When clicking on Full hide fail/success boxes */
