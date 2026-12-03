@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architekturstile</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page wide">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>Architekturstile</h1>
+    <p class="lede">Eine Orientierung, wann welcher Stil passt und was er kostet. Keine vollständige Lehre: Für die Tiefe stehen Bücher unter <a href="ressourcen.html">Ressourcen</a>.</p>
+  </header>
+
+  <div class="callout">Kein Stil ist besser als ein anderer. Er passt zu bestimmten Qualitätszielen und kostet etwas anderes.</div>
+
+  <section>
+    <h2>Strukturen</h2>
+    <div class="tbl three" role="table">
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#monolith">Modularer Monolith</a></b><span role="cell"><b>Passt, wenn</b> wenige Teams beteiligt sind, die Domäne sich noch bewegt und der Betrieb einfach bleiben soll.</span><span role="cell"><b>Kostet</b> Disziplin bei den Modulgrenzen und ein gemeinsames Deployment.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#microservices">Microservices</a></b><span role="cell"><b>Passt, wenn</b> viele Teams unabhängig releasen müssen oder Teile sehr unterschiedlich skalieren.</span><span role="cell"><b>Kostet</b> Netzwerk, verteilte Daten, Konsistenz, Betrieb und <a class="gl" href="glossar.html#observability">Observability</a>.</span></div>
+      <div class="r" role="row"><b role="rowheader">Managed Services und Serverless</b><span role="cell"><b>Passt, wenn</b> die Last unregelmässig ist und das Team klein.</span><span role="cell"><b>Kostet</b> Anbieterbindung, Kaltstarts und schwer planbare Kosten bei hoher Last.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Interaktionen</h2>
+    <div class="tbl three" role="table">
+      <div class="r" role="row"><b role="rowheader">Synchron (Anfrage und Antwort)</b><span role="cell"><b>Passt, wenn</b> die Antwort sofort gebraucht wird und der Ablauf einfach ist.</span><span role="cell"><b>Kostet</b> zeitliche Kopplung: Fällt einer aus, warten alle.</span></div>
+      <div class="r" role="row"><b role="rowheader">Asynchron (Nachrichten, Ereignisse)</b><span role="cell"><b>Passt, wenn</b> Systeme entkoppelt sein sollen, Lastspitzen gepuffert werden müssen oder mehrere Interessenten mithören.</span><span role="cell"><b>Kostet</b> Reihenfolge, Duplikate, Nachverfolgbarkeit und verzögerte Konsistenz.</span></div>
+      <div class="r" role="row"><b role="rowheader">Batch</b><span role="cell"><b>Passt, wenn</b> grosse Datenmengen verarbeitet werden und Verzögerung akzeptabel ist.</span><span role="cell"><b>Kostet</b> Latenz und Fehlerbehandlung für ganze Läufe.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Faustregeln</h2>
+    <ul class="items">
+      <li><b>Microservices lösen vor allem Organisationsprobleme,</b><span>nämlich unabhängige Teams und Releases, nicht Technikprobleme.</span></li>
+      <li><b>Erst klare Modulgrenzen, dann verteilen.</b><span>Verteilen lässt sich später, zusammenführen ist teuer.</span></li>
+      <li><b>Jede Netzwerkgrenze ist eine Fehlerquelle.</b><span>Sie bringt Timeouts, Retries und <a class="gl" href="glossar.html#idempotenz">Idempotenz</a> mit.</span></li>
+      <li><b>Stil pro Interaktion wählen, nicht pro Organisation.</b><span>Synchron und asynchron dürfen nebeneinander bestehen.</span></li>
+      <li><b>Mode ist kein Argument.</b><span>Frage nach den <a class="gl" href="glossar.html#qualitaet">Qualitätsmerkmalen</a>, siehe <a href="trade-offs.html">Trade-offs</a>.</span></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="trade-offs.html">← Trade-offs</a><span class="sub">8 / 19</span><a href="api.html">Weiter: API-Prinzipien →</a></div>
+</main>
+</body></html>

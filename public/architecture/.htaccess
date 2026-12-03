@@ -1,0 +1,3 @@
+# Unlisted sub-site (README.md). Static files only: no rewrite to index.php, so folders serve index.html.
+RewriteEngine Off
+Header set X-Robots-Tag "noindex, nofollow"

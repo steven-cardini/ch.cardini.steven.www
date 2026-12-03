@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossar</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Nachschlagen</div>
+    <h1>Glossar</h1>
+    <p class="lede">Begriffe, die auf den anderen Seiten vorkommen, kurz erklärt. Auf den Seiten sind sie beim ersten Vorkommen gepunktet unterstrichen und führen hierher.</p>
+  </header>
+
+  <ul class="items">
+    <li id="adr"><b>ADR (Architecture Decision Record)</b><span>Kurzes Dokument zu einer Architekturentscheidung: Kontext, Entscheidung, Alternativen, Konsequenzen.</span></li>
+    <li id="advice"><b>Advice Process (Beratungsprozess)</b><span>Wer entscheidet, holt vorher Rat von Betroffenen und Fachleuten ein. Die Entscheidung bleibt bei einer Person.</span></li>
+    <li id="akzeptanz"><b>Akzeptanzkriterium</b><span>Prüfbare Bedingung, wann eine Anforderung erfüllt ist. Kann auch Qualitätsziele enthalten.</span></li>
+    <li id="gremium"><b>Architekturgremium</b><span>Runde, meist mit Enterprise-Architektur, die über Standards, Ausnahmen und übergreifende Architekturfragen entscheidet.</span></li>
+    <li id="bounded"><b>Bounded Context</b><span>Abgegrenzter Bereich, in dem Fachbegriffe eine eindeutige Bedeutung haben. Grundbegriff aus Domain-Driven Design.</span></li>
+    <li id="breaking"><b>Breaking Change</b><span>Änderung an einer Schnittstelle, die bestehende Konsumenten funktionsunfähig machen kann.</span></li>
+    <li id="ba"><b>Business Analyst (BA)</b><span>Klärt mit der Fachseite, was gebraucht wird und warum, und formuliert daraus Anforderungen und Akzeptanzkriterien.</span></li>
+    <li id="challengen"><b>Challengen</b><span>Eine Idee oder Entscheidung kritisch hinterfragen, mit dem Ziel, sie besser zu machen. Nicht: jemanden blossstellen.</span></li>
+    <li id="cdc"><b>Consumer-driven Contract</b><span>Konsumenten beschreiben, was sie von einer API erwarten. Der Anbieter prüft automatisch, ob er das weiterhin erfüllt.</span></li>
+    <li id="contract-first"><b>Contract first</b><span>Zuerst wird der Schnittstellenvertrag entworfen und abgestimmt, erst danach implementiert.</span></li>
+    <li id="conway"><b>Conway's Law</b><span>Systeme spiegeln die Kommunikationsstruktur der Organisation wider, die sie baut.</span></li>
+    <li id="cod"><b>Cost of Delay</b><span>Was es kostet, eine Sache später zu liefern, etwa entgangener Nutzen pro Woche.</span></li>
+    <li id="deprecation"><b>Deprecation</b><span>Ankündigung, dass eine Funktion oder ein Feld künftig entfernt wird, mit Frist und Alternative.</span></li>
+    <li id="einbahn"><b>Einbahnstrasse und Drehtür</b><span>Schwer rückholbare beziehungsweise leicht rückholbare Entscheidung («one-way door», «two-way door»). Testfragen unter <a href="entscheidungen.html">Entscheidungen</a>.</span></li>
+    <li id="ea"><b>Enterprise-Architektur</b><span>Sicht auf die gesamte Systemlandschaft einer Organisation: Zielarchitektur, Standards, Roadmaps und Governance.</span></li>
+    <li id="eventstorming"><b>EventStorming</b><span>Workshopformat, in dem Fachseite und Teams einen Ablauf als Folge fachlicher Ereignisse an einer Wand modellieren.</span></li>
+    <li id="example-mapping"><b>Example Mapping</b><span>Kurzes Format für Refinements: Regeln, Beispiele und offene Fragen zu einer Story auf Karten sammeln.</span></li>
+    <li id="expand"><b>Expand and Contract</b><span>Schrittweises Ändern von Daten oder Schnittstellen: erst erweitern, dann umstellen, dann Altes entfernen.</span></li>
+    <li id="fitness"><b>Fitness Function</b><span>Automatische Prüfung, ob ein Architekturziel noch erfüllt ist, zum Beispiel eine Abhängigkeitsregel oder ein Latenzbudget.</span></li>
+    <li id="hyrum"><b>Hyrum's Law</b><span>Mit genug Nutzern wird jedes beobachtbare Verhalten einer Schnittstelle von jemandem verwendet, auch wenn es nie versprochen wurde.</span></li>
+    <li id="idempotenz"><b>Idempotenz</b><span>Eine Operation darf mehrfach ausgeführt werden und hat dasselbe Ergebnis wie bei einmaliger Ausführung. Macht Wiederholungen sicher.</span></li>
+    <li id="kognitiv"><b>Kognitive Last</b><span>Wie viel ein Team im Kopf behalten muss, um seine Systeme zu betreiben und zu verändern.</span></li>
+    <li id="leitplanken"><b>Leitplanken</b><span>Verbindliche Rahmenbedingungen, innerhalb derer Teams frei entscheiden, zum Beispiel Sicherheitsregeln oder Datenhoheit.</span></li>
+    <li id="loesung"><b>Lösungsarchitektur</b><span>Architektur für einen konkreten Systemverbund oder ein Produkt, zwischen Enterprise-Architektur und Teams.</span></li>
+    <li id="microservices"><b>Microservices</b><span>Architekturstil mit vielen kleinen, unabhängig deploybaren Diensten. Siehe <a href="stile.html">Architekturstile</a>.</span></li>
+    <li id="monolith"><b>Modularer Monolith</b><span>Ein gemeinsam deploybares System mit klar getrennten Modulen und Grenzen.</span></li>
+    <li id="observability"><b>Observability</b><span>Fähigkeit, aus Logs, Metriken und Traces zu verstehen, was im System passiert, auch bei unbekannten Fehlern.</span></li>
+    <li id="owner"><b>Owner</b><span>Die Person oder das Team, die für ein System oder eine Entscheidung letztlich verantwortlich ist.</span></li>
+    <li id="postel"><b>Postels Gesetz</b><span>«Sei streng im Senden, grosszügig im Empfangen.» Heute umstritten, weil es Fehler dauerhaft zementieren kann.</span></li>
+    <li id="qualitaet"><b>Qualitätsmerkmal</b><span>Eigenschaft eines Systems jenseits der Funktion, etwa Verfügbarkeit, Sicherheit oder Änderbarkeit.</span></li>
+    <li id="refinement"><b>Refinement</b><span>Regelmässiges Treffen, in dem ein Team anstehende Arbeit klärt, schneidet und schätzt.</span></li>
+    <li id="rfc"><b>RFC (hier)</b><span>«Request for Comments»: Entwurfsdokument, das vor einer Entscheidung zur Diskussion gestellt wird. Nicht zu verwechseln mit den IETF-Standards gleichen Namens.</span></li>
+    <li id="slo"><b>SLO (Service Level Objective)</b><span>Messbares Ziel für die Qualität eines Dienstes, zum Beispiel 99,9 % erfolgreiche Anfragen pro Monat.</span></li>
+    <li id="spike"><b>Spike</b><span>Kurzer, zeitlich begrenzter Prototyp, um eine Annahme zu prüfen. Wird danach meist weggeworfen.</span></li>
+    <li id="strangler"><b>Strangler-Fig-Muster</b><span>Ein altes System schrittweise ersetzen, indem Teile hinter einer stabilen Schnittstelle nach und nach neu gebaut werden.</span></li>
+    <li id="schulden"><b>Technische Schulden</b><span>Bewusst oder unbewusst eingegangene Abkürzungen, die später Zinsen in Form von Mehraufwand kosten.</span></li>
+    <li id="tradeoff"><b>Trade-off</b><span>Abwägung: Man gewinnt eine Eigenschaft und zahlt dafür mit einer anderen.</span></li>
+    <li id="yagni"><b>YAGNI</b><span>«You aren't gonna need it»: Baue nicht auf Vorrat, was du noch nicht brauchst.</span></li>
+    <li id="ziel"><b>Zielarchitektur</b><span>Gewünschter künftiger Zustand der Systemlandschaft, an dem sich Entscheidungen ausrichten.</span></li>
+  </ul>
+
+  <div class="pager"><a href="ressourcen.html">← Ressourcen</a><span class="sub">19 / 19</span><a href="index.html">Weiter: Übersicht →</a></div>
+</main>
+</body></html>

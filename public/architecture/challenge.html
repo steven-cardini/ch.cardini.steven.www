@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challengen</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page wide">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Rolle und Zusammenarbeit</div>
+    <h1>Challengen: wann, wen, wie stark</h1>
+    <p class="lede">Challenge in Proportion zu Reversibilität und Reichweite. Je schwerer rückholbar und je mehr Menschen und Systeme betroffen sind, desto stärker hakst du nach.</p>
+  </header>
+
+  <section>
+    <h2>Die Intensitätsleiter</h2>
+    <p class="note" style="margin-bottom:12px">Die Tabelle ist von mild (oben) nach stark (unten) geordnet. Beginne oben und gehe nur so weit nach unten wie nötig. Die meisten Situationen lösen sich bei «Fragen» oder «Risiko und Alternative».</p>
+    <div class="meter" role="table" aria-label="Challenge-Leiter">
+      <div class="row head" role="row"><span role="columnheader">Stufe</span><span role="columnheader">Intensität</span><span role="columnheader">Wann</span><span role="columnheader">Was ich sage</span></div>
+      <div class="row l0" role="row"><span class="lvl" role="rowheader">Loslassen</span><span class="bar" role="cell" aria-label="Intensität 1 von 5"><i></i></span><span class="when" role="cell">Interna hinter stabiler Schnittstelle, Geschmack (Namen, Stil), leicht Rückholbares, Team hat mehr Kontext.</span><span class="say" role="cell">«Probiert es aus.»</span></div>
+      <div class="row l1" role="row"><span class="lvl" role="rowheader">Fragen</span><span class="bar" role="cell" aria-label="Intensität 2 von 5"><i></i></span><span class="when" role="cell">Neue Technologie oder neues Muster, still wachsender Scope, Lösung vor Problem.</span><span class="say" role="cell">«Welche Annahme steckt dahinter?»</span></div>
+      <div class="row l2" role="row"><span class="lvl" role="rowheader">Risiko und Alternative</span><span class="bar" role="cell" aria-label="Intensität 3 von 5"><i></i></span><span class="when" role="cell">Neue Abhängigkeit zwischen Kernsystemen, Abweichung vom Bestehenden mit Folgen.</span><span class="say" role="cell">«Ich sehe das Risiko … Wäre … eine Option?»</span></div>
+      <div class="row l3" role="row"><span class="lvl" role="rowheader">Klare Position</span><span class="bar" role="cell" aria-label="Intensität 4 von 5"><i></i></span><span class="when" role="cell">Öffentliche API, Datenmodell, Systemgrenzen, Ownership, ungeprüfte Annahmen.</span><span class="say" role="cell">«So würde ich das nicht freigeben, weil …»</span></div>
+      <div class="row l4" role="row"><span class="lvl" role="rowheader">Eskalieren</span><span class="bar" role="cell" aria-label="Intensität 5 von 5"><i></i></span><span class="when" role="cell">Sicherheit, Compliance, Datenschutz, Verstoss gegen <a class="gl" href="glossar.html#leitplanken">Leitplanken</a>, echte <a class="gl" href="glossar.html#einbahn">Einbahnstrasse</a> ohne Einsicht.</span><span class="say" role="cell">«Ich dokumentiere das und eskaliere.»</span></div>
+    </div>
+    <div class="callout" style="margin-top:14px">Test: Wenn ich mich irre und es durchgeht, wie teuer wird das? Gering heisst loslassen.</div>
+    <p class="note" style="margin-top:10px">Ohne formelle Entscheidungsbefugnis wird aus «So würde ich das nicht freigeben» eher «Ich empfehle das nicht, weil … Können wir das mit dem <a class="gl" href="glossar.html#owner">Owner</a> anschauen?». Mehr dazu unter <a href="einfluss.html">Einfluss ohne Autorität</a>, Gesprächsbeispiele unter <a href="beispiele.html">Beispiele</a>.</p>
+  </section>
+
+  <section>
+    <h2>Wen und wie?</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Erfahrene Entwickler:innen</b><span role="cell">Auf Augenhöhe, mit Argumenten. Sie haben oft Kontext, den du nicht hast. Frag nach ihrer Begründung, bevor du widersprichst.</span></div>
+      <div class="r" role="row"><b role="rowheader">Junior-Mitglieder</b><span role="cell">Eher fragend und erklärend. Hilf ihnen, selbst auf Lücken zu kommen. Nicht vor der Gruppe zerlegen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Ein anderes Team</b><span role="cell">Gemeinsame Ziele betonen. Schnittstellen und Erwartungen klären, nicht Schuld oder Zuständigkeit.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#ba">Business Analysts</a></b><span role="cell">Als Verbündete behandeln. Technische Bedenken früh und unter vier Augen einbringen, nicht erst im <a class="gl" href="glossar.html#refinement">Refinement</a> vor dem Team. Nach dem fachlichen Warum fragen, statt Anforderungen abzulehnen.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#ea">Enterprise-Architektur</a></b><span role="cell">Mit ihren Zielen argumentieren: Risiko, Konsistenz der Landschaft, Kosten. Abweichungen offen benennen und als begründete Ausnahme vorschlagen. Vor Gremien vorab abstimmen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Product Owner und Business</b><span role="cell">Übersetze Technik in Auswirkungen: Risiko, Kosten, Zeit. Challenge das Warum und den Nutzen, nicht das Anliegen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Management und Stakeholder</b><span role="cell">Mit Optionen und Konsequenzen, nicht mit Nein. Klar in der Sache, respektvoll im Ton. Idealerweise vorab im Vieraugengespräch.</span></div>
+      <div class="r" role="row"><b role="rowheader">Externe und Lieferanten</b><span role="cell">Direkt und präzise. Verbindlichkeit einfordern.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wie du es tust</h2>
+    <ul class="items">
+      <li><b>Sache hart, Person weich.</b><span>Challenge die Idee, nie die Kompetenz.</span></li>
+      <li><b>Privat vor öffentlich,</b><span>wenn es um Fehler oder Zweifel an Personen geht. Fachliche Klärung darf öffentlich sein.</span></li>
+      <li><b>Erst Verständnis zeigen.</b><span>«Ich verstehe, dass ihr … erreichen wollt.» Dann der Einwand.</span></li>
+      <li><b>Einmal klar sagen, dann loslassen.</b><span>Wiederholen wirkt wie Machtkampf. Bei einer Drehtür darf das Team entscheiden.</span></li>
+      <li><b>Disagree and commit, wenn rückholbar.</b><span>Du darfst unterliegen, solange die Entscheidung revidierbar ist und du deine Bedenken festgehalten hast.</span></li>
+      <li><b>Bei einer Einbahnstrasse, die du für falsch hältst:</b><span>Bedenken schriftlich im <a class="gl" href="glossar.html#adr">ADR</a> festhalten (Abschnitt Dissens), Risiko und Annahme benennen und einen Auslöser für die Überprüfung vereinbaren. Ist das Risiko gross, an die Person oder das Gremium eskalieren, das über der Entscheidung steht, etwa Lead-Architektur, Architekturrunde oder Produktverantwortung. Wird danach anders entschieden, trägst du die Entscheidung mit und hilfst, das Risiko klein zu halten.</span></li>
+      <li><b>Dosiere dein Kapital.</b><span>Wer ständig challengt, wird überhört. Wer selten, aber klar widerspricht, wird ernst genommen.</span></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="meeting.html">← Vor dem Meeting</a><span class="sub">5 / 19</span><a href="architektur.html">Weiter: Architektur-Prinzipien →</a></div>
+</main>
+</body></html>

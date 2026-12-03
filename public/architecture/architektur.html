@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architektur-Prinzipien</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>Architektur-Prinzipien</h1>
+    <p class="lede">Merksätze für den Umgang mit Systemen, Grenzen und Daten. Jeder Satz ist eine Daumenregel, kein Gesetz: Abwägungen stehen auf der Seite <a href="trade-offs.html">Trade-offs</a>.</p>
+  </header>
+
+  <div class="callout">Die wichtigsten drei: Grenzen sind wichtiger als Inhalte. Daten überleben Code. Jede Abhängigkeit ist eine Kopplung, die du später bezahlst.</div>
+
+  <ul class="items">
+    <li><b>Ein System ist ein Versprechen.</b><span>Jede Änderung muss sich daran messen lassen, wen sie alles bricht.</span></li>
+    <li><b>Entscheidungen sind leicht zu treffen und teuer zu revidieren.</b><span>Frage immer: <a class="gl" href="glossar.html#einbahn">Einbahnstrasse</a> oder Drehtür? Bei Einbahnstrassen langsamer werden.</span></li>
+    <li><b>Grenzen sind wichtiger als Inhalte.</b><span>Wo die Schnitte liegen (Ownership, Datenhoheit, Verantwortung), hält länger als jede Implementierung.</span></li>
+    <li><b>Jede Abhängigkeit ist eine Kopplung, die du später bezahlst.</b><span>Eine neue Abhängigkeit braucht eine Begründung, ein Wegfallen nicht.</span></li>
+    <li><b>Daten überleben Code.</b><span>Datenmodell und Semantik sind das Teuerste, was sich nachträglich ändern lässt. Sie verdienen die meiste Sorgfalt.</span></li>
+    <li><b>Verantwortung gehört dahin, wo das Wissen ist.</b><span>Ein System hat genau einen fachlichen <a class="gl" href="glossar.html#owner">Owner</a>. Geteilte Verantwortung heisst in der Praxis keine.</span></li>
+    <li><b>Einfach schlägt clever.</b><span>Wenn du es einem anderen Team nicht in fünf Minuten erklären kannst, ist es zu komplex.</span></li>
+    <li><b><a class="gl" href="glossar.html#yagni">YAGNI</a> gilt für Features, nicht für Erweiterbarkeit an den Nahtstellen.</b><span>Baue nicht auf Vorrat, aber verbaue dir nichts.</span></li>
+    <li><b>Dokumentiere das Warum, nicht nur das Was.</b><span><a class="gl" href="glossar.html#adr">Architecture Decision Records</a> (ADRs) sparen in zwei Jahren hundert Diskussionen. Vorlage: <a href="entscheidungen.html">Entscheidungen</a>.</span></li>
+    <li><b>Sichtbarkeit vor Perfektion.</b><span>Betrieb, <a class="gl" href="glossar.html#observability">Observability</a> und Fehlerfälle gehören in den Entwurf, nicht ans Ende. Mehr: <a href="evolution.html">Betrieb und Evolution</a>.</span></li>
+  </ul>
+
+  <div class="pager"><a href="challenge.html">← Challengen</a><span class="sub">6 / 19</span><a href="trade-offs.html">Weiter: Trade-offs →</a></div>
+</main>
+</body></html>

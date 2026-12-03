@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System-Steckbrief</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Vorlagen und Beispiele</div>
+    <h1>System-Steckbrief</h1>
+    <p class="lede">Eine Seite pro System, die ein neues Teammitglied in zehn Minuten orientiert. Oben steht, was in jedes Feld gehört, unten die Vorlage zum Kopieren. Ein ausgefülltes Beispiel steht unter <a href="beispiele.html">Beispiele</a>.</p>
+  </header>
+
+  <section>
+    <h2>Was in jedes Feld gehört</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Zweck</b><span role="cell">Welches Problem löst das System, für wen? Ein bis zwei Sätze.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#owner">Owner</a></b><span role="cell">Verantwortliches Team und eine Ansprechperson.</span></div>
+      <div class="r" role="row"><b role="rowheader">Konsumenten</b><span role="cell">Wer nutzt das System, und wofür? Wie erfahren wir von Änderungswünschen?</span></div>
+      <div class="r" role="row"><b role="rowheader">Abhängigkeiten</b><span role="cell">Wovon hängt es ab? Was passiert, wenn diese ausfallen?</span></div>
+      <div class="r" role="row"><b role="rowheader">Daten</b><span role="cell">Welche Daten gehören diesem System? Wo liegt die Datenhoheit? Welche sind schützenswert?</span></div>
+      <div class="r" role="row"><b role="rowheader">Schnittstellen</b><span role="cell">Wo ist der Vertrag beschrieben? Welche Version, welche <a class="gl" href="glossar.html#deprecation">Deprecation</a>-Regeln?</span></div>
+      <div class="r" role="row"><b role="rowheader">Qualitätsziele</b><span role="cell">Die zwei bis drei wichtigsten, als messbare Szenarien.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#einbahn">Einbahnstrassen</a></b><span role="cell">Bewusst getroffene, schwer rückholbare Entscheidungen, mit Verweis auf das <a class="gl" href="glossar.html#adr">ADR</a>.</span></div>
+      <div class="r" role="row"><b role="rowheader">Bekannte Schulden</b><span role="cell">Was wissen wir, das wir noch nicht behoben haben? Auswirkung und Auslöser.</span></div>
+      <div class="r" role="row"><b role="rowheader">Betrieb</b><span role="cell"><a class="gl" href="glossar.html#slo">SLOs</a>, Dashboards, Alarmierung, Bereitschaft, Runbooks.</span></div>
+      <div class="r" role="row"><b role="rowheader">Entscheidungen</b><span role="cell">Liste oder Link zu den relevanten ADRs.</span></div>
+      <div class="r" role="row"><b role="rowheader">Nächste Schritte</b><span role="cell">Was steht an, und was ist bewusst nicht geplant?</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="copyhead"><h2 style="margin:0">Vorlage zum Kopieren</h2><button class="copy" type="button" data-copy="tpl-steckbrief">Kopieren</button></div>
+    <div class="code" id="tpl-steckbrief"># Steckbrief: [Systemname]
+Stand: [JJJJ-MM-TT]
+
+## Zweck
+## Owner
+## Konsumenten
+## Abhängigkeiten
+## Daten
+## Schnittstellen
+## Qualitätsziele
+## Einbahnstrassen
+## Bekannte Schulden
+## Betrieb
+## Entscheidungen
+## Nächste Schritte</div>
+    <p class="note" style="margin-top:10px">Ein Steckbrief ist nur nützlich, wenn er aktuell ist. Lege fest, wann er überprüft wird, zum Beispiel bei jeder grösseren Änderung oder einmal pro Quartal.</p>
+  </section>
+
+  <div class="pager"><a href="evolution.html">← Betrieb und Evolution</a><span class="sub">14 / 19</span><a href="beispiele.html">Weiter: Beispiele →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    var done = function () { btn.textContent = 'Kopiert'; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1800); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Markiert: jetzt Cmd/Ctrl+C'; };
+    try { navigator.clipboard.writeText(el.innerText).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+</body></html>

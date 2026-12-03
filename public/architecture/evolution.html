@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betrieb und Evolution</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>Betrieb und Evolution</h1>
+    <p class="lede">Architektur ist nie fertig. Diese Seite sammelt Mittel, mit denen ein System gesund bleibt, während es sich verändert.</p>
+  </header>
+
+  <section>
+    <h2>Architektur schützen</h2>
+    <ul class="items">
+      <li><b><a class="gl" href="glossar.html#fitness">Fitness Functions</a>.</b><span>Automatisierte Prüfungen für Architekturziele, zum Beispiel: keine Zyklen zwischen Modulen, erlaubte Abhängigkeitsrichtungen, Latenzbudget, keine veralteten Bibliotheken. Was automatisch geprüft wird, muss nicht im Review diskutiert werden.</span></li>
+      <li><b><a class="gl" href="glossar.html#leitplanken">Leitplanken</a> statt Freigaben.</b><span>Linter, Vorlagen und Pipelines, die den richtigen Weg zum einfachen Weg machen.</span></li>
+      <li><b>Technologie-Radar.</b><span>Gemeinsame Sicht, was empfohlen, erprobt, zu beobachten oder auslaufend ist.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Technische Schulden steuern</h2>
+    <ul class="items">
+      <li><b>Sichtbar machen.</b><span>Ein Register mit Beschreibung, Auswirkung («Zins»), Auslöser und <a class="gl" href="glossar.html#owner">Owner</a>.</span></li>
+      <li><b>Bewusst aufnehmen.</b><span>Schuld ist ein Kredit: erlaubt, wenn Nutzen, Frist und Rückzahlung benannt sind.</span></li>
+      <li><b>Regelmässig zurückzahlen.</b><span>Fester Anteil an der Kapazität, statt auf ein grosses Aufräumprojekt zu warten.</span></li>
+      <li><b>Schrittweise modernisieren.</b><span>Das «<a class="gl" href="glossar.html#strangler">Strangler-Fig-Muster</a>» ersetzt Teile hinter stabilen Schnittstellen, statt alles auf einmal umzubauen.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Betrieb mitdenken</h2>
+    <ul class="items">
+      <li><b>Service Level Objectives (<a class="gl" href="glossar.html#slo">SLOs</a>).</b><span>Messbare Ziele für das, was Nutzern wichtig ist. Das Fehlerbudget zeigt, wann Stabilität vor neuen Features geht.</span></li>
+      <li><b><a class="gl" href="glossar.html#observability">Observability</a>.</b><span>Logs, Metriken und Traces, damit man unbekannte Fehler erklären kann, nicht nur bekannte erkennen.</span></li>
+      <li><b>Postmortems ohne Schuldzuweisung.</b><span>Fragen nach Bedingungen und Lücken, nicht nach Personen. Aus jedem Vorfall folgt mindestens eine Verbesserung im System.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Wissen lebendig halten</h2>
+    <ul class="items">
+      <li><b>Ein gemeinsames Bild.</b><span>Zum Beispiel das C4-Modell: Kontext, Container, Komponenten, Code. Zeichne nur die Ebenen, die jemand braucht.</span></li>
+      <li><b>Strukturierte Dokumentation.</b><span>Vorlagen wie arc42 geben eine Gliederung, damit nichts Wichtiges vergessen geht.</span></li>
+      <li><b>Dokumentation nahe am Code.</b><span>Im Repository, mit Reviews, damit sie mit dem System altert statt daneben zu veralten.</span></li>
+      <li><b>Landkarten pflegen.</b><span>Wer besitzt was? Wer hängt wovon ab? Diese zwei Fragen müssen schnell beantwortbar sein.</span></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="entscheidungen.html">← Entscheidungen und ADR</a><span class="sub">13 / 19</span><a href="steckbrief.html">Weiter: System-Steckbrief →</a></div>
+</main>
+</body></html>

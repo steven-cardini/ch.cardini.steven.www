@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entscheidungen und ADR</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Vorlagen und Beispiele</div>
+    <h1>Entscheidungen und ADR</h1>
+    <p class="lede"><a class="gl" href="glossar.html#einbahn">Einbahnstrassen</a> erkennen, klären, wer entscheidet, und Entscheidungen so festhalten, dass man sie in zwei Jahren noch versteht.</p>
+  </header>
+
+  <section>
+    <h2>Einbahnstrasse oder Drehtür? Testfragen</h2>
+    <p class="note" style="margin-bottom:10px">Je mehr Fragen mit Ja beantwortet werden, desto eher ist es eine Einbahnstrasse.</p>
+    <ul class="todo items">
+      <li><b>Werden Daten in einer neuen Form dauerhaft gespeichert?</b><span>Rückbau braucht dann eine Migration.</span></li>
+      <li><b>Hängen andere Teams oder Externe davon ab?</b><span>Rückbau braucht dann deren Mitarbeit.</span></li>
+      <li><b>Wird ein öffentlicher Vertrag festgelegt?</b><span>API, Ereignisschema, Dateiformat.</span></li>
+      <li><b>Bindet es uns an einen Anbieter oder eine Plattform?</b><span>Verträge, Lizenzen, proprietäre Funktionen.</span></li>
+      <li><b>Würde ein Rückbau mehr als ein paar Tage kosten?</b></li>
+      <li><b>Ändert es Systemgrenzen oder Zuständigkeiten?</b></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Wer entscheidet? Vier Stufen</h2>
+    <p class="note" style="margin-bottom:10px">Grundsatz aus dem Kompass: Teams entscheiden. Die <a class="gl" href="glossar.html#loesung">Lösungsarchitektur</a> sorgt dafür, dass Grenzen und Verträge bewusst entschieden werden. Standards für die ganze Landschaft setzt die <a class="gl" href="glossar.html#ea">Enterprise-Architektur</a>.</p>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Team entscheidet</b><span role="cell">Reversible Entscheidungen innerhalb der Teamgrenzen. Information genügt.</span></div>
+      <div class="r" role="row"><b role="rowheader">Beratungsprozess</b><span role="cell">Der <a class="gl" href="glossar.html#owner">Owner</a> entscheidet, nachdem er Betroffene und Fachleute gefragt hat. Standardfall für architekturrelevante Entscheidungen («<a class="gl" href="glossar.html#advice">Advice Process</a>»).</span></div>
+      <div class="r" role="row"><b role="rowheader">Lösungsarchitektur entscheidet</b><span role="cell">Systemgrenzen, öffentliche Verträge und Abhängigkeiten zwischen den Teams, die du begleitest.</span></div>
+      <div class="r" role="row"><b role="rowheader">Gesetzt</b><span role="cell">Standards der Enterprise-Architektur und Vorgaben der Organisation (Sicherheit, Compliance). Mit Begründung und einem Weg für Ausnahmen.</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">Mache diese Stufen explizit und für alle sichtbar. Unklare Entscheidungsrechte sind eine häufige Quelle für Reibung.</p>
+  </section>
+
+  <section id="matrix">
+    <h2>Entscheidungsmatrix</h2>
+    <p class="note" style="margin-bottom:10px">Eine Vorlage: Passe sie an eure Organisation an, stimme sie mit allen Beteiligten ab und mache sie sichtbar.</p>
+    <div class="tbl three" role="table">
+      <div class="r" role="row"><b role="rowheader">Thema</b><span role="cell"><b>Entscheidet</b></span><span role="cell"><b>Wird gefragt</b></span></div>
+      <div class="r" role="row"><b role="rowheader">Fachliche Anforderungen und Prioritäten</b><span role="cell">Business- und Produktverantwortliche, mit der BA</span><span role="cell">Lösungsarchitektur, Teams</span></div>
+      <div class="r" role="row"><b role="rowheader">Umsetzung innerhalb eines Teams</b><span role="cell">Team</span><span role="cell">Lösungsarchitektur bei Bedarf</span></div>
+      <div class="r" role="row"><b role="rowheader">Schnittstellen zwischen den Teams</b><span role="cell">Lösungsarchitektur</span><span role="cell">beide Teams, BAs</span></div>
+      <div class="r" role="row"><b role="rowheader">Systemgrenzen und öffentliche Verträge</b><span role="cell">Lösungsarchitektur</span><span role="cell">Teams, Enterprise-Architektur</span></div>
+      <div class="r" role="row"><b role="rowheader">Technologie-Standards und Plattformen</b><span role="cell">Enterprise-Architektur</span><span role="cell">Lösungsarchitektur, Teams</span></div>
+      <div class="r" role="row"><b role="rowheader">Ausnahmen von Standards</b><span role="cell"><a class="gl" href="glossar.html#gremium">Architekturgremium</a> oder Enterprise-Architektur</span><span role="cell">Lösungsarchitektur stellt den Antrag</span></div>
+      <div class="r" role="row"><b role="rowheader">Qualitätsziele (zum Beispiel <a class="gl" href="glossar.html#slo">SLOs</a>, Schutzbedarf)</b><span role="cell">Business, mit der Lösungsarchitektur</span><span role="cell">Betrieb, Sicherheit, Teams</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Welche Entscheidungen festhalten?</h2>
+    <ul class="todo items">
+      <li><b>Sie ist eine Einbahnstrasse</b><span>(siehe Testfragen oben).</span></li>
+      <li><b>Sie betrifft mehrere Teams oder Konsumenten.</b></li>
+      <li><b>Sie beeinflusst ein wichtiges <a class="gl" href="glossar.html#qualitaet">Qualitätsmerkmal</a>.</b></li>
+      <li><b>Ein neues Teammitglied würde in einem Jahr fragen: «Warum so?»</b></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Leichter RFC-Ablauf</h2>
+    <ol class="steps items">
+      <li><div><b>Problem skizzieren.</b><br><span>Eine Seite: Kontext, Ziel, Einschränkungen, Optionen.</span></div></li>
+      <li><div><b>Entwurf teilen mit Frist.</b><br><span>Zum Beispiel drei bis fünf Arbeitstage. Betroffene sind namentlich eingeladen.</span></div></li>
+      <li><div><b>Feedback asynchron sammeln,</b><br><span>bei offenen Punkten kurz synchron klären.</span></div></li>
+      <li><div><b>Owner entscheidet</b><br><span>und hält Entscheidung, Alternativen und Dissens als ADR fest.</span></div></li>
+      <li><div><b>Überprüfung planen.</b><br><span>Datum oder Auslöser, an dem die Entscheidung neu bewertet wird.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>ADR-Vorlage</h2>
+    <p class="note" style="margin-bottom:10px">Ein ADR ist kurz: eine Seite genügt. Ablage idealerweise im Repository neben dem Code. Ein ausgefülltes Beispiel steht unter <a href="beispiele.html">Beispiele</a>.</p>
+    <div class="copyhead"><b>Vorlage</b><button class="copy" type="button" data-copy="tpl-adr">Kopieren</button></div>
+    <div class="code" id="tpl-adr">Titel:      [Nr.]: [Kurze Aussage der Entscheidung]
+Status:     Vorgeschlagen | Akzeptiert | Abgelöst durch [Nr.]
+Datum:      [JJJJ-MM-TT]
+Owner:      [Name oder Team]. Beteiligt: [Namen]
+
+Kontext
+  Welches Problem, welche Einschränkungen, welche Qualitätsziele?
+
+Entscheidung
+  Was haben wir entschieden? In ein bis drei Sätzen.
+
+Betrachtete Alternativen
+  A: Vorteile, Nachteile
+  B: Vorteile, Nachteile
+
+Konsequenzen
+  Was wird einfacher? Was wird schwerer? Welche Risiken nehmen wir an?
+
+Dissens
+  Welche Bedenken bestehen weiter, von wem, und wie gehen wir damit um?
+
+Überprüfung
+  Wann oder unter welcher Bedingung bewerten wir neu?</div>
+  </section>
+
+  <section id="ausnahme">
+    <h2>Ausnahme von einem Standard beantragen</h2>
+    <ol class="steps items">
+      <li><div><b>Den Zweck des Standards verstehen.</b><br><span>Welches Risiko soll er verhindern? Oft lässt sich der Zweck auch anders erreichen.</span></div></li>
+      <li><div><b>Früh mit der Enterprise-Architektur sprechen,</b><br><span>bevor ein Antrag geschrieben wird. Vielleicht gibt es eine Lösung, die du nicht kennst.</span></div></li>
+      <li><div><b>Ein ADR schreiben.</b><br><span>Warum der Standard hier nicht passt, welche Alternativen geprüft wurden (auch die Standardlösung) und wie das Risiko anders abgedeckt wird.</span></div></li>
+      <li><div><b>Befristen.</b><br><span>Eine Ausnahme hat ein Ablaufdatum oder einen Auslöser für die Überprüfung.</span></div></li>
+      <li><div><b>Im Gremium entscheiden lassen und festhalten.</b><br><span>Der Entscheid und allfällige Auflagen gehören ins ADR.</span></div></li>
+      <li><div><b>Rückmeldung geben.</b><br><span>Brauchen mehrere Teams dieselbe Ausnahme, ist vielleicht der Standard anzupassen.</span></div></li>
+    </ol>
+    <p class="note" style="margin-top:10px">Nie: einen Standard still umgehen. Das kostet Vertrauen, sobald es auffällt. Ein Beispiel steht unter <a href="beispiele.html#ausnahme">Beispiele</a>.</p>
+  </section>
+
+  <section>
+    <h2>Regeln</h2>
+    <ul class="items">
+      <li><b>Jede Entscheidung hat genau einen Owner.</b></li>
+      <li><b>Dissens wird dokumentiert, nicht übergangen.</b><span>Das ermöglicht später ein faires Neubewerten.</span></li>
+      <li><b>Entscheidungen werden abgelöst, nicht überschrieben.</b><span>Die Historie bleibt lesbar.</span></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="erweiterung.html">← Bei jeder Erweiterung</a><span class="sub">12 / 19</span><a href="evolution.html">Weiter: Betrieb und Evolution →</a></div>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    var done = function () { btn.textContent = 'Kopiert'; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1800); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Markiert: jetzt Cmd/Ctrl+C'; };
+    try { navigator.clipboard.writeText(el.innerText).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API-Prinzipien</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>API-Prinzipien</h1>
+    <p class="lede">Merksätze für Schnittstellen, die lange tragen. Für konkrete Prüffragen im Review gibt es die <a href="api-checkliste.html">API-Checkliste</a>.</p>
+  </header>
+
+  <div class="callout">Die wichtigsten drei: Konsumenten zuerst. Was veröffentlicht ist, verpflichtet. Evolution von Anfang an einplanen.</div>
+
+  <ul class="items">
+    <li><b>Eine API ist ein Produkt, deine Konsumenten sind deine Kunden.</b><span>Denk von deren Anwendungsfällen aus, nicht von deiner internen Struktur.</span></li>
+    <li><b>Was veröffentlicht ist, verpflichtet.</b><span><a class="gl" href="glossar.html#hyrum">Hyrum's Law</a>: Jedes beobachtbare Verhalten wird irgendwann von jemandem genutzt.</span></li>
+    <li><b>Additiv ist meist sicher, ändernd ist teuer, entfernend ist fast unmöglich.</b><span>Auch Additives kann brechen: neue Pflichtfelder, neue Enum-Werte, strengere Validierung. Plane Versionierung, <a class="gl" href="glossar.html#deprecation">Deprecation</a> und Kompatibilitätsregeln von Anfang an.</span></li>
+    <li><b>Gib die interne Struktur nicht nach aussen.</b><span>Wer sein Datenbankschema als API exponiert, hat die Datenbank eingefroren.</span></li>
+    <li><b>Modelliere Fachlichkeit, nicht CRUD.</b><span>Operationen sollten die Sprache der Domäne sprechen.</span></li>
+    <li><b>Sei strikt in dem, was du sendest, und bewusst in dem, was du akzeptierst.</b><span>Grosszügiges Akzeptieren (<a class="gl" href="glossar.html#postel">«Postels Gesetz»</a>) zementiert Eigenheiten und Fehler fest. Entscheide, was du tolerierst, und dokumentiere es.</span></li>
+    <li><b>Fehler sind Teil der API.</b><span>Fehlercodes, <a class="gl" href="glossar.html#idempotenz">Idempotenz</a>, Retries und Timeouts gehören in den Vertrag.</span></li>
+    <li><b>Konsistenz über alle APIs hinweg ist ein Feature.</b><span>Gleiche Namen, gleiche Muster, gleiche Fehlerformate senken die <a class="gl" href="glossar.html#kognitiv">kognitive Last</a> für alle.</span></li>
+    <li><b><a class="gl" href="glossar.html#contract-first">Contract first</a>.</b><span>Erst der Vertrag, dann die Implementierung. Reviews passieren auf der Schnittstelle, nicht im Code.</span></li>
+    <li><b>Frage bei jedem Feld: Wer braucht das wirklich?</b><span>Jedes Feld ist eine Verpflichtung.</span></li>
+  </ul>
+
+  <div class="pager"><a href="stile.html">← Architekturstile</a><span class="sub">9 / 19</span><a href="api-checkliste.html">Weiter: API-Checkliste →</a></div>
+</main>
+</body></html>
