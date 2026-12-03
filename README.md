@@ -20,6 +20,10 @@ DATA_DIR=tests/fixtures/data php -S localhost:8000 -t public tests/router.php
 
 Then open http://localhost:8000.
 
+## Unlisted sub-site
+
+`public/architecture/` (Architekten-Kompass): static German pages at `/architecture/`, not linked from the main site. Its `.htaccess` sends `X-Robots-Tag: noindex` to keep it out of search engines; it is deliberately not in `robots.txt`, which would reveal the path. Fonts come from `/vendor/fonts/` (npm), not from Google Fonts.
+
 ## Tests
 
 ```sh

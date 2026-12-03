@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiele</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page wide">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Vorlagen und Beispiele</div>
+    <h1>Beispiele</h1>
+    <p class="lede">Ausgefüllte Beispiele zu den Vorlagen und Prinzipien. Alle Beispiele sind fiktiv und drehen sich um einen allgemeinen Benachrichtigungsdienst, den es in fast jedem Kontext gibt.</p>
+  </header>
+
+  <section>
+    <h2>Beispiel-ADR</h2>
+    <div class="code">Titel:      ADR-007: Benachrichtigungen über Ereignisse statt synchroner Aufrufe
+Status:     Akzeptiert
+Datum:      2026-11-12
+Owner:      Team Plattform. Beteiligt: drei aufrufende Teams, Betrieb
+
+Kontext
+  Drei Systeme rufen den Benachrichtigungsdienst synchron auf. Fällt er aus,
+  scheitern auch die aufrufenden Vorgänge. Bei Lastspitzen steigen die
+  Antwortzeiten aller Aufrufer. Qualitätsziel: Ein Ausfall des Dienstes darf
+  keinen aufrufenden Vorgang abbrechen.
+
+Entscheidung
+  Aufrufende Systeme veröffentlichen Ereignisse über einen Message Broker.
+  Der Benachrichtigungsdienst verarbeitet sie asynchron.
+
+Betrachtete Alternativen
+  A: Synchron mit Retries und Circuit Breaker
+     + wenig neue Infrastruktur  − zeitliche Kopplung bleibt
+  B: Ereignisse über Broker (gewählt)
+     + Ausfälle isoliert, Lastspitzen gepuffert
+     − zusätzlicher Betrieb, Reihenfolge und Duplikate müssen behandelt werden
+  C: Batch alle fünf Minuten
+     + sehr einfach  − zu langsam für zeitkritische Meldungen
+
+Konsequenzen
+  + Ausfälle des Dienstes bleiben lokal
+  − Der Broker muss betrieben und überwacht werden
+  − Verarbeitung muss idempotent sein, Korrelations-IDs werden Pflicht
+
+Dissens
+  Ein Team bevorzugte A wegen des Betriebsaufwands. Massnahme: Schulung zum
+  Broker-Betrieb, Überprüfung nach drei Monaten.
+
+Überprüfung
+  Nach drei Monaten Betrieb oder wenn der Betriebsaufwand des Brokers
+  mehr als einen Personentag pro Monat beträgt.</div>
+  </section>
+
+  <section>
+    <h2>Beispiel-Steckbrief</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Zweck</b><span role="cell">Versendet E-Mail- und Push-Benachrichtigungen für alle internen Systeme.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#owner">Owner</a></b><span role="cell">Team Plattform, Ansprechperson: Tech Lead des Teams.</span></div>
+      <div class="r" role="row"><b role="rowheader">Konsumenten</b><span role="cell">Drei interne Systeme. Änderungswünsche über das Team-Board.</span></div>
+      <div class="r" role="row"><b role="rowheader">Abhängigkeiten</b><span role="cell">Message Broker, externer E-Mail-Anbieter. Fällt der Anbieter aus, werden Meldungen bis 24 Stunden zurückgehalten.</span></div>
+      <div class="r" role="row"><b role="rowheader">Daten</b><span role="cell">Empfängeradressen und Meldungsverlauf (30 Tage). Personendaten: ja.</span></div>
+      <div class="r" role="row"><b role="rowheader">Schnittstellen</b><span role="cell">Ereignisschema v2 im Repository. Alte Felder werden sechs Monate vor Entfernung angekündigt.</span></div>
+      <div class="r" role="row"><b role="rowheader">Qualitätsziele</b><span role="cell">99 % der Meldungen innerhalb von 60 Sekunden. Kein Verlust bei Ausfall des Dienstes.</span></div>
+      <div class="r" role="row"><b role="rowheader"><a class="gl" href="glossar.html#einbahn">Einbahnstrassen</a></b><span role="cell">Wahl des Message Brokers (<a class="gl" href="glossar.html#adr">ADR</a>-007).</span></div>
+      <div class="r" role="row"><b role="rowheader">Bekannte Schulden</b><span role="cell">Vorlagen für Meldungen liegen im Code statt in einer Konfiguration. Jede Textänderung braucht ein Release.</span></div>
+      <div class="r" role="row"><b role="rowheader">Betrieb</b><span role="cell"><a class="gl" href="glossar.html#slo">SLO</a>-Dashboard, Alarm bei Rückstau über 10 000 Meldungen, Runbook im Repository.</span></div>
+      <div class="r" role="row"><b role="rowheader">Nächste Schritte</b><span role="cell">Vorlagen auslagern. Bewusst nicht geplant: SMS-Versand.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Beispiel Breaking Change</h2>
+    <ul class="items">
+      <li><b>Neuer Enum-Wert.</b><span>Das Feld <code>status</code> kennt <code>OFFEN</code> und <code>VERSENDET</code>. Neu kommt <code>ZURUECKGEHALTEN</code> dazu. Ein Konsument, der alle Werte fest abbildet, bricht. Additiv ist also nicht automatisch sicher.</span></li>
+      <li><b>Umbenennung schrittweise («<a class="gl" href="glossar.html#expand">Expand and Contract</a>»).</b><span>Das Feld <code>email</code> soll <code>emailAddress</code> heissen:</span></li>
+    </ul>
+    <ol class="steps" style="margin-top:10px">
+      <li><span><b>Erweitern:</b> <code>emailAddress</code> zusätzlich liefern, beide Felder gleich befüllt.</span></li>
+      <li><span><b>Ankündigen:</b> <code>email</code> als veraltet markieren, Sunset-Datum nennen, Konsumenten informieren.</span></li>
+      <li><span><b>Beobachten:</b> Nutzung von <code>email</code> messen, bis niemand es mehr liest.</span></li>
+      <li><span><b>Entfernen:</b> <code>email</code> erst dann streichen.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Die Challenge-Leiter im Gespräch</h2>
+    <p class="note" style="margin-bottom:12px">Situation: Ein Team will für einen Bericht direkt aus der Datenbank des Benachrichtigungsdienstes lesen. Nur für die erste Zeile gilt eine andere, harmlose Situation.</p>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Loslassen</b><span role="cell">(Andere Situation: Ein Team wählt intern eine andere Bibliothek für Log-Formatierung.) «Probiert es aus, erzählt mir, wie es läuft.»</span></div>
+      <div class="r" role="row"><b role="rowheader">Fragen</b><span role="cell">«Was fehlt euch in der bestehenden Schnittstelle? Welche Annahme steckt hinter dem direkten Zugriff?»</span></div>
+      <div class="r" role="row"><b role="rowheader">Risiko und Alternative</b><span role="cell">«Ich sehe das Risiko, dass jede Schemaänderung dort euren Bericht bricht, ohne dass das andere Team es merkt. Wäre ein Lese-Endpunkt oder ein täglicher Export eine Option?»</span></div>
+      <div class="r" role="row"><b role="rowheader">Klare Position</b><span role="cell">«Direkter Datenbankzugriff über Systemgrenzen widerspricht unserer <a class="gl" href="glossar.html#leitplanken">Leitplanke</a> zur Datenhoheit. So würde ich das nicht freigeben. Lasst uns eine Variante finden, die euren Termin hält.»</span></div>
+      <div class="r" role="row"><b role="rowheader">Klare Position, ohne Befugnis</b><span role="cell">«Ich empfehle das nicht, weil es die Datenhoheit des anderen Teams unterläuft. Können wir das kurz mit dem Owner anschauen, bevor ihr startet?»</span></div>
+      <div class="r" role="row"><b role="rowheader">Eskalieren</b><span role="cell">«Wir sind uns nicht einig, und es betrifft die Datenhoheit eines anderen Teams. Ich halte beide Positionen in einem ADR fest und bringe es in die nächste Architekturrunde.»</span></div>
+    </div>
+  </section>
+
+  <section id="ausnahme">
+    <h2>Beispiel: Ausnahme von einem Standard</h2>
+    <div class="code">Titel:      ADR-012: Befristete Ausnahme vom Standard «Texte im zentralen CMS»
+Status:     Vom Architekturgremium genehmigt, befristet bis 2027-06-30
+Owner:      Team Plattform. Beteiligt: Enterprise-Architektur, BA, Betrieb
+
+Standard und Zweck
+  Kundensichtbare Texte liegen im zentralen CMS, damit Fachbereiche sie ohne
+  Release ändern können und Übersetzungen einheitlich laufen.
+
+Warum er hier nicht passt
+  Das CMS bietet noch keine Schnittstelle mit Versionierung. Meldungsvorlagen
+  enthalten Platzhalter, die zusammen mit dem Code getestet werden müssen.
+
+Geprüfte Alternativen
+  A: Standard einhalten, Platzhalter ungetestet   − Fehler erst beim Versand
+  B: Vorlagen im Code                             − jede Textänderung braucht ein Release
+  C: Konfigurations-Repository (gewählt)          + versioniert und testbar
+
+Entscheidung
+  Vorlagen liegen befristet in einem Konfigurations-Repository. Fachbereiche
+  ändern sie über einen Änderungsantrag mit Review durch die BA.
+
+Wie das Risiko abgedeckt wird
+  Übersetzungen laufen über denselben Prozess wie im CMS.
+  Jede Änderung ist versioniert und nachvollziehbar.
+
+Auflagen und Überprüfung
+  Wechsel ins CMS, sobald dessen Versionierungs-Schnittstelle verfügbar ist,
+  spätestens Überprüfung am 2027-06-30.</div>
+  </section>
+
+  <section id="akzeptanz">
+    <h2>Beispiel: Vom Qualitätsszenario zum Akzeptanzkriterium</h2>
+    <p class="note" style="margin-bottom:10px">Story der BA: «Als Kundin erhalte ich eine Bestätigung, sobald mein Auftrag eingegangen ist.» Die Architektur ergänzt das Qualitätsszenario, die BA formuliert daraus prüfbare Kriterien, das Team automatisiert den Test.</p>
+    <div class="tbl three" role="table">
+      <div class="r" role="row"><b role="rowheader">Rolle</b><span role="cell"><b>Beitrag</b></span><span role="cell"><b>Ergebnis</b></span></div>
+      <div class="r" role="row"><b role="rowheader">Architektur</b><span role="cell">Qualitätsszenario: Auslöser, Umgebung, Reaktion, Mass</span><span role="cell">Der Dienst fällt 10 Minuten aus. Keine Meldung geht verloren, alle werden spätestens 5 Minuten nach dem Wiederanlauf zugestellt.</span></div>
+      <div class="r" role="row"><b role="rowheader">BA</b><span role="cell"><a class="gl" href="glossar.html#akzeptanz">Akzeptanzkriterium</a> in der Sprache der Fachseite</span><span role="cell">Siehe unten.</span></div>
+      <div class="r" role="row"><b role="rowheader">Team</b><span role="cell">Automatisierter Test</span><span role="cell">Ausfall wird im Test simuliert, Zustellung gemessen.</span></div>
+    </div>
+    <div class="code" style="margin-top:12px">Angenommen der Benachrichtigungsdienst ist 10 Minuten nicht erreichbar
+Wenn in dieser Zeit 500 Aufträge eingehen
+Dann erhalten alle 500 Kundinnen und Kunden ihre Bestätigung
+Und zwar spätestens 5 Minuten nach dem Wiederanlauf</div>
+  </section>
+
+  <div class="pager"><a href="steckbrief.html">← System-Steckbrief</a><span class="sub">15 / 19</span><a href="coaching.html">Weiter: Coaching →</a></div>
+</main>
+</body></html>

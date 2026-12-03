@@ -24,7 +24,7 @@ When writing or editing code, strictly follow these non-negotiable rules:
 3. **Web Root:** Only `public/` is web-accessible. Never put config, data, docs or PHP logic (other than `public/index.php`) into `public/`. Layout: classes in `src/`, templates in `templates/`, translations in `lang/`, config in `config/`, album data and logs in `data/` (gitignored). Front-end libraries are npm dependencies, copied by `npm run vendor` to `public/vendor/` (gitignored).
 4. **No Hardcoded Secrets or Personal Data:** Load configuration from `config/config.php`. Secrets and personal data go into `config/config.private.php` (gitignored); list every key with a placeholder value in `config/config.private.example.php`. NEVER commit credentials, personal data (e.g. names, email or postal addresses, phone numbers), domains, or hosting details. Exception: the site owner's name, the site's base URL and public profile links (e.g. LinkedIn, Xing, GitHub) may be committed; URLs go into `config/config.php`. If such information is required or helpful for future implementation, put them into folder `docs/private/` (gitignored).
 5. **CSRF:** Every POST form MUST include and verify the session CSRF token.
-6. **Language:** All UI texts are German (Swiss spelling without "ß", informal "du") and English, depending on the user.
+6. **Language:** All UI texts are German (Swiss spelling without "ß", informal "du") and English, depending on the user. Exception: `public/architecture/` is German only.
 7. **Mobile-First:** Every page MUST work on phones and larger screens.
 
 ## 3. Tests

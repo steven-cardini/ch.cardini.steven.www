@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architekten-Kompass</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page wide">
+  <header class="hero">
+    <div class="kicker">Software-Architektur</div>
+    <h1>Architekten-Kompass</h1>
+    <p class="lede">Mindset, Merksätze, Checklisten, Vorlagen und Beispiele für Architektur und API. Unabhängig von Domäne und Projekt wiederverwendbar.</p>
+  </header>
+
+  <section aria-labelledby="kompass-titel">
+    <div class="compass-label" id="kompass-titel">Mein Kompass</div>
+    <div class="compass">
+      <div>Klarheit vor Lösung.<small>Ich verstehe Problem und Nutzen, bevor wir über Lösungen reden.</small></div>
+      <div>Einbahnstrasse oder Drehtür?<small>Schwer Rückholbares prüfe ich genau. Den Rest überlasse ich dem Team.</small></div>
+      <div>Team entscheidet, ich sichere die Leitplanken.<small>Ich sorge dafür, dass Grenzen und Verträge bewusst entschieden werden.</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ich bin gerade …</h2>
+    <div class="tiles">
+      <a class="tile primary" href="meeting.html"><b>vor einem Meeting</b><span>Prinzipien, Fragen und Haltung für Refinements.</span></a>
+      <a class="tile primary" href="challenge.html"><b>uneinig mit jemandem</b><span>Wann, wen und wie stark challengen.</span></a>
+      <a class="tile primary" href="entscheidungen.html"><b>vor einer Entscheidung</b><span>Einbahnstrasse erkennen, Entscheid festhalten.</span></a>
+      <a class="tile primary" href="api-checkliste.html"><b>in einem API-Review</b><span>Prüffragen zu Vertrag, Kompatibilität und Betrieb.</span></a>
+      <a class="tile primary" href="erweiterung.html"><b>vor einer Erweiterung</b><span>Acht Fragen, bevor ein System wächst.</span></a>
+      <a class="tile primary" href="entscheidungen.html#ausnahme"><b>vor einem Architekturgremium</b><span>Abstimmen, Ausnahme beantragen, Entscheid festhalten.</span></a>
+      <a class="tile primary" href="einfluss.html"><b>ohne Befugnis oder unter Beschuss</b><span>Überzeugen mit Evidenz, mit Gegenwind umgehen.</span></a>
+      <a class="tile primary" href="start.html"><b>neu in einem Kontext</b><span>Die ersten 90 Tage.</span></a>
+    </div>
+  </section>
+
+  <details class="path">
+    <summary>Neu hier? <span>Sechs Seiten für den Einstieg</span></summary>
+    <ol>
+      <li><a href="rolle.html">Rolle und Haltung</a></li>
+      <li><a href="einfluss.html">Einfluss ohne Autorität</a></li>
+      <li><a href="stakeholder.html">Mit wem du arbeitest</a></li>
+      <li><a href="karte.html">Ein-Seiten-Karte</a></li>
+      <li><a href="trade-offs.html">Trade-offs</a></li>
+      <li><a href="beispiele.html">Beispiele</a></li>
+    </ol>
+    <p class="note">Danach führt «Weiter» unten auf jeder Seite in sinnvoller Reihenfolge durch alle Themen.</p>
+  </details>
+
+  <section>
+    <h2>Alle Themen</h2>
+    <div class="filter">
+      <label for="filter">Thema suchen</label>
+      <input id="filter" type="search" placeholder="z. B. ADR, Breaking Change, Coaching" autocomplete="off">
+    </div>
+    <div class="groups" id="groups">
+      <div>
+        <h3>Handwerk</h3>
+        <ul>
+          <li><a href="architektur.html" data-k="grenzen daten abhängigkeiten owner yagni">Architektur-Prinzipien</a></li>
+          <li><a href="trade-offs.html" data-k="qualitätsmerkmale qualitätsszenario abwägung verfügbarkeit performance">Trade-offs und Qualitätsmerkmale</a></li>
+          <li><a href="stile.html" data-k="microservices monolith synchron asynchron ereignisse batch serverless">Architekturstile</a></li>
+          <li><a href="api.html" data-k="schnittstelle hyrum postel contract first">API-Prinzipien</a></li>
+          <li><a href="api-checkliste.html" data-k="breaking change versionierung deprecation idempotenz pagination rate limit openapi review">API-Checkliste</a></li>
+          <li><a href="erweiterung.html" data-k="fragen erweiterung neues feature">Bei jeder Erweiterung</a></li>
+          <li><a href="evolution.html" data-k="fitness function technische schulden slo observability postmortem c4 arc42 dokumentation strangler">Betrieb und Evolution</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Vorlagen und Beispiele</h3>
+        <ul>
+          <li><a href="karte.html" data-k="kurzübersicht spickzettel überblick">Ein-Seiten-Karte</a></li>
+          <li><a href="entscheidungen.html" data-k="adr rfc einbahnstrasse drehtür advice process entscheidungsrecht matrix ausnahme gremium enterprise standard">Entscheidungen und ADR</a></li>
+          <li><a href="steckbrief.html" data-k="system vorlage dokumentation">System-Steckbrief</a></li>
+          <li><a href="beispiele.html" data-k="adr steckbrief breaking change dialog gespräch ausnahme akzeptanzkriterien">Beispiele</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rolle und Zusammenarbeit</h3>
+        <ul>
+          <li><a href="rolle.html" data-k="haltung teams conway fallen warnsignale elfenbeinturm flaschenhals">Rolle und Haltung</a></li>
+          <li><a href="einfluss.html" data-k="überzeugen autorität management kommunikation gechallengt nicht wissen">Einfluss ohne Autorität</a></li>
+          <li><a href="stakeholder.html" data-k="stakeholder business analyst ba enterprise architektur ea produkt fachseite betrieb sicherheit akzeptanzkriterien">Mit wem du arbeitest</a></li>
+          <li><a href="meeting.html" data-k="refinement vorbereitung">Vor dem Meeting</a></li>
+          <li><a href="challenge.html" data-k="widerspruch dissens eskalieren konflikt">Challengen</a></li>
+          <li><a href="coaching.html" data-k="mentor feedback lernen team">Coaching</a></li>
+          <li><a href="start.html" data-k="einstieg onboarding 90 tage neu">Die ersten 90 Tage</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nachschlagen</h3>
+        <ul>
+          <li><a href="ressourcen.html" data-k="bücher links lesen literatur">Ressourcen</a></li>
+          <li><a href="glossar.html" data-k="begriffe definitionen">Glossar</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" id="nohits" hidden>Kein Thema gefunden. Versuche einen anderen Begriff oder schau ins <a href="glossar.html">Glossar</a>.</p>
+  </section>
+
+  <footer class="stamp">
+    <span>Stand: 3. Dezember 2026</span>
+    <span>Rückmeldungen und Ergänzungen gerne an die Person, die dir diesen Link geteilt hat.</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var input = document.getElementById('filter');
+  var groups = document.querySelectorAll('#groups > div');
+  var nohits = document.getElementById('nohits');
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var total = 0;
+    groups.forEach(function (g) {
+      var visible = 0;
+      g.querySelectorAll('li').forEach(function (li) {
+        var a = li.querySelector('a');
+        var text = (a.textContent + ' ' + (a.getAttribute('data-k') || '')).toLowerCase();
+        var show = !q || text.indexOf(q) !== -1;
+        li.hidden = !show;
+        if (show) visible++;
+      });
+      g.hidden = visible === 0;
+      total += visible;
+    });
+    nohits.hidden = total !== 0;
+  });
+})();
+</script>
+</body></html>

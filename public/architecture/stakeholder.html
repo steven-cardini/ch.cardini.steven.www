@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit wem du arbeitest</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Rolle und Zusammenarbeit</div>
+    <h1>Mit wem du arbeitest</h1>
+    <p class="lede">Architektur entsteht im Gespräch. Für jede Rolle: was sie bewegt, was sie von dir braucht, was du von ihr brauchst, wo es typischerweise reibt und womit ein gutes erstes Gespräch beginnt.</p>
+  </header>
+
+  <div class="callout">Du stehst zwischen Fachseite, Teams und <a class="gl" href="glossar.html#ea">Enterprise-Architektur</a>. Deine Aufgabe ist, dass alle drei dieselbe Lösung vor Augen haben.</div>
+
+  <p class="note">Wer was entscheidet, steht in der Entscheidungsmatrix unter <a href="entscheidungen.html#matrix">Entscheidungen</a>. Wie stark du bei wem nachhakst, steht unter <a href="challenge.html">Challengen</a>.</p>
+
+  <section id="teams">
+    <h2>Engineering-Teams</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Was sie bewegt</b><span role="cell">Lieferdruck, Wartbarkeit, Autonomie, gute Werkzeuge, möglichst wenig Fremdbestimmung.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was sie von dir brauchen</b><span role="cell">Klare <a class="gl" href="glossar.html#leitplanken">Leitplanken</a>, schnelle Antworten, Begründungen statt Vorgaben, Rückendeckung nach aussen, Hilfe bei teamübergreifenden Themen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was du von ihnen brauchst</b><span role="cell">Frühen Einblick in Entwürfe, ehrliche Rückmeldung zu Aufwand und Risiken, Wissen über den Code.</span></div>
+      <div class="r" role="row"><b role="rowheader">Typische Reibung</b><span role="cell">Architektur wird als Bremse oder Elfenbeinturm erlebt, besonders wenn Entscheidungen ohne Kontext von aussen kommen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Erstes Gespräch</b><span role="cell">«Was hält euch heute am meisten auf? Wo wünscht ihr euch mehr Architektur, wo weniger?»</span></div>
+    </div>
+  </section>
+
+  <section id="ba">
+    <h2>Business Analysts</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Was sie bewegt</b><span role="cell">Verständliche, fachlich richtige Anforderungen, Abstimmung mit der Fachseite, gut schneidbare Stories.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was sie von dir brauchen</b><span role="cell">Frühe Hinweise auf technische Grenzen und Kosten, Hilfe beim Formulieren von Qualitätsanforderungen, eine gemeinsame Fachsprache.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was du von ihnen brauchst</b><span role="cell">Fachwissen, Kontext zu Zielen und Prioritäten, eine frühe Sicht auf kommende Anforderungen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Typische Reibung</b><span role="cell">Beide sehen sich als Übersetzer zwischen Fachseite und Technik. Klärt die Aufteilung: Die BA verantwortet das Was und Warum, die Architektur die Leitplanken und das Wie im Grossen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Erstes Gespräch</b><span role="cell">«Welche Anforderungen kommen in den nächsten Monaten, die du technisch heikel findest?»</span></div>
+    </div>
+    <ul class="items" style="margin-top:14px">
+      <li><b><a class="gl" href="glossar.html#refinement">Refinements</a> gemeinsam vorbereiten.</b><span>Kurz vorher zu zweit durchgehen, damit <a class="gl" href="glossar.html#einbahn">Einbahnstrassen</a> vor dem Meeting auffallen und nicht mittendrin.</span></li>
+      <li><b>Qualitätsanforderungen als <a class="gl" href="glossar.html#akzeptanz">Akzeptanzkriterien</a>.</b><span>Qualitätsszenarien aus <a href="trade-offs.html">Trade-offs</a> lassen sich direkt in prüfbare Kriterien übersetzen. Ein Beispiel steht unter <a href="beispiele.html#akzeptanz">Beispiele</a>.</span></li>
+      <li><b>Die Fachsprache gemeinsam modellieren.</b><span>Formate wie <a class="gl" href="glossar.html#eventstorming">EventStorming</a> oder <a class="gl" href="glossar.html#example-mapping">Example Mapping</a> bringen Fachseite, BA und Team an einen Tisch.</span></li>
+      <li><b>Fachbegriffe in API und Code übernehmen.</b><span>Was die BA mit der Fachseite klärt, soll sich in Namen von Schnittstellen und Feldern wiederfinden.</span></li>
+    </ul>
+  </section>
+
+  <section id="business">
+    <h2>Business- und Produktverantwortliche</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Was sie bewegt</b><span role="cell">Nutzen, Termine, Kosten, Risiken, Kundensicht.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was sie von dir brauchen</b><span role="cell">Optionen mit Kosten und Risiken in ihrer Sprache, verlässliche Einschätzungen, frühe Warnungen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was du von ihnen brauchst</b><span role="cell">Ziele und Prioritäten, Spielraum bei Terminen und Umfang, Entscheidungen bei Zielkonflikten.</span></div>
+      <div class="r" role="row"><b role="rowheader">Typische Reibung</b><span role="cell">Qualitätsarbeit und <a class="gl" href="glossar.html#schulden">technische Schulden</a> wirken wie Kosten ohne Nutzen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Erstes Gespräch</b><span role="cell">«Was muss in einem Jahr anders sein, damit sich unsere Arbeit gelohnt hat?»</span></div>
+    </div>
+    <ul class="items" style="margin-top:14px">
+      <li><b>Technik als Geschäftsrisiko formulieren.</b><span>Nicht «Die Kopplung ist zu hoch», sondern «Ohne diese Änderung dauert jede ähnliche Anpassung künftig drei statt einer Woche».</span></li>
+      <li><b><a class="gl" href="glossar.html#cod">Cost of Delay</a> gegen Schuldenzins stellen.</b><span>Was kostet es, später zu liefern, und was kostet es, mit der Abkürzung weiterzuleben?</span></li>
+      <li><b>«Noch nicht» statt «Nein».</b><span>Sag, was nötig wäre, damit es geht: Zeit, Umfang oder eine Vorarbeit.</span></li>
+      <li><b>Früh an der Roadmap mitwirken.</b><span>Wer erst bei der Umsetzung dazukommt, kann nur noch reagieren. Vorlage für Entscheidungen: <a href="einfluss.html#nach-oben">Nach oben kommunizieren</a>.</span></li>
+    </ul>
+  </section>
+
+  <section id="ea">
+    <h2>Enterprise-Architektur</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Was sie bewegt</b><span role="cell">Die Gesamtlandschaft: <a class="gl" href="glossar.html#ziel">Zielarchitektur</a>, Standards, Wiederverwendung, Risiken und Kosten über viele Systeme, Compliance.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was sie von dir brauchen</b><span role="cell">Transparenz über Lösungsentscheidungen, Einhaltung der Standards oder begründete Ausnahmen, ehrliche Rückmeldung, wo Standards in der Praxis nicht passen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was du von ihnen brauchst</b><span role="cell">Kontext zur Zielarchitektur und Roadmap, frühe Information über neue Standards, Unterstützung bei teamübergreifenden Themen und Eskalationen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Typische Reibung</b><span role="cell">Für Teams wirken Standards wie Bürokratie, für die Enterprise-Architektur wirken Teams wie Wildwuchs. Du stehst dazwischen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Erstes Gespräch</b><span role="cell">«Welche Standards und Zielbilder betreffen unsere Systeme, und wo seht ihr heute die grössten Abweichungen?»</span></div>
+    </div>
+    <ul class="items" style="margin-top:14px">
+      <li><b>In beide Richtungen übersetzen.</b><span>Standards in konkrete Leitplanken für die Teams, die Realität der Teams in Rückmeldungen an die Enterprise-Architektur.</span></li>
+      <li><b>Früh abstimmen, nicht erst im Gremium.</b><span>Wer erst am Termin des <a class="gl" href="glossar.html#gremium">Architekturgremiums</a> überrascht, bekommt Widerstand. Vorgespräche sparen Runden.</span></li>
+      <li><b>Ausnahmen offen beantragen, nie still umgehen.</b><span>Ablauf unter <a href="entscheidungen.html#ausnahme">Ausnahme beantragen</a>, Beispiel unter <a href="beispiele.html#ausnahme">Beispiele</a>.</span></li>
+      <li><b>Gremien, Termine und Unterlagen kennen.</b><span>Wann tagt welches Gremium, welche Unterlagen braucht es, wie lange dauert ein Entscheid?</span></li>
+    </ul>
+  </section>
+
+  <section id="betrieb">
+    <h2>Betrieb und Sicherheit</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Was sie bewegt</b><span role="cell">Stabilität, Überwachbarkeit, Sicherheit, Datenschutz, Nachvollziehbarkeit.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was sie von dir brauchen</b><span role="cell">Frühe Einbindung, messbare Betriebsziele, Runbooks, bedachte Bedrohungen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Was du von ihnen brauchst</b><span role="cell">Erfahrung aus dem Betrieb, Wissen über Vorfälle, Sicherheitsanforderungen.</span></div>
+      <div class="r" role="row"><b role="rowheader">Typische Reibung</b><span role="cell">Sie werden zu spät eingebunden und dann als Bremse erlebt.</span></div>
+      <div class="r" role="row"><b role="rowheader">Erstes Gespräch</b><span role="cell">«Welche Vorfälle der letzten Monate hätten wir mit besserer Architektur verhindert?»</span></div>
+    </div>
+  </section>
+
+  <div class="pager"><a href="einfluss.html">← Einfluss ohne Autorität</a><span class="sub">3 / 19</span><a href="meeting.html">Weiter: Vor dem Meeting →</a></div>
+</main>
+</body></html>

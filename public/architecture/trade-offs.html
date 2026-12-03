@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade-offs und Qualitätsmerkmale</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page wide">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>Trade-offs und Qualitätsmerkmale</h1>
+    <p class="lede">In der Architektur gibt es selten die beste Lösung, sondern Abwägungen. Gute Entscheidungen machen sichtbar, was optimiert wird und was dafür geopfert wird.</p>
+  </header>
+
+  <div class="callout">Wenn jemand nur Vorteile nennt, fehlen die Nachteile. Frage: Was optimieren wir, und was geben wir dafür auf?</div>
+
+  <section>
+    <h2>Qualitätsmerkmale und die Frage dazu</h2>
+    <div class="tbl" role="table">
+      <div class="r" role="row"><b role="rowheader">Verfügbarkeit</b><span role="cell">Wie lange darf es ausfallen? Was passiert, wenn eine Abhängigkeit weg ist?</span></div>
+      <div class="r" role="row"><b role="rowheader">Performance und Latenz</b><span role="cell">Welche Antwortzeit ist für wen wirklich nötig, bei welcher Last?</span></div>
+      <div class="r" role="row"><b role="rowheader">Skalierbarkeit</b><span role="cell">Welches Wachstum erwarten wir realistisch, und wo bricht es zuerst?</span></div>
+      <div class="r" role="row"><b role="rowheader">Sicherheit und Datenschutz</b><span role="cell">Welche Daten sind schützenswert? Wer darf was, und wie weisen wir es nach?</span></div>
+      <div class="r" role="row"><b role="rowheader">Betreibbarkeit</b><span role="cell">Merken wir Fehler vor den Nutzern? Wer ist um 3 Uhr nachts zuständig?</span></div>
+      <div class="r" role="row"><b role="rowheader">Änderbarkeit</b><span role="cell">Wie teuer ist die nächste typische Änderung? Wie weit reicht sie?</span></div>
+      <div class="r" role="row"><b role="rowheader">Testbarkeit</b><span role="cell">Können wir Änderungen schnell und sicher prüfen?</span></div>
+      <div class="r" role="row"><b role="rowheader">Kosten</b><span role="cell">Entwicklung, Betrieb, Lizenzen, <a class="gl" href="glossar.html#kognitiv">kognitive Last</a>. Wer trägt sie?</span></div>
+      <div class="r" role="row"><b role="rowheader">Datenkonsistenz</b><span role="cell">Wie aktuell und wie einheitlich müssen Daten wirklich sein?</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">Wähle pro Entscheidung die zwei bis drei Merkmale, die wirklich zählen. Alle gleichzeitig zu maximieren ist nicht möglich.</p>
+  </section>
+
+  <section>
+    <h2>Typische Spannungsfelder</h2>
+    <div class="tbl three" role="table">
+      <div class="r" role="row"><b role="rowheader">Konsistenz ↔ Verfügbarkeit</b><span role="cell">Strenge Konsistenz braucht Koordination und kostet Verfügbarkeit und Latenz.</span><span role="cell">Frage: Wo ist «eventually consistent» fachlich akzeptabel?</span></div>
+      <div class="r" role="row"><b role="rowheader">Flexibilität ↔ Einfachheit</b><span role="cell">Jede Konfigurationsmöglichkeit ist Komplexität, die jemand verstehen und testen muss.</span><span role="cell">Frage: Wer braucht die Flexibilität konkret?</span></div>
+      <div class="r" role="row"><b role="rowheader">Wiederverwendung ↔ Autonomie</b><span role="cell">Geteilter Code und geteilte Dienste koppeln Teams und Releases.</span><span role="cell">Frage: Ist Duplikation hier günstiger als Kopplung?</span></div>
+      <div class="r" role="row"><b role="rowheader">Tempo heute ↔ Änderbarkeit morgen</b><span role="cell">Abkürzungen sind Kredite mit Zins.</span><span role="cell">Frage: Ist die Schuld bewusst, begrenzt und eingetragen?</span></div>
+      <div class="r" role="row"><b role="rowheader">Zentral ↔ dezentral</b><span role="cell">Zentral gibt Einheitlichkeit, dezentral gibt Tempo und Eigenverantwortung.</span><span role="cell">Frage: Wo besteht echte Kopplung, die Einheitlichkeit verlangt?</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Qualitätsszenario: messbar statt vage</h2>
+    <p class="note" style="margin-bottom:10px">«Das System soll schnell sein» ist nicht prüfbar. Formuliere Qualitätsziele als Szenario mit vier Teilen:</p>
+    <ol class="steps">
+      <li><span><b>Auslöser:</b> Was passiert? (Ausfall, Lastspitze, Angriff, Änderungswunsch)</span></li>
+      <li><span><b>Umgebung:</b> In welchem Zustand ist das System?</span></li>
+      <li><span><b>Reaktion:</b> Was soll das System tun?</span></li>
+      <li><span><b>Mass:</b> Woran messen wir den Erfolg? (Zeit, Anteil, Kosten)</span></li>
+    </ol>
+    <div class="code" style="margin-top:12px">Beispiel
+Auslöser:   Eine Abhängigkeit antwortet nicht mehr.
+Umgebung:   Normalbetrieb unter üblicher Last.
+Reaktion:   Lesezugriffe werden weiter bedient, Schreibzugriffe werden gepuffert.
+Mass:       95 % der Lesezugriffe unter 300 ms, kein Datenverlust.</div>
+  </section>
+
+  <div class="pager"><a href="architektur.html">← Architektur-Prinzipien</a><span class="sub">7 / 19</span><a href="stile.html">Weiter: Architekturstile →</a></div>
+</main>
+</body></html>

@@ -71,6 +71,11 @@ final class SmokeTest extends TestCase
             'trailing slash' => ['GET', '/en/', [], 404, null],
             'front controller file' => ['GET', '/index.php', [], 404, null],
             'config outside public' => ['GET', '/../config/config.private.php', [], 404, null],
+            'unlisted sub-site' => ['GET', '/architecture/', [], 200, '<h1>Architekten-Kompass</h1>'],
+            'unlisted sub-site, no slash' => ['GET', '/architecture', [], 301, '/architecture/'],
+            'unlisted sub-site, page' => ['GET', '/architecture/api.html', [], 200, '<h1>API-Prinzipien</h1>'],
+            'unlisted sub-site, font' => ['GET', '/vendor/fonts/space-grotesk/700.css', [], 200, 'Space Grotesk'],
+            'unlisted sub-site, unknown page' => ['GET', '/architecture/missing.html', [], 404, null],
         ];
     }
 
@@ -80,7 +85,7 @@ final class SmokeTest extends TestCase
         [$responseStatus, $responseHeaders, $responseBody] = $this->request($method, $path, $headers, $body);
 
         $this->assertSame($status, $responseStatus);
-        if ($status === 302) {
+        if ($status === 301 || $status === 302) {
             $this->assertMatchesRegularExpression('#^Location: ' . preg_quote((string) $expected) . '$#mi', $responseHeaders);
         } elseif ($expected !== null) {
             $this->assertStringContainsString($expected, $responseBody);
@@ -94,6 +99,7 @@ final class SmokeTest extends TestCase
         [, , $body] = $this->request('GET', "/$lang");
 
         $this->assertStringNotContainsString('Missing translation', $body);
+        $this->assertStringNotContainsString('/architecture', $body, 'unlisted sub-site linked');
         $this->assertStringEndsWith("</html>\n", $body);
         $this->assertStringContainsString('/albums/0a1b2c3d/front/front%20photo.jpg', $body);
         $this->assertStringContainsString('Version 9f8e7d6 (2025-01-02 03:04)', $body);

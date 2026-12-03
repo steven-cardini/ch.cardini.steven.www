@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API-Checkliste</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Handwerk</div>
+    <h1>API-Checkliste</h1>
+    <p class="lede">Prüffragen für ein API-Review. Jede Frage lässt sich mit Ja oder Nein beantworten. Ein Nein ist kein Verbot, sondern ein Punkt zum Entscheiden.</p>
+  </header>
+
+  <section>
+    <h2>Vertrag</h2>
+    <ul class="todo items">
+      <li><b>Zweck und Konsumenten sind benannt.</b><span>Wer nutzt die API, wofür, und wissen wir das aus Gesprächen und nicht aus Annahmen?</span></li>
+      <li><b>Der Vertrag ist maschinenlesbar beschrieben.</b><span>Zum Beispiel OpenAPI für synchrone, AsyncAPI für ereignisgetriebene Schnittstellen.</span></li>
+      <li><b>Es gibt Beispiele für typische Abläufe,</b><span>nicht nur eine Feldreferenz.</span></li>
+      <li><b>Die Namen folgen der Fachsprache</b><span>und den Mustern der übrigen APIs.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kompatibilität</h2>
+    <ul class="todo items">
+      <li><b>Es ist definiert, was ein <a class="gl" href="glossar.html#breaking">Breaking Change</a> ist.</b><span>Typisch: Felder entfernen oder umbenennen, Typ oder Bedeutung ändern, neue Pflichtfelder in Anfragen, strengere Validierung, neue Enum-Werte für strikte Clients, geänderte Fehlercodes, engere Limits.</span></li>
+      <li><b>Es gibt eine Versionierungs- und <a class="gl" href="glossar.html#deprecation">Deprecation</a>-Policy</b><span>mit Fristen und einem Weg, Konsumenten zu informieren. Ein Sunset-Header (RFC 8594) hilft, Abkündigungen maschinenlesbar zu machen.</span></li>
+      <li><b>Konsumenten sind tolerant gegenüber neuen Feldern.</b><span>Das ist ein Vertrag, der dokumentiert sein muss, sonst brechen auch additive Änderungen.</span></li>
+      <li><b>Breaking Changes werden automatisch erkannt,</b><span>zum Beispiel durch Vergleich des Vertrags in der CI.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Betrieb und Robustheit</h2>
+    <ul class="todo items">
+      <li><b>Schreibende Operationen sind <a class="gl" href="glossar.html#idempotenz">idempotent</a></b><span>oder haben einen Idempotenz-Schlüssel, damit Retries sicher sind.</span></li>
+      <li><b>Timeouts, Retries und Backoff sind für Konsumenten dokumentiert.</b></li>
+      <li><b>Listen sind paginiert,</b><span>mit stabiler Sortierung und einem Maximum pro Anfrage.</span></li>
+      <li><b>Rate Limits und Quoten sind definiert</b><span>und für Konsumenten sichtbar.</span></li>
+      <li><b>Das Fehlerformat ist einheitlich.</b><span>Ein verbreiteter Standard ist «Problem Details» (RFC 9457).</span></li>
+      <li><b>Anfragen sind über Systemgrenzen hinweg nachverfolgbar,</b><span>zum Beispiel durch Korrelations-IDs.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sicherheit und Daten</h2>
+    <ul class="todo items">
+      <li><b>Authentifizierung und Autorisierung sind klar geregelt,</b><span>pro Ressource und Operation, nicht nur am Eingang.</span></li>
+      <li><b>Die API gibt nur Daten heraus, die der Konsument braucht.</b><span>Datensparsamkeit, besonders bei Personendaten (in der Schweiz: revidiertes Datenschutzgesetz).</span></li>
+      <li><b>Sensible Werte erscheinen nicht in URLs oder Logs.</b></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tests und Evolution</h2>
+    <ul class="todo items">
+      <li><b>Konsumentengetriebene Vertragstests</b><span>(<a class="gl" href="glossar.html#cdc">Consumer-driven Contracts</a>) zeigen, wer von einer Änderung betroffen wäre.</span></li>
+      <li><b>Der Vertrag wird automatisch gelintet,</b><span>damit Konsistenz nicht von Reviews abhängt.</span></li>
+      <li><b>Datenmigrationen laufen schrittweise («<a class="gl" href="glossar.html#expand">Expand and Contract</a>»):</b><span>erst erweitern, dann umstellen, dann alte Strukturen entfernen.</span></li>
+      <li><b>Bei ereignisgetriebenen APIs sind Schemaänderungen, Reihenfolge, Duplikate und Wiederholung (Replay) geklärt.</b></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Zur Einordnung</h2>
+    <div class="panel">
+      <b>Tolerant lesen, bewusst entscheiden.</b>
+      <p class="note" style="margin-top:6px">Das alte Prinzip «sei grosszügig im Akzeptieren» führt dazu, dass fehlerhafte Eingaben dauerhaft «funktionieren» und später niemand sie mehr korrigieren kann. Unbekannte Felder zu ignorieren ist sinnvoll, ungültige Werte stillschweigend zu verarbeiten meist nicht. Lege es pro API fest.</p>
+    </div>
+  </section>
+
+  <div class="pager"><a href="api.html">← API-Prinzipien</a><span class="sub">10 / 19</span><a href="erweiterung.html">Weiter: Bei jeder Erweiterung →</a></div>
+</main>
+</body></html>

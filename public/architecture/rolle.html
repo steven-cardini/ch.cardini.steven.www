@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolle und Haltung</title>
+<link rel="stylesheet" href="/vendor/fonts/inter/400.css"><link rel="stylesheet" href="/vendor/fonts/inter/500.css"><link rel="stylesheet" href="/vendor/fonts/inter/600.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/500.css"><link rel="stylesheet" href="/vendor/fonts/space-grotesk/700.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="page">
+  <nav class="nav"><a class="brand" href="index.html">Architekten-Kompass</a><a href="index.html">← Übersicht</a></nav>
+  <header>
+    <div class="kicker">Rolle und Zusammenarbeit</div>
+    <h1>Rolle und Haltung</h1>
+    <p class="lede">Was die Rolle ausmacht, wie du mit mehreren Teams arbeitest und woran du merkst, dass du vom Kurs abkommst.</p>
+  </header>
+
+  <section>
+    <h2>Die Rolle verstehen</h2>
+    <ul class="items">
+      <li><b>Du bist Hüter der Langzeitkohärenz, nicht Feature-Lieferant.</b><span>Teams optimieren für den nächsten Sprint. Du optimierst dafür, dass das System in drei Jahren noch verständlich und veränderbar ist.</span></li>
+      <li><b>Du entscheidest weniger, als du ermöglichst.</b><span>Gute Architektur heisst, dass Teams ohne dich gute Entscheidungen treffen können. Dein Hebel sind Prinzipien, <a class="gl" href="glossar.html#leitplanken">Leitplanken</a> und Kontext, nicht Freigaben.</span></li>
+      <li><b>Du bist der Übersetzer.</b><span>Zwischen Business-Zielen, Teams und Technik. Wer nur technisch argumentiert, verliert. Wer nur das Business vertritt, baut Schulden.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Drei Sätze zum Mitnehmen</h2>
+    <div class="compass">
+      <div>Mach die richtigen Dinge einfach und die falschen schwer.</div>
+      <div>Entscheide bewusst, dokumentiere das Warum, lass Entscheidungen revidierbar, wo es geht.</div>
+      <div>Die Teams sollen schnell und sicher laufen, nicht so, wie ich es machen würde.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Haltung</h2>
+    <ul class="items">
+      <li><b>Pragmatismus ist keine Schwäche.</b><span>Bewusst eingegangene, dokumentierte <a class="gl" href="glossar.html#schulden">technische Schulden</a> sind legitim. Unbewusste sind gefährlich.</span></li>
+      <li><b>Zeitdruck ist kein Argument für Irreversibles.</b><span>Entscheide so spät wie sinnvoll, aber so früh wie nötig.</span></li>
+      <li><b>Ton und Intensität im Dissens</b><span>stehen auf der Seite <a href="challenge.html">Challengen</a>.</span></li>
+    </ul>
+  </section>
+
+  <section id="teams">
+    <h2>Mit mehreren Teams arbeiten</h2>
+    <ul class="items">
+      <li><b><a class="gl" href="glossar.html#conway">Conway's Law</a> ernst nehmen.</b><span>Deine Architektur spiegelt die Teamstruktur wider und umgekehrt. Schneide Systeme so, dass sie zu den Teams passen, oder passe die Zusammenarbeit an.</span></li>
+      <li><b>Mach Teams unabhängig, nicht gleich.</b><span>Autonomie bei der Umsetzung, Einheitlichkeit nur dort, wo Kopplung existiert.</span></li>
+      <li><b>Sei früh dabei, aber nicht im Weg.</b><span>Lieber in <a class="gl" href="glossar.html#refinement">Refinement</a> und Design-Diskussionen präsent sein als später im Review blockieren.</span></li>
+      <li><b>Erkläre Entscheidungen, statt sie zu verkünden.</b><span>Akzeptanz entsteht durch Verständnis. Autorität ohne Begründung erzeugt Umgehungslösungen.</span></li>
+      <li><b>Gib den Teams Entscheidungsrahmen.</b><span>«Das entscheidet ihr. Das stimmt ihr mit mir ab. Das ist gesetzt.» Mehr unter <a href="entscheidungen.html">Entscheidungen</a>.</span></li>
+      <li><b>Gemeinsame Rituale einführen.</b><span>Eine kurze teamübergreifende Architektur-Runde, etwa alle zwei Wochen 30 Minuten, und ein gemeinsames <a class="gl" href="glossar.html#adr">ADR</a>-Verzeichnis halten alle auf demselben Stand.</span></li>
+      <li><b>Verträge zwischen den Teams klar besitzen.</b><span>Jede Schnittstelle zwischen Teams hat einen <a class="gl" href="glossar.html#owner">Owner</a> auf Anbieterseite, einen beschriebenen Vertrag und einen Weg für Änderungswünsche.</span></li>
+      <li><b>Zeit fair aufteilen.</b><span>Plane feste Präsenz in jedem Team, etwa abwechselnd in den Refinements. Kein Team soll sich als das «zweite» fühlen. Mache sichtbar, wenn ein Team gerade mehr braucht.</span></li>
+      <li><b>Eigene Zeit schützen.</b><span>Blocke Zeit für Code, Entwürfe und Nachdenken. Wer nur in Meetings sitzt, verliert den Bezug zur Realität.</span></li>
+      <li><b>Alle Rollen kennen.</b><span>Was BAs, Business und <a class="gl" href="glossar.html#ea">Enterprise-Architektur</a> von dir brauchen, steht unter <a href="stakeholder.html">Mit wem du arbeitest</a>.</span></li>
+    </ul>
+  </section>
+
+  <section id="fallen">
+    <h2>Fallen</h2>
+    <ul class="items">
+      <li><b>Elfenbeinturm.</b><span>Wer nicht mehr im Code und im Alltag der Teams ist, entscheidet an der Wirklichkeit vorbei. Lies Code, sprich mit Entwickler:innen.</span></li>
+      <li><b>Flaschenhals.</b><span>Wenn alles über dich läuft, bist du das Problem. Delegiere und skaliere dich durch Prinzipien.</span></li>
+      <li><b>Over-Engineering.</b><span>Die Gefahr ist am grössten bei jemandem, der die Möglichkeiten sieht. Löse das Problem von heute mit Blick auf morgen, nicht das von übermorgen.</span></li>
+      <li><b>Konsistenz um jeden Preis.</b><span>Einheitlichkeit hat Kosten. Manchmal ist Abweichung richtig.</span></li>
+      <li><b>Der perfekte Plan.</b><span>Architektur entsteht schrittweise. Ein Entwurf, der lernt, schlägt einen Plan, der alles vorhersagt.</span></li>
+    </ul>
+  </section>
+
+  <section id="warnsignale">
+    <h2>Warnsignale bei dir selbst</h2>
+    <ul class="items">
+      <li><b>Du <a class="gl" href="glossar.html#challengen">challengst</a> zu viel,</b><span>wenn du Meetings dominierst, Dinge hinterfragst, die dich nichts angehen, oder recht haben willst.</span></li>
+      <li><b>Du challengst zu wenig,</b><span>wenn du Bauchschmerzen hast, aber schweigst, um Harmonie zu wahren, oder Dinge durchrutschen lässt, weil das Team müde ist.</span></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="index.html">← Übersicht</a><span class="sub">1 / 19</span><a href="einfluss.html">Weiter: Einfluss ohne Autorität →</a></div>
+</main>
+</body></html>
